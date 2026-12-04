@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T07:59:30.964991+00:00",
-  "total_jobs_checked": 696,
-  "candidate_pairs": 22,
+  "generated_at": "2026-12-04T20:56:33.078738+00:00",
+  "total_jobs_checked": 703,
+  "candidate_pairs": 23,
   "description_similarity_threshold": 0.92,
   "review_required": true,
   "automatic_deletion_enabled": false,
@@ -230,6 +230,22 @@
       "review_required": true,
       "automatic_action": "none",
       "description_similarity": 0.9994
+    },
+    {
+      "job_a_id": "gitlab-8962940002",
+      "job_b_id": "gitlab-8871878002",
+      "company_a": "GitLab",
+      "company_b": "GitLab",
+      "title_a": "SMB Account Executive, Growth",
+      "title_b": "SMB Account Executive, Growth",
+      "location_a": "Remote, Canada; Remote, United States",
+      "location_b": "Remote, Canada; Remote, United States",
+      "application_url_a": "https://job-boards.greenhouse.io/gitlab/jobs/8962940002",
+      "application_url_b": "https://job-boards.greenhouse.io/gitlab/jobs/8871878002",
+      "reason": "same_company_title_location_and_similar_description",
+      "review_required": true,
+      "automatic_action": "none",
+      "description_similarity": 0.9993
     },
     {
       "job_a_id": "razorpay-4747004005",
