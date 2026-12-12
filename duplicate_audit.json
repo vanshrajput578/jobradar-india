@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-11T15:17:11.307958+00:00",
-  "total_jobs_checked": 770,
-  "candidate_pairs": 28,
+  "generated_at": "2026-12-12T09:42:39.805153+00:00",
+  "total_jobs_checked": 776,
+  "candidate_pairs": 29,
   "description_similarity_threshold": 0.92,
   "review_required": true,
   "automatic_deletion_enabled": false,
@@ -454,6 +454,22 @@
       "review_required": true,
       "automatic_action": "none",
       "description_similarity": 0.9484
+    },
+    {
+      "job_a_id": "gitlab-8691859002",
+      "job_b_id": "gitlab-8896290002",
+      "company_a": "GitLab",
+      "company_b": "GitLab",
+      "title_a": "Manager, Customer Success",
+      "title_b": "Manager, Customer Success",
+      "location_a": "Remote, United States",
+      "location_b": "Remote, United States",
+      "application_url_a": "https://job-boards.greenhouse.io/gitlab/jobs/8691859002",
+      "application_url_b": "https://job-boards.greenhouse.io/gitlab/jobs/8896290002",
+      "reason": "same_company_title_location_and_similar_description",
+      "review_required": true,
+      "automatic_action": "none",
+      "description_similarity": 0.9337
     }
   ]
 }
