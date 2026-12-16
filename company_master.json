@@ -4,7 +4,7 @@
   "generated_from": "JobRadar_India_Company_Master_List.docx",
   "generated_at": null,
   "source_entry_count": 364,
-  "unique_company_count": 365,
+  "unique_company_count": 383,
   "category_count": 20,
   "categories": [
     {
@@ -262,6 +262,27 @@
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
     {
+      "company_id": "co_adyen",
+      "name": "Adyen",
+      "aliases": [],
+      "categories": [
+        "Fintech & Payment Companies"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "adyen"
+      ]
+    },
+    {
       "company_id": "co_afcons_infrastructure",
       "name": "Afcons Infrastructure",
       "aliases": [],
@@ -278,6 +299,27 @@
       "verification_status": "not_verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
+    },
+    {
+      "company_id": "co_agoda",
+      "name": "Agoda",
+      "aliases": [],
+      "categories": [
+        "Hotels & Hospitality"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "agoda"
+      ]
     },
     {
       "company_id": "co_aiims",
@@ -331,7 +373,10 @@
       "vacancy_status": "not_checked",
       "verification_status": "not_verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "airbnb"
+      ]
     },
     {
       "company_id": "co_ajio",
@@ -1634,6 +1679,27 @@
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
     {
+      "company_id": "co_coinbase",
+      "name": "Coinbase",
+      "aliases": [],
+      "categories": [
+        "Fintech & Payment Companies"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "coinbase"
+      ]
+    },
+    {
       "company_id": "co_commerceiq",
       "name": "CommerceIQ",
       "aliases": [],
@@ -1797,6 +1863,48 @@
       "verification_status": "not_verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
+    },
+    {
+      "company_id": "co_databricks",
+      "name": "Databricks",
+      "aliases": [],
+      "categories": [
+        "Global Technology & Product Companies"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "databricks"
+      ]
+    },
+    {
+      "company_id": "co_datadog",
+      "name": "Datadog",
+      "aliases": [],
+      "categories": [
+        "Semiconductor, AI & Cybersecurity"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "datadog"
+      ]
     },
     {
       "company_id": "co_decathlon",
@@ -2073,6 +2181,27 @@
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
     {
+      "company_id": "co_druva",
+      "name": "Druva",
+      "aliases": [],
+      "categories": [
+        "Indian Startups & Emerging Companies"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "druva"
+      ]
+    },
+    {
       "company_id": "co_dtdc",
       "name": "DTDC",
       "aliases": [],
@@ -2089,6 +2218,27 @@
       "verification_status": "not_verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
+    },
+    {
+      "company_id": "co_duolingo",
+      "name": "Duolingo",
+      "aliases": [],
+      "categories": [
+        "Education & EdTech"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "duolingo"
+      ]
     },
     {
       "company_id": "co_dxc_technology",
@@ -2125,6 +2275,27 @@
       "verification_status": "not_verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
+    },
+    {
+      "company_id": "co_elastic",
+      "name": "Elastic",
+      "aliases": [],
+      "categories": [
+        "Global Technology & Product Companies"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "elastic"
+      ]
     },
     {
       "company_id": "co_elasticrun",
@@ -2251,6 +2422,27 @@
       "verification_status": "not_verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
+    },
+    {
+      "company_id": "co_figma",
+      "name": "Figma",
+      "aliases": [],
+      "categories": [
+        "Global Technology & Product Companies"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "figma"
+      ]
     },
     {
       "company_id": "co_firstcry",
@@ -2725,6 +2917,27 @@
       "verification_status": "not_verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
+    },
+    {
+      "company_id": "co_highradius",
+      "name": "HighRadius",
+      "aliases": [],
+      "categories": [
+        "Indian Startups & Emerging Companies"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "highradius"
+      ]
     },
     {
       "company_id": "co_hilton",
@@ -3264,7 +3477,10 @@
       "vacancy_status": "not_checked",
       "verification_status": "not_verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "inmobi"
+      ]
     },
     {
       "company_id": "co_institute_of_banking_personnel_selection",
@@ -4203,6 +4419,27 @@
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
     {
+      "company_id": "co_mongodb",
+      "name": "MongoDB",
+      "aliases": [],
+      "categories": [
+        "Global Technology & Product Companies"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "mongodb"
+      ]
+    },
+    {
       "company_id": "co_morgan_stanley",
       "name": "Morgan Stanley",
       "aliases": [],
@@ -4367,6 +4604,27 @@
       "verification_status": "not_verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
+    },
+    {
+      "company_id": "co_netskope",
+      "name": "Netskope",
+      "aliases": [],
+      "categories": [
+        "Semiconductor, AI & Cybersecurity"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "netskope"
+      ]
     },
     {
       "company_id": "co_nhpc",
@@ -4547,6 +4805,27 @@
       "verification_status": "not_verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
+    },
+    {
+      "company_id": "co_okta",
+      "name": "Okta",
+      "aliases": [],
+      "categories": [
+        "Semiconductor, AI & Cybersecurity"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "okta"
+      ]
     },
     {
       "company_id": "co_ola_electric",
@@ -5165,6 +5444,27 @@
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
     {
+      "company_id": "co_reltio",
+      "name": "Reltio",
+      "aliases": [],
+      "categories": [
+        "Global Technology & Product Companies"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "reltio"
+      ]
+    },
+    {
       "company_id": "co_renew_energy",
       "name": "ReNew Energy",
       "aliases": [],
@@ -5670,6 +5970,27 @@
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
     {
+      "company_id": "co_stripe",
+      "name": "Stripe",
+      "aliases": [],
+      "categories": [
+        "Fintech & Payment Companies"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "stripe"
+      ]
+    },
+    {
       "company_id": "co_sun_pharma",
       "name": "Sun Pharma",
       "aliases": [],
@@ -6120,6 +6441,27 @@
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
     {
+      "company_id": "co_turing",
+      "name": "Turing",
+      "aliases": [],
+      "categories": [
+        "Global Technology & Product Companies"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "turing"
+      ]
+    },
+    {
       "company_id": "co_tvs_motor",
       "name": "TVS Motor",
       "aliases": [],
@@ -6136,6 +6478,27 @@
       "verification_status": "not_verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
+    },
+    {
+      "company_id": "co_twilio",
+      "name": "Twilio",
+      "aliases": [],
+      "categories": [
+        "Global Technology & Product Companies"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "twilio"
+      ]
     },
     {
       "company_id": "co_uber",
@@ -6570,6 +6933,27 @@
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
     {
+      "company_id": "co_zenoti",
+      "name": "Zenoti",
+      "aliases": [],
+      "categories": [
+        "Indian Startups & Emerging Companies"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": null,
+      "headquarters": null,
+      "hiring_locations": [],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "not_verified",
+      "last_checked_at": null,
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "zenoti"
+      ]
+    },
+    {
       "company_id": "co_zepto",
       "name": "Zepto",
       "aliases": [],
@@ -6675,7 +7059,10 @@
       "vacancy_status": "not_checked",
       "verification_status": "not_verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "zscaler"
+      ]
     },
     {
       "company_id": "co_zydus_lifesciences",

@@ -569,8 +569,23 @@ def normalize_source(source):
         **source,
         "id": source_id,
         "provider": provider,
-        "company": company
+        "company": company,
+        "india_only": bool(source.get("india_only", False))
     }
+
+
+def is_india_job(job):
+    """True only when the posting itself identifies India as its location.
+
+    Uses the fields make_job already derived from detect_location_details and
+    classify_india_eligibility: an explicit India country, or an explicit
+    India-eligible hiring location in the description. Generic Remote/Global
+    wording alone never qualifies.
+    """
+    return (
+        job.get("country") == "India"
+        or job.get("india_eligibility") == "eligible"
+    )
 
 
 def make_job(source, posting, previous):
@@ -666,12 +681,19 @@ def append_status_history(job, status, reason, checked_at):
 
 
 def reconcile_jobs(existing_jobs, fetched_by_source, successful_source_ids,
-                   failed_source_ids, checked_at):
+                   failed_source_ids, checked_at, filtered_out_job_ids=None):
     """
     Reconcile a source snapshot without deleting records.
     A missing job is closed only when its own source fetch succeeded.
     Failed sources remain unverified and are never interpreted as expired.
+
+    filtered_out_job_ids are postings an india_only source returned that do
+    not identify India. They are out of scope for that source: they never
+    enter the database, and an older record for one (e.g. its location moved
+    out of India) is dropped rather than marked closed, so expiry logic only
+    ever closes jobs that genuinely disappeared from a board.
     """
+    filtered_out_job_ids = set(filtered_out_job_ids or ())
     existing = {
         str(job.get("id")): dict(job)
         for job in existing_jobs
@@ -700,6 +722,9 @@ def reconcile_jobs(existing_jobs, fetched_by_source, successful_source_ids,
             result[job_id] = job
 
     for job_id, old in existing.items():
+        if job_id in filtered_out_job_ids and job_id not in result:
+            # Out of scope for an india_only source; not a closure.
+            continue
         source_id = str(old.get("source_id") or job_id.split("-", 1)[0])
         if source_id in successful_source_ids:
             if job_id in result:
@@ -776,6 +801,7 @@ def main():
 
     checked_at = now_utc()
     fetched_by_source = {}
+    filtered_out_job_ids = set()
     successful_source_ids = set()
     failed_source_ids = set()
     source_results = []
@@ -799,11 +825,17 @@ def main():
             postings = fetch_greenhouse(source)
             source_jobs = {}
             valid_count = 0
+            filtered_count = 0
             for posting in postings:
                 previous_id = source_id + "-" + str(posting.get("id", "")) if isinstance(posting, dict) else ""
                 previous = next((j for j in existing_jobs if isinstance(j, dict) and str(j.get("id")) == previous_id), {})
                 job = make_job(source, posting, previous)
                 if job is None:
+                    continue
+                if source.get("india_only") and not is_india_job(job):
+                    # Never stored, so reconcile must not close it either.
+                    filtered_out_job_ids.add(job["id"])
+                    filtered_count += 1
                     continue
                 source_jobs[job["id"]] = job
                 valid_count += 1
@@ -813,9 +845,14 @@ def main():
             source_results.append({
                 "source_id": source_id, "company": source["company"],
                 "status": "success", "checked_at": checked_at,
-                "fetched_jobs": len(postings), "valid_jobs": valid_count
+                "fetched_jobs": len(postings), "valid_jobs": valid_count,
+                "india_only": bool(source.get("india_only")),
+                "filtered_out_jobs": filtered_count
             })
-            print("Fetched", len(postings), "records; saved", valid_count, "valid jobs for", source["company"])
+            print("Fetched", len(postings), "records; saved", valid_count,
+                  "valid jobs for", source["company"],
+                  ("(india_only: filtered out %d non-India)" % filtered_count)
+                  if source.get("india_only") else "")
         except Exception as error:
             failed_source_ids.add(source_id)
             source_results.append({
@@ -830,7 +867,8 @@ def main():
 
     jobs_list, status_events = reconcile_jobs(
         existing_jobs, fetched_by_source, successful_source_ids,
-        failed_source_ids, checked_at
+        failed_source_ids, checked_at,
+        filtered_out_job_ids=filtered_out_job_ids
     )
     jobs_list.sort(key=lambda job: str(job.get("first_detected_at", "")), reverse=True)
     duplicate_audit = build_duplicate_audit(jobs_list)

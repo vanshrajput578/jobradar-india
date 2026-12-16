@@ -71,6 +71,216 @@
       "region": "India",
       "enabled": true,
       "company_id": "co_commerceiq"
+    },
+    {
+      "id": "inmobi",
+      "company": "InMobi",
+      "provider": "greenhouse",
+      "board_token": "inmobi",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_inmobi",
+      "india_only": true
+    },
+    {
+      "id": "highradius",
+      "company": "HighRadius",
+      "provider": "greenhouse",
+      "board_token": "highradius",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_highradius",
+      "india_only": true
+    },
+    {
+      "id": "zenoti",
+      "company": "Zenoti",
+      "provider": "greenhouse",
+      "board_token": "zenoti",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_zenoti",
+      "india_only": true
+    },
+    {
+      "id": "druva",
+      "company": "Druva",
+      "provider": "greenhouse",
+      "board_token": "druva",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_druva",
+      "india_only": true
+    },
+    {
+      "id": "databricks",
+      "company": "Databricks",
+      "provider": "greenhouse",
+      "board_token": "databricks",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_databricks",
+      "india_only": true
+    },
+    {
+      "id": "mongodb",
+      "company": "MongoDB",
+      "provider": "greenhouse",
+      "board_token": "mongodb",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_mongodb",
+      "india_only": true
+    },
+    {
+      "id": "elastic",
+      "company": "Elastic",
+      "provider": "greenhouse",
+      "board_token": "elastic",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_elastic",
+      "india_only": true
+    },
+    {
+      "id": "twilio",
+      "company": "Twilio",
+      "provider": "greenhouse",
+      "board_token": "twilio",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_twilio",
+      "india_only": true
+    },
+    {
+      "id": "stripe",
+      "company": "Stripe",
+      "provider": "greenhouse",
+      "board_token": "stripe",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_stripe",
+      "india_only": true
+    },
+    {
+      "id": "airbnb",
+      "company": "Airbnb",
+      "provider": "greenhouse",
+      "board_token": "airbnb",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_airbnb",
+      "india_only": true
+    },
+    {
+      "id": "coinbase",
+      "company": "Coinbase",
+      "provider": "greenhouse",
+      "board_token": "coinbase",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_coinbase",
+      "india_only": true
+    },
+    {
+      "id": "datadog",
+      "company": "Datadog",
+      "provider": "greenhouse",
+      "board_token": "datadog",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_datadog",
+      "india_only": true
+    },
+    {
+      "id": "okta",
+      "company": "Okta",
+      "provider": "greenhouse",
+      "board_token": "okta",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_okta",
+      "india_only": true
+    },
+    {
+      "id": "zscaler",
+      "company": "Zscaler",
+      "provider": "greenhouse",
+      "board_token": "zscaler",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_zscaler",
+      "india_only": true
+    },
+    {
+      "id": "figma",
+      "company": "Figma",
+      "provider": "greenhouse",
+      "board_token": "figma",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_figma",
+      "india_only": true
+    },
+    {
+      "id": "adyen",
+      "company": "Adyen",
+      "provider": "greenhouse",
+      "board_token": "adyen",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_adyen",
+      "india_only": true
+    },
+    {
+      "id": "duolingo",
+      "company": "Duolingo",
+      "provider": "greenhouse",
+      "board_token": "duolingo",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_duolingo",
+      "india_only": true
+    },
+    {
+      "id": "agoda",
+      "company": "Agoda",
+      "provider": "greenhouse",
+      "board_token": "agoda",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_agoda",
+      "india_only": true
+    },
+    {
+      "id": "turing",
+      "company": "Turing",
+      "provider": "greenhouse",
+      "board_token": "turing",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_turing",
+      "india_only": true
+    },
+    {
+      "id": "reltio",
+      "company": "Reltio",
+      "provider": "greenhouse",
+      "board_token": "reltio",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_reltio",
+      "india_only": true
+    },
+    {
+      "id": "netskope",
+      "company": "Netskope",
+      "provider": "greenhouse",
+      "board_token": "netskope",
+      "region": "Global",
+      "enabled": true,
+      "company_id": "co_netskope",
+      "india_only": true
     }
   ]
 }
