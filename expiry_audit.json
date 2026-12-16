@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-15T14:01:55.246497+00:00",
+  "generated_at": "2026-12-16T08:39:42.227089+00:00",
   "policy": "Only a missing job ID from a successfully fetched source is marked closed. Failed sources never close jobs. Records are retained.",
   "source_results": [
     {
       "source_id": "groww",
       "company": "Groww",
       "status": "success",
-      "checked_at": "2026-12-15T14:01:55.246497+00:00",
+      "checked_at": "2026-12-16T08:39:42.227089+00:00",
       "fetched_jobs": 9,
       "valid_jobs": 9
     },
@@ -14,31 +14,31 @@
       "source_id": "razorpay",
       "company": "Razorpay",
       "status": "success",
-      "checked_at": "2026-12-15T14:01:55.246497+00:00",
-      "fetched_jobs": 25,
-      "valid_jobs": 25
+      "checked_at": "2026-12-16T08:39:42.227089+00:00",
+      "fetched_jobs": 24,
+      "valid_jobs": 24
     },
     {
       "source_id": "6sense",
       "company": "6sense",
       "status": "success",
-      "checked_at": "2026-12-15T14:01:55.246497+00:00",
-      "fetched_jobs": 40,
-      "valid_jobs": 40
+      "checked_at": "2026-12-16T08:39:42.227089+00:00",
+      "fetched_jobs": 39,
+      "valid_jobs": 39
     },
     {
       "source_id": "alphasense",
       "company": "AlphaSense India",
       "status": "success",
-      "checked_at": "2026-12-15T14:01:55.246497+00:00",
-      "fetched_jobs": 32,
-      "valid_jobs": 32
+      "checked_at": "2026-12-16T08:39:42.227089+00:00",
+      "fetched_jobs": 31,
+      "valid_jobs": 31
     },
     {
       "source_id": "deepintent",
       "company": "DeepIntent",
       "status": "success",
-      "checked_at": "2026-12-15T14:01:55.246497+00:00",
+      "checked_at": "2026-12-16T08:39:42.227089+00:00",
       "fetched_jobs": 29,
       "valid_jobs": 29
     },
@@ -46,158 +46,188 @@
       "source_id": "gitlab",
       "company": "GitLab",
       "status": "success",
-      "checked_at": "2026-12-15T14:01:55.246497+00:00",
-      "fetched_jobs": 232,
-      "valid_jobs": 232
+      "checked_at": "2026-12-16T08:39:42.227089+00:00",
+      "fetched_jobs": 235,
+      "valid_jobs": 235
     },
     {
       "source_id": "neo4j",
       "company": "Neo4j",
       "status": "success",
-      "checked_at": "2026-12-15T14:01:55.246497+00:00",
-      "fetched_jobs": 59,
-      "valid_jobs": 59
+      "checked_at": "2026-12-16T08:39:42.227089+00:00",
+      "fetched_jobs": 58,
+      "valid_jobs": 58
     },
     {
       "source_id": "commerceiq",
       "company": "CommerceIQ",
       "status": "success",
-      "checked_at": "2026-12-15T14:01:55.246497+00:00",
-      "fetched_jobs": 16,
-      "valid_jobs": 16
+      "checked_at": "2026-12-16T08:39:42.227089+00:00",
+      "fetched_jobs": 15,
+      "valid_jobs": 15
     }
   ],
   "status_counts": {
-    "active": 442,
-    "closed": 353,
+    "active": 440,
+    "closed": 366,
     "unverified": 0
   },
   "status_events": [
     {
-      "job_id": "deepintent-6282117004",
+      "job_id": "6sense-8473289",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "alphasense-8984935002",
+      "job_id": "6sense-8403285",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "alphasense-8970264002",
+      "job_id": "razorpay-4759465005",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-16T08:39:42.227089+00:00"
+    },
+    {
+      "job_id": "razorpay-4749335005",
       "from": "closed",
       "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "6sense-8444331",
+      "job_id": "alphasense-8988028002",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "6sense-8403283",
-      "from": "closed",
-      "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
-    },
-    {
-      "job_id": "razorpay-4764674005",
+      "job_id": "gitlab-8981301002",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "razorpay-4746961005",
+      "job_id": "gitlab-8986265002",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "razorpay-4762418005",
+      "job_id": "gitlab-8971680002",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "gitlab-8983737002",
+      "job_id": "gitlab-8976711002",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "gitlab-8980155002",
+      "job_id": "gitlab-8982284002",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "gitlab-8985127002",
+      "job_id": "gitlab-8987324002",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "gitlab-8985119002",
+      "job_id": "gitlab-8986627002",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "gitlab-8977490002",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
-    },
-    {
-      "job_id": "gitlab-8897559002",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
-    },
-    {
-      "job_id": "neo4j-4734655006",
-      "from": "closed",
-      "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
-    },
-    {
-      "job_id": "neo4j-4736173006",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
-    },
-    {
-      "job_id": "neo4j-4736157006",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-15T14:01:55.246497+00:00"
-    },
-    {
-      "job_id": "groww-5049076101",
+      "job_id": "razorpay-4762060005",
       "from": "active",
       "to": "closed",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "gitlab-8937764002",
+      "job_id": "alphasense-8790051002",
       "from": "active",
       "to": "closed",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "gitlab-8920177002",
+      "job_id": "razorpay-4715389005",
       "from": "active",
       "to": "closed",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
     },
     {
-      "job_id": "gitlab-8861748002",
+      "job_id": "6sense-8403278",
       "from": "active",
       "to": "closed",
-      "at": "2026-12-15T14:01:55.246497+00:00"
+      "at": "2026-12-16T08:39:42.227089+00:00"
+    },
+    {
+      "job_id": "gitlab-8912848002",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-16T08:39:42.227089+00:00"
+    },
+    {
+      "job_id": "neo4j-4662175006",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-16T08:39:42.227089+00:00"
+    },
+    {
+      "job_id": "6sense-8352598",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-16T08:39:42.227089+00:00"
+    },
+    {
+      "job_id": "commerceiq-7868669003",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-16T08:39:42.227089+00:00"
+    },
+    {
+      "job_id": "gitlab-8916232002",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-16T08:39:42.227089+00:00"
+    },
+    {
+      "job_id": "gitlab-8883003002",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-16T08:39:42.227089+00:00"
+    },
+    {
+      "job_id": "gitlab-8592555002",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-16T08:39:42.227089+00:00"
+    },
+    {
+      "job_id": "alphasense-8658279002",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-16T08:39:42.227089+00:00"
+    },
+    {
+      "job_id": "6sense-8304080",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-16T08:39:42.227089+00:00"
+    },
+    {
+      "job_id": "razorpay-4742859005",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-16T08:39:42.227089+00:00"
     }
   ],
   "automatic_deletion_enabled": false
