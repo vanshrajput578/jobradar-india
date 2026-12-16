@@ -1,4 +1,4 @@
-const CACHE_NAME = "jobradar-shell-v11";
+const CACHE_NAME = "jobradar-shell-v12";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)));
@@ -11,7 +11,8 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith("/jobs_public.json") || url.pathname.endsWith("/jobs.json") || url.pathname.endsWith("/expiry_audit.json")) {
+  const NETWORK_FIRST = ["/jobs_active_index.json", "/jobs_descriptions.json", "/jobs_public.json", "/jobs.json", "/expiry_audit.json"];
+  if (NETWORK_FIRST.some(path => url.pathname.endsWith(path))) {
     event.respondWith(fetch(event.request).then(response => {
       if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(event.request, response.clone()));
       return response;

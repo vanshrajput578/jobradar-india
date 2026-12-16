@@ -8,7 +8,6 @@
 <meta property="og:title" content="JobRadar India — Find jobs that are still open">
 <meta property="og:description" content="Live listings from employer boards, checked every six hours. Save jobs, track applications and prepare locally in your browser.">
 <meta property="og:type" content="website">
-<base href="./">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +17,7 @@
 <script>
 (function(){var r=document.documentElement;r.classList.add("js-motion");
 try{var h=location.hash.replace("#","");
-if(!sessionStorage.getItem("jrIntroSeen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&(h===""||h==="home"))r.classList.add("intro-on");}catch(e){}})();
+if(!localStorage.getItem("jrIntroSeen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&(h===""||h==="home"))r.classList.add("intro-on");}catch(e){}})();
 </script>
 <style>
 /* ==========================================================================
@@ -373,29 +372,29 @@ td button{min-height:34px;padding:0 12px;font-size:13px}
 .intro{position:fixed;inset:0;z-index:1000;display:none;place-items:center;overflow:hidden}
 html.intro-on .intro{display:grid}
 html.intro-on{overflow:hidden}
-.intro-panel{position:absolute;top:0;bottom:0;width:50.4%;background:#0a0727;transition:transform 1s var(--ease);background-image:radial-gradient(700px 500px at 50% 50%,rgba(94,76,255,.3),transparent 70%)}
+.intro-panel{position:absolute;top:0;bottom:0;width:50.4%;background:#0a0727;transition:transform .3s var(--ease);background-image:radial-gradient(700px 500px at 50% 50%,rgba(94,76,255,.3),transparent 70%)}
 .intro-panel.l{left:0}.intro-panel.r{right:0}
 .intro.out .intro-panel.l{transform:translate3d(-101%,0,0)}
 .intro.out .intro-panel.r{transform:translate3d(101%,0,0)}
-.intro-stage{position:relative;z-index:2;text-align:center;color:#fff;padding:24px;transition:opacity .45s ease,transform .95s var(--ease)}
+.intro-stage{position:relative;z-index:2;text-align:center;color:#fff;padding:24px;transition:opacity .2s ease,transform .3s var(--ease)}
 .intro.out .intro-stage{opacity:0;transform:scale(1.12)}
 .intro-radar{position:relative;width:min(280px,58vw);aspect-ratio:1;margin:0 auto 30px}
-.intro-radar .r{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(160,150,255,.42);opacity:0;transform:scale(.2);animation:jr-ring 1.1s var(--ease) forwards}
-.intro-radar .r2{inset:17%;animation-delay:.14s}.intro-radar .r3{inset:34%;animation-delay:.28s}
-.intro-radar::before,.intro-radar::after{content:"";position:absolute;background:rgba(160,150,255,.22);opacity:0;animation:jr-fade .8s .5s forwards}
+.intro-radar .r{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(160,150,255,.42);opacity:0;transform:scale(.2);animation:jr-ring .45s var(--ease) forwards}
+.intro-radar .r2{inset:17%;animation-delay:.05s}.intro-radar .r3{inset:34%;animation-delay:.1s}
+.intro-radar::before,.intro-radar::after{content:"";position:absolute;background:rgba(160,150,255,.22);opacity:0;animation:jr-fade .3s .1s forwards}
 .intro-radar::before{left:0;right:0;top:50%;height:1px}.intro-radar::after{top:0;bottom:0;left:50%;width:1px}
-.intro-radar .sweep{position:absolute;inset:0;border-radius:50%;opacity:0;animation:jr-fade .5s .35s forwards,jr-spin 1.7s linear .35s infinite;background:conic-gradient(from 0deg,rgba(255,179,32,0) 0 262deg,rgba(255,179,32,.6) 360deg)}
+.intro-radar .sweep{position:absolute;inset:0;border-radius:50%;opacity:0;animation:jr-fade .25s .08s forwards,jr-spin 1.7s linear .08s infinite;background:conic-gradient(from 0deg,rgba(255,179,32,0) 0 262deg,rgba(255,179,32,.6) 360deg)}
 .intro-radar .core{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;box-shadow:0 0 22px 6px rgba(255,179,32,.7)}
 .intro-radar .blip{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--signal);opacity:0;transform:scale(0);animation:jr-blip .7s var(--ease) forwards;animation-delay:var(--bd,1s)}
 .intro-radar .blip::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--signal);animation:jr-ping 1.4s ease-out infinite;animation-delay:var(--bd,1s)}
-.intro-welcome{font-size:13px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#aaa4e6;opacity:0;animation:jr-fade .7s .45s forwards}
+.intro-welcome{font-size:13px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#aaa4e6;opacity:0;animation:jr-fade .3s .05s forwards}
 .intro-title{margin:12px 0 0;font:800 clamp(38px,8vw,84px)/1.05 var(--font-display);letter-spacing:-.045em;perspective:700px}
-.intro-title .ch{display:inline-block;opacity:0;transform:translateY(42px) rotateX(-75deg);transform-origin:50% 100%;animation:jr-letter .8s var(--ease) forwards;animation-delay:calc(.75s + var(--i)*48ms)}
+.intro-title .ch{display:inline-block;opacity:0;transform:translateY(42px) rotateX(-75deg);transform-origin:50% 100%;animation:jr-letter .35s var(--ease) forwards;animation-delay:calc(var(--i)*16ms)}
 .intro-title .ch.sp{width:.28em}
 .intro-title .gl{background:linear-gradient(100deg,#ffb320,#ff7a45);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.intro-tag{margin:14px 0 0;color:#c0bbf0;font-size:clamp(15px,2vw,19px);opacity:0;animation:jr-fade .8s 1.9s forwards}
+.intro-tag{margin:14px 0 0;color:#c0bbf0;font-size:clamp(15px,2vw,19px);opacity:0;animation:jr-fade .3s .18s forwards}
 .intro-bar{width:min(240px,60vw);height:3px;margin:30px auto 0;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
-.intro-bar span{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);animation:jr-bar 3.3s linear forwards}
+.intro-bar span{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);animation:jr-bar .3s linear forwards}
 .intro-skip{position:absolute;z-index:3;right:20px;bottom:20px;min-height:42px;padding:0 18px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);font-size:13px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .intro-skip:hover{background:rgba(255,255,255,.2);box-shadow:none;transform:none}
 .intro.out .intro-skip{opacity:0;pointer-events:none}
@@ -463,6 +462,34 @@ html.intro-on{overflow:hidden}
   .modal-content{padding:22px}
 }
 
+
+/* ---------- Tap targets (min 44px) + P2/UI components ---------- */
+#navigation a,.nav-more summary{min-height:44px}
+.theme{width:44px;height:44px}
+button.secondary,a.secondary{min-height:44px}
+.filter{min-height:44px}
+.home-popular-search{min-height:44px}
+.pagination__button{min-height:44px;min-width:44px}
+td button{min-height:44px}
+.company-profile-button{min-height:44px}
+.job-card__actions .apply{min-height:44px}
+.intro-skip{min-height:44px}
+.footer-grid a{min-height:44px;display:flex;align-items:center;padding:6px 0}
+.job-card__details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.advanced-filters summary{min-height:44px}
+input[type=file]{min-height:44px}
+.stale-banner{margin:0;padding:12px max(20px,calc((100% - var(--wrap))/2));background:var(--warn-soft);color:var(--warn);font-weight:700;font-size:14.5px;border-bottom:1px solid var(--line)}
+.stale-banner[hidden]{display:none}
+.active-filter-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.active-filter-chips[hidden]{display:none}
+.active-filter-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px 0 14px;border-radius:999px;background:var(--brand-soft);color:var(--brand-text);border:1px solid var(--line-strong);font-size:13.5px;font-weight:700}
+.active-filter-chip button{min-height:44px;min-width:44px;padding:0;border-radius:999px;background:transparent;border:0;color:inherit;font-size:16px;line-height:1}
+.saved-range{margin:14px 0 0;font-weight:600}
+.confirm-danger{background:var(--bad);color:#fff}
+.job-card__relative{font-weight:700;color:var(--brand-text)}
+.copy-link-btn[aria-live]{min-width:118px}
+body.modal-open{overflow:hidden}
+
 /* ---------- Reduced motion ---------- */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -487,7 +514,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <div class="intro-stage">
 <div class="intro-radar" aria-hidden="true">
 <span class="r r1"></span><span class="r r2"></span><span class="r r3"></span><span class="sweep"></span>
-<span class="blip" style="left:68%;top:30%;--bd:1.05s"></span><span class="blip" style="left:30%;top:62%;--bd:1.45s"></span><span class="blip" style="left:74%;top:70%;--bd:1.8s"></span>
+<span class="blip" style="left:68%;top:30%;--bd:.12s"></span><span class="blip" style="left:30%;top:62%;--bd:.18s"></span><span class="blip" style="left:74%;top:70%;--bd:.24s"></span>
 <span class="core"></span>
 </div>
 <div class="intro-welcome">Welcome to</div>
@@ -520,6 +547,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </nav>
 </header>
+<div class="stale-banner" id="staleBanner" role="status" hidden></div>
 
 <div class="view active" id="view-home">
 <section class="hero" id="home">
@@ -663,8 +691,8 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <details class="advanced-filters" id="advancedFilters">
 <summary><span>Advanced filters</span><span class="advanced-filters__hint">Location · Company · Work mode · India eligibility · Status · Sort</span></summary>
 <div class="controls">
-<select class="field" id="locationFilter"><option value="">All locations</option></select>
-<select class="field" id="companyFilter"><option value="">All companies</option></select>
+<select class="field" id="locationFilter" aria-label="Filter by location"><option value="">All locations</option></select>
+<select class="field" id="companyFilter" aria-label="Filter by company"><option value="">All companies</option></select>
 <select class="field" id="workFilter" aria-label="Filter by work mode">
 <option value="">All work modes</option>
 <option>Remote</option><option>Hybrid</option><option>On-site</option><option>Not specified</option>
@@ -678,8 +706,8 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <select class="field" id="indiaEligibilityFilter" aria-label="Filter by India eligibility">
 <option value="">India eligibility: All</option><option value="eligible">Open to India</option><option value="not_eligible">Not open to India</option><option value="unclear">Eligibility unclear</option>
 </select>
-<select class="field" id="statusFilter"><option value="all">Open + unverified</option><option value="active">Verified active only</option><option value="closed">Closed jobs</option><option value="unverified">Unverified</option></select>
-<select class="field" id="sortFilter">
+<select class="field" id="statusFilter" aria-label="Filter by availability status"><option value="active" selected>Verified active only</option><option value="all">Open + unverified</option><option value="closed">Closed jobs</option><option value="unverified">Unverified</option></select>
+<select class="field" id="sortFilter" aria-label="Sort jobs">
 <option value="latest">Latest detected</option>
 <option value="company">Company A-Z</option>
 <option value="title">Job title A-Z</option>
@@ -688,6 +716,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 </details>
 </aside>
 <div class="jobs-results">
+<div class="active-filter-chips" id="activeFilterChips" aria-label="Active filters" hidden></div>
 <div class="section-head">
 <p class="muted" id="jobCount">Loading jobs...</p>
 <button class="secondary" id="clearFilters" type="button">Clear filters</button>
@@ -707,6 +736,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <span id="savedCount" class="muted">0 saved</span>
 </div>
 <div class="jobs" id="savedJobs"></div>
+<p class="muted saved-range" id="savedRange" role="status"></p>
 <div class="pagination" id="savedPagination" aria-label="Saved job pages"></div>
 </div>
 </section>
@@ -723,7 +753,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <div class="stat"><strong id="offerCount">0</strong><span>Offers</span></div>
 <div class="stat"><strong id="rejectedCount">0</strong><span>Rejected</span></div>
 </div>
-<div class="tracker-toolbar"><input class="field" id="trackerSearch" type="search" placeholder="Search tracked roles or companies" aria-label="Search tracked applications"><select class="field" id="trackerStatus" aria-label="Filter applications by status"><option value="">All statuses</option><option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option></select><button id="addApplication">+ Add application</button></div>
+<div class="tracker-toolbar"><input class="field" id="trackerSearch" type="search" placeholder="Search tracked roles or companies" aria-label="Search tracked applications"><select class="field" id="trackerStatus" aria-label="Filter applications by status"><option value="">All statuses</option><option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option></select><button id="addApplication">+ Add application</button><button class="secondary" id="exportTrackerCsv" type="button">Export CSV</button></div>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Job</th><th>Company</th><th>Status</th><th>Applied date</th><th>Action</th></tr></thead>
@@ -747,8 +777,8 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <h2>Saved Searches & Alerts</h2>
 <p class="muted">Save a search on this device. Alerts are checked when you open the website; there is no background notification service on static hosting.</p>
 <div class="controls">
-<input class="field" id="alertQuery" placeholder="Role or skill">
-<select class="field" id="alertRegion"><option>All</option><option>India</option><option>Global</option><option>Remote</option></select>
+<input class="field" id="alertQuery" aria-label="Role or skill for saved search" placeholder="Role or skill">
+<select class="field" id="alertRegion" aria-label="Region for saved search"><option>All</option><option>India</option><option>Global</option><option>Remote</option></select>
 <button id="saveSearch">Save search</button>
 </div>
 <div id="savedSearchList" class="tool-output">No saved searches yet.</div>
@@ -821,7 +851,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <h3>Backup & Privacy</h3>
 <p class="muted">Export or restore locally stored saved jobs and applications. This backup stays on your device.</p>
 <button id="exportBackup">Export personal data</button>
-<input type="file" id="restoreBackup" accept="application/json">
+<input type="file" id="restoreBackup" accept="application/json" aria-label="Restore personal data backup file">
 <button class="secondary" id="clearPersonalData">Clear personal data</button>
 <div class="tool-output" id="backupOutput">Your personal data remains in this browser until cleared.</div>
 </div>
@@ -834,7 +864,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <h2>Company Directory</h2>
 <p class="muted">Browse the JobRadar master directory. A company appearing here does not mean it currently has a vacancy on JobRadar.</p>
 <div class="company-directory-tools">
-<input class="field" id="companyDirectorySearch" type="search" placeholder="Search companies by name, industry or category...">
+<input class="field" id="companyDirectorySearch" type="search" aria-label="Search companies by name, industry or category" placeholder="Search companies by name, industry or category...">
 <select class="field" id="companyDirectoryCategory" aria-label="Filter companies by category"><option value="">All company categories</option></select>
 <select class="field" id="companyDirectorySort" aria-label="Sort companies"><option value="name">Name A–Z</option><option value="jobs">Most active listings</option></select>
 </div>
@@ -899,20 +929,31 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <h2 id="modalTitle">Add Application</h2>
 <form id="applicationForm">
 <input type="hidden" id="applicationId"><input type="hidden" id="applicationJobId">
-<label>Job title</label><input id="appJob" required>
-<label>Company</label><input id="appCompany" required>
-<label>Status</label>
+<label for="appJob">Job title</label><input id="appJob" required>
+<label for="appCompany">Company</label><input id="appCompany" required>
+<label for="appStatus">Status</label>
 <select id="appStatus">
 <option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option>
 </select>
-<label>Application date</label><input type="date" id="appDate">
-<label>Interview date</label><input type="date" id="interviewDate">
-<label>Notes</label><textarea id="appNotes"></textarea>
+<label for="appDate">Application date</label><input type="date" id="appDate">
+<label for="interviewDate">Interview date</label><input type="date" id="interviewDate">
+<label for="appNotes">Notes</label><textarea id="appNotes"></textarea>
 <div class="modal-actions">
 <button type="button" class="secondary" id="closeModal">Cancel</button>
 <button type="submit">Save application</button>
 </div>
 </form>
+</div>
+</div>
+
+<div class="modal" id="confirmModal">
+<div class="modal-content" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+<h2 id="confirmTitle">Are you sure?</h2>
+<p class="muted" id="confirmMessage"></p>
+<div class="modal-actions">
+<button type="button" class="secondary" id="confirmCancel">Cancel</button>
+<button type="button" class="confirm-danger" id="confirmOk">Delete</button>
+</div>
 </div>
 </div>
 
@@ -929,6 +970,167 @@ let lastModalTrigger = null;
 const JOBS_PER_PAGE = 12;
 const COMPANIES_PER_PAGE = 12;
 
+const DATE_FMT = new Intl.DateTimeFormat("en-IN", {day:"numeric", month:"short", year:"numeric"});
+
+function debounce(fn, wait = 180) {
+  let timer = null;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), wait);
+  };
+}
+
+let feedMeta = {};
+let descriptionsLoaded = false;
+let descriptionsPromise = null;
+let fullFeedLoaded = false;
+let fullFeedPromise = null;
+let pendingJobId = "";
+
+function getActiveJobs(jobs = allJobs) {
+  return jobs.filter(job => (job.availability_status || "") === "active");
+}
+
+function computeJobStats(jobs = allJobs) {
+  const active = getActiveJobs(jobs);
+  const categories = {};
+  active.forEach(job => {
+    const category = job.category || "Other";
+    categories[category] = (categories[category] || 0) + 1;
+  });
+  const closedInFeed = jobs.filter(job => job.availability_status === "closed").length;
+  const unverifiedInFeed = jobs.filter(
+    job => (job.availability_status || "unverified") === "unverified"
+  ).length;
+  return {
+    active,
+    total: active.length,
+    india: active.filter(job => regionOf(job) === "India").length,
+    global: active.filter(job => regionOf(job) === "Global").length,
+    remote: active.filter(remote).length,
+    companies: new Set(active.map(job => job.company).filter(Boolean)).size,
+    categories,
+    // Closed/unverified totals come from feed metadata until the full
+    // feed is lazy-loaded, so counters stay accurate on the split feed.
+    closed: fullFeedLoaded ? closedInFeed : Number(feedMeta.closed_jobs ?? closedInFeed),
+    unverified: fullFeedLoaded ? unverifiedInFeed : Number(feedMeta.unverified_jobs ?? unverifiedInFeed),
+    verifyUnknown: active.filter(job => job.verification_status !== "verified").length
+  };
+}
+
+function relativeTime(job) {
+  const timestamp = Date.parse(job.posted_at || job.first_detected_at || "");
+  if (!Number.isFinite(timestamp)) return "";
+  const days = Math.floor((Date.now() - timestamp) / 86400000);
+  if (days <= 0) return "today";
+  if (days === 1) return "1d ago";
+  if (days < 7) return days + "d ago";
+  if (days < 30) return Math.floor(days / 7) + "w ago";
+  if (days < 365) return Math.floor(days / 30) + "mo ago";
+  return Math.floor(days / 365) + "y ago";
+}
+
+function cleanDescriptionText(value) {
+  return String(value || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 5000);
+}
+
+function buildJobSearch(job) {
+  job._search = [job.title, job.company, job.location, job.category,
+    job.work_mode, job.job_type, job.experience, job.city, job.state, job.country,
+    String(job.description || "").slice(0, 900)].join(" ").toLowerCase();
+}
+
+async function loadDescriptions() {
+  if (descriptionsLoaded) return true;
+  if (descriptionsPromise) return descriptionsPromise;
+  descriptionsPromise = (async () => {
+    try {
+      const response = await fetch(new URL("./jobs_descriptions.json", location.href), {cache: "no-cache"});
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const map = await response.json();
+      const descriptions = map && typeof map === "object"
+        ? (map.descriptions && typeof map.descriptions === "object" ? map.descriptions : map)
+        : {};
+      allJobs.forEach(job => {
+        const text = descriptions[String(job.id)];
+        if (typeof text === "string" && text) {
+          job.description = text;
+          buildJobSearch(job);
+        }
+      });
+      descriptionsLoaded = true;
+      return true;
+    } catch (error) {
+      console.warn("Job descriptions unavailable:", error);
+      descriptionsLoaded = true; // do not retry in a render loop
+      return false;
+    } finally {
+      descriptionsPromise = null;
+    }
+  })();
+  return descriptionsPromise;
+}
+
+async function ensureDescription(job) {
+  if (job.description) return cleanDescriptionText(job.description);
+  await loadDescriptions();
+  return cleanDescriptionText(job.description);
+}
+
+async function ensureFullFeed() {
+  if (fullFeedLoaded) return true;
+  if (fullFeedPromise) return fullFeedPromise;
+  fullFeedPromise = (async () => {
+    try {
+      const response = await fetch(new URL("./jobs_public.json", location.href), {cache: "no-cache"});
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const data = await response.json();
+      if (!data || !Array.isArray(data.jobs)) throw new Error("Full feed is missing its jobs array");
+      allJobs = data.jobs;
+      allJobs.forEach(buildJobSearch);
+      fullFeedLoaded = true;
+      descriptionsLoaded = true;
+      stats();
+      filtersInit();
+      renderJobs();
+      renderLatest();
+      renderSaved();
+      renderCompanies();
+      return true;
+    } catch (error) {
+      console.warn("Full job feed unavailable:", error);
+      fullFeedLoaded = true; // do not retry in a render loop
+      return false;
+    } finally {
+      fullFeedPromise = null;
+    }
+  })();
+  return fullFeedPromise;
+}
+
+function updateStaleBanner(lastUpdated) {
+  const banner = $("staleBanner");
+  if (!banner) return;
+  const timestamp = Date.parse(lastUpdated || "");
+  const ageMs = Date.now() - timestamp;
+  if (!Number.isFinite(timestamp) || ageMs <= 12 * 60 * 60 * 1000) {
+    banner.hidden = true;
+    banner.textContent = "";
+    return;
+  }
+  const hours = Math.floor(ageMs / 3600000);
+  const ageText = hours < 48 ? hours + " hours" : Math.floor(hours / 24) + " days";
+  banner.textContent = "Job data may be stale: last updated " + ageText +
+    " ago (" + DATE_FMT.format(new Date(timestamp)) + "). Listings are normally refreshed every six hours.";
+  banner.hidden = false;
+}
+
 function readStore(key, fallback) {
   try {
     const value = JSON.parse(localStorage.getItem(key));
@@ -939,6 +1141,7 @@ function readStore(key, fallback) {
 }
 
 let savedIds = readStore("jobradar-saved", []);
+let savedIdSet = new Set(savedIds.map(String));
 let applications = readStore("jobradar-applications", []);
 
 const idOf = job => String(job.id || job.source_url || job.title + job.company);
@@ -951,6 +1154,7 @@ function timeOf(job) {
 }
 
 function persist() {
+  savedIds = [...savedIdSet];
   try {
     localStorage.setItem("jobradar-saved", JSON.stringify(savedIds));
     localStorage.setItem("jobradar-applications", JSON.stringify(applications));
@@ -960,22 +1164,21 @@ function persist() {
 }
 
 function stats() {
-  $("statAll").textContent = allJobs.length;
-  $("statIndia").textContent = allJobs.filter(j => regionOf(j) === "India").length;
-  $("statGlobal").textContent = allJobs.filter(j => regionOf(j) === "Global").length;
-  $("statRemote").textContent = allJobs.filter(remote).length;
-  $("statActive").textContent = allJobs.filter(j => j.availability_status === "active").length;
-  $("statClosed").textContent = allJobs.filter(j => j.availability_status === "closed").length;
-  $("statUnverified").textContent = allJobs.filter(j => (j.availability_status || "unverified") === "unverified").length;
-  $("verifyActive").textContent = allJobs.filter(j => j.availability_status === "active").length;
-  $("verifyClosed").textContent = allJobs.filter(j => j.availability_status === "closed").length;
-  $("verifyUnknown").textContent = allJobs.filter(j => j.verification_status !== "verified").length;
-  $("insightIndia").textContent = allJobs.filter(j => regionOf(j) === "India").length;
-  $("insightRemote").textContent = allJobs.filter(remote).length;
-  $("insightCompanies").textContent = new Set(allJobs.map(j => j.company)).size;
-  const cats = {};
-  allJobs.filter(j => j.availability_status === "active").forEach(j => cats[j.category || "Other"] = (cats[j.category || "Other"] || 0) + 1);
-  $("topCategories").textContent = "Category distribution: " + Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>k+" ("+v+")").join(" · ");
+  const jobStats = computeJobStats();
+  $("statAll").textContent = jobStats.total;
+  $("statIndia").textContent = jobStats.india;
+  $("statGlobal").textContent = jobStats.global;
+  $("statRemote").textContent = jobStats.remote;
+  $("statActive").textContent = jobStats.total;
+  $("statClosed").textContent = jobStats.closed;
+  $("statUnverified").textContent = jobStats.unverified;
+  $("verifyActive").textContent = jobStats.total;
+  $("verifyClosed").textContent = jobStats.closed;
+  $("verifyUnknown").textContent = jobStats.verifyUnknown;
+  $("insightIndia").textContent = jobStats.india;
+  $("insightRemote").textContent = jobStats.remote;
+  $("insightCompanies").textContent = jobStats.companies;
+  $("topCategories").textContent = "Category distribution: " + Object.entries(jobStats.categories).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>k+" ("+v+")").join(" · ");
 }
 
 function fillSelect(id, values, placeholder) {
@@ -1004,7 +1207,7 @@ function populateHomeLocations() {
   const select = $("homeLocationFilter");
   if (!select) return;
   const current = select.value;
-  const locations = [...new Set(allJobs.map(job => String(job.location || "").trim())
+  const locations = [...new Set(getActiveJobs().map(job => String(job.location || "").trim())
     .filter(value => value && value.toLowerCase() !== "not specified"))].sort((a,b)=>a.localeCompare(b));
   select.innerHTML = '<option value="">All locations</option>';
   locations.forEach(location => {
@@ -1021,7 +1224,7 @@ function renderHomePopularSearches() {
   if (!box) return;
   box.innerHTML = "";
   const counts = new Map();
-  allJobs.forEach(job => {
+  getActiveJobs().forEach(job => {
     const category = String(job.category || "").trim();
     if (category && category !== "Not specified") counts.set(category, (counts.get(category) || 0) + 1);
   });
@@ -1071,10 +1274,11 @@ function applyHomeSearch(event) {
 }
 
 function filtersInit() {
-  fillSelect("locationFilter", [...new Set(allJobs.map(j => j.location).filter(x => x && x !== "Not specified"))].sort(), "All locations");
-  fillSelect("companyFilter", [...new Set(allJobs.map(j => j.company).filter(Boolean))].sort(), "All companies");
-  const jobTypes = [...new Set(allJobs.map(job => String(job.job_type || "").trim()).filter(value => value && value !== "Not specified"))].sort();
-  const experiences = [...new Set(allJobs.map(job => String(job.experience || "").trim()).filter(value => value && value !== "Not specified"))].sort();
+  const activeJobs = getActiveJobs();
+  fillSelect("locationFilter", [...new Set(activeJobs.map(j => j.location).filter(x => x && x !== "Not specified"))].sort(), "All locations");
+  fillSelect("companyFilter", [...new Set(activeJobs.map(j => j.company).filter(Boolean))].sort(), "All companies");
+  const jobTypes = [...new Set(activeJobs.map(job => String(job.job_type || "").trim()).filter(value => value && value !== "Not specified"))].sort();
+  const experiences = [...new Set(activeJobs.map(job => String(job.experience || "").trim()).filter(value => value && value !== "Not specified"))].sort();
   fillSelect("jobTypeFilter", jobTypes, jobTypes.length ? "All job types" : "Job type not supplied by current sources");
   fillSelect("experienceFilter", experiences, experiences.length ? "All experience levels" : "Experience not supplied by current sources");
   populateHomeLocations();
@@ -1085,6 +1289,7 @@ function card(job) {
   const id = idOf(job);
   const article = document.createElement("article");
   article.className = "job job-card";
+  article.dataset.jobId = id;
 
   const avatar = document.createElement("span");
   avatar.className = "job-card__avatar";
@@ -1156,13 +1361,16 @@ function card(job) {
   const summary = document.createElement("summary");
   summary.textContent = "View job details";
   const description = document.createElement("p");
-  description.textContent = String(job.description || "")
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 5000) || "No description supplied by source.";
+  let descriptionReady = Boolean(job.description);
+  description.textContent = descriptionReady
+    ? cleanDescriptionText(job.description) || "No description supplied by source."
+    : "Loading description…";
+  details.addEventListener("toggle", async () => {
+    if (!details.open || descriptionReady) return;
+    const text = await ensureDescription(job);
+    description.textContent = text || "No description supplied by source.";
+    descriptionReady = true;
+  });
   details.append(summary, description);
   article.append(details);
 
@@ -1171,12 +1379,18 @@ function card(job) {
   const date = document.createElement("p");
   const postedTimestamp = Date.parse(job.posted_at || "");
   const detectedTimestamp = Date.parse(job.first_detected_at || "");
-  const dateFormatter = new Intl.DateTimeFormat("en-IN", {day:"numeric", month:"short", year:"numeric"});
+  const relative = relativeTime(job);
   date.textContent = Number.isFinite(postedTimestamp)
-    ? "Posted " + dateFormatter.format(new Date(postedTimestamp))
+    ? "Posted " + DATE_FMT.format(new Date(postedTimestamp))
     : Number.isFinite(detectedTimestamp)
-      ? "First seen " + dateFormatter.format(new Date(detectedTimestamp))
+      ? "First seen " + DATE_FMT.format(new Date(detectedTimestamp))
       : "Date not available";
+  if (relative) {
+    const relativeSpan = document.createElement("span");
+    relativeSpan.className = "job-card__relative";
+    relativeSpan.textContent = " · " + relative;
+    date.append(relativeSpan);
+  }
   footer.append(date);
   article.append(footer);
 
@@ -1202,15 +1416,16 @@ function card(job) {
   const save = document.createElement("button");
   save.className = "secondary";
   save.dataset.saveJob = id;
-  save.setAttribute("aria-pressed", String(savedIds.includes(id)));
-  save.textContent = savedIds.includes(id) ? "♥ Saved" : "♡ Save";
+  save.setAttribute("aria-pressed", String(savedIdSet.has(id)));
+  save.textContent = savedIdSet.has(id) ? "♥ Saved" : "♡ Save";
   save.onclick = () => {
-    savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id];
+    if (savedIdSet.has(id)) savedIdSet.delete(id);
+    else savedIdSet.add(id);
     persist();
     document.querySelectorAll("[data-save-job]").forEach(btn => {
       if (btn.dataset.saveJob === id) {
-        btn.textContent = savedIds.includes(id) ? "♥ Saved" : "♡ Save";
-        btn.setAttribute("aria-pressed", String(savedIds.includes(id)));
+        btn.textContent = savedIdSet.has(id) ? "♥ Saved" : "♡ Save";
+        btn.setAttribute("aria-pressed", String(savedIdSet.has(id)));
       }
     });
     renderSaved();
@@ -1226,6 +1441,33 @@ function card(job) {
     openModal(existing || null, existing ? null : job);
   };
   actions.append(track);
+
+  const copyLink = document.createElement("button");
+  copyLink.type = "button";
+  copyLink.className = "secondary copy-link-btn";
+  copyLink.setAttribute("aria-live", "polite");
+  copyLink.textContent = "Copy link";
+  copyLink.onclick = async () => {
+    const shareUrl = location.origin + location.pathname + "#jobs?job=" + encodeURIComponent(id);
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      copied = true;
+    } catch {
+      const helper = document.createElement("textarea");
+      helper.value = shareUrl;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.opacity = "0";
+      document.body.append(helper);
+      helper.select();
+      try { copied = document.execCommand("copy"); } catch { copied = false; }
+      helper.remove();
+    }
+    copyLink.textContent = copied ? "Link copied ✓" : "Copy failed";
+    setTimeout(() => { copyLink.textContent = "Copy link"; }, 1600);
+  };
+  actions.append(copyLink);
 
   article.append(actions);
   return article;
@@ -1259,20 +1501,86 @@ function renderPager(containerId, page, total, pageSize, onPage) {
   box.append(summary, controls);
 }
 
+
+function syncRegionCategoryButtons() {
+  document.querySelectorAll("[data-region]").forEach(button =>
+    button.classList.toggle("active", button.dataset.region === selectedRegion));
+  document.querySelectorAll("[data-category]").forEach(button =>
+    button.classList.toggle("active", button.dataset.category === selectedCategory));
+}
+
+function renderActiveFilterChips() {
+  const bar = $("activeFilterChips");
+  if (!bar) return;
+  const chips = [];
+  const query = $("searchInput").value.trim();
+  if (query) chips.push({label: "Search: " + query, clear: () => { $("searchInput").value = ""; if ($("homeSearchInput")) $("homeSearchInput").value = ""; }});
+  if (selectedDiscoveryMode === "internships") chips.push({label: "Internships", clear: () => { selectedDiscoveryMode = ""; }});
+  if (selectedRegion !== "All") chips.push({label: "Region: " + selectedRegion, clear: () => { selectedRegion = "All"; }});
+  if (selectedCategory !== "All") chips.push({label: "Category: " + selectedCategory, clear: () => { selectedCategory = "All"; }});
+  const selectChips = [
+    ["locationFilter", "Location"], ["companyFilter", "Company"],
+    ["workFilter", "Work mode"], ["jobTypeFilter", "Job type"],
+    ["experienceFilter", "Experience"], ["indiaEligibilityFilter", "India eligibility"]
+  ];
+  selectChips.forEach(([id, label]) => {
+    const select = $(id);
+    if (select && select.value) {
+      const text = select.options[select.selectedIndex]?.textContent || select.value;
+      chips.push({label: label + ": " + text, clear: () => { select.value = ""; }});
+    }
+  });
+  const status = $("statusFilter")?.value || "active";
+  if (status !== "active") {
+    const select = $("statusFilter");
+    chips.push({
+      label: "Status: " + (select.options[select.selectedIndex]?.textContent || status),
+      clear: () => { select.value = "active"; }
+    });
+  }
+  bar.innerHTML = "";
+  bar.hidden = chips.length === 0;
+  chips.forEach(chip => {
+    const item = document.createElement("span");
+    item.className = "active-filter-chip";
+    const text = document.createElement("span");
+    text.textContent = chip.label;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Remove filter " + chip.label);
+    remove.onclick = () => {
+      chip.clear();
+      syncRegionCategoryButtons();
+      currentJobsPage = 1;
+      renderJobs();
+    };
+    item.append(text, remove);
+    bar.append(item);
+  });
+}
+
 function renderJobs() {
   const query = $("searchInput").value.toLowerCase().trim();
   const location = $("locationFilter").value;
   // If the query identifies a company in the master directory, treat it as a
   // company search. Do not return jobs that merely mention that company in
   // their descriptions, skills, or unrelated text.
+  const normalizedQuery = query ? normalizeCompanyKey(query) : "";
   const queryCompanyMatches = query
-    ? companyMaster.filter(item => [item.name, ...(item.aliases || [])]
-        .some(name => {
-          const normalized = normalizeCompanyKey(name);
-          return normalized === normalizeCompanyKey(query) ||
-            normalized.startsWith(normalizeCompanyKey(query));
-        }))
+    ? companyMaster.filter(item => (item._normNames || [normalizeCompanyKey(item.name)])
+        .some(normalized => normalized === normalizedQuery ||
+          normalized.startsWith(normalizedQuery)))
     : [];
+  // Description search needs the lazy descriptions map; closed/unverified
+  // statuses need the full feed. Both load once, then re-render.
+  if (query && !queryCompanyMatches.length && !descriptionsLoaded) {
+    loadDescriptions().then(() => renderJobs());
+  }
+  const requestedStatus = $("statusFilter")?.value || "active";
+  if (requestedStatus !== "active" && !fullFeedLoaded) {
+    ensureFullFeed();
+  }
   const company = $("companyFilter").value;
   const work = $("workFilter").value;
   const jobType = $("jobTypeFilter")?.value || "";
@@ -1313,6 +1621,7 @@ function renderJobs() {
   else if(sort === "title") rows.sort((a,b) => String(a.title).localeCompare(String(b.title)));
   else rows.sort((a,b) => timeOf(b) - timeOf(a));
 
+  renderActiveFilterChips();
   const pages = Math.max(1, Math.ceil(rows.length / JOBS_PER_PAGE));
   currentJobsPage = Math.min(currentJobsPage, pages);
   $("jobCount").textContent = rows.length ? "Showing " + (Math.min((currentJobsPage - 1) * JOBS_PER_PAGE + 1, rows.length)) + "–" + Math.min(currentJobsPage * JOBS_PER_PAGE, rows.length) + " of " + rows.length + " jobs" : "0 jobs found";
@@ -1342,7 +1651,7 @@ function renderLatest() {
   const box = $("latestJobs");
   box.innerHTML = "";
 
-  allJobs.filter(j => j.availability_status === "active").sort((a,b) => timeOf(b) - timeOf(a)).slice(0,4)
+  getActiveJobs().sort((a,b) => timeOf(b) - timeOf(a)).slice(0,4)
     .forEach(job => box.append(card(job)));
 
   if(!allJobs.length) box.textContent = "No jobs available.";
@@ -1352,11 +1661,17 @@ function renderSaved() {
   const box = $("savedJobs");
   box.innerHTML = "";
 
-  const rows = allJobs.filter(job => savedIds.includes(idOf(job)));
+  const rows = allJobs.filter(job => savedIdSet.has(idOf(job)));
   $("savedCount").textContent = rows.length + " saved";
+  // Saved jobs that have since closed are not in the active index;
+  // lazy-load the full feed once so they still appear here.
+  if (allJobs.length && savedIdSet.size > rows.length && !fullFeedLoaded) {
+    ensureFullFeed();
+  }
 
   if(!rows.length) {
     $("savedPagination").innerHTML = "";
+    $("savedRange").textContent = "";
     box.innerHTML = '<div class="empty empty-state"><span class="empty-state__icon" aria-hidden="true">♡</span><h3>Your shortlist starts here</h3><p>Save roles while browsing and they will appear in this space.</p><button type="button" id="browseJobsFromSaved">Explore jobs</button></div>';
     $("browseJobsFromSaved").onclick = () => { location.hash = "jobs"; showView("jobs"); };
     return;
@@ -1365,6 +1680,7 @@ function renderSaved() {
   const pages = Math.max(1, Math.ceil(rows.length / JOBS_PER_PAGE));
   currentSavedPage = Math.min(currentSavedPage, pages);
   const start = (currentSavedPage - 1) * JOBS_PER_PAGE;
+  $("savedRange").textContent = "Showing " + (start + 1) + "–" + Math.min(start + JOBS_PER_PAGE, rows.length) + " of " + rows.length + " saved jobs";
   rows.slice(start, start + JOBS_PER_PAGE).forEach(job => box.append(card(job)));
   renderPager("savedPagination", currentSavedPage, rows.length, JOBS_PER_PAGE, page => {
     currentSavedPage = page;
@@ -1435,8 +1751,11 @@ function renderApps() {
     remove.className = "secondary";
     remove.textContent = "Delete";
     remove.style.marginLeft = "5px";
-    remove.onclick = () => {
-      if(!confirm("Delete this application record for " + (app.jobTitle || "this job") + " at " + (app.company || "this company") + "?")) return;
+    remove.onclick = async () => {
+      const confirmed = await confirmDialog(
+        "Delete this application record for " + (app.jobTitle || "this job") + " at " + (app.company || "this company") + "?",
+        {title: "Delete application?", confirmText: "Delete"});
+      if (!confirmed) return;
       applications = applications.filter(x => x.id !== app.id);
       persist();
       renderApps();
@@ -1452,6 +1771,76 @@ function renderApps() {
   });
 }
 
+
+const overlayStack = [];
+function openOverlay(modal, trigger, focusSelector) {
+  overlayStack.push({modal, trigger: trigger || document.activeElement});
+  modal.classList.add("show");
+  document.body.classList.add("modal-open");
+  [...document.body.children].forEach(child => {
+    if (child !== modal && !overlayStack.some(entry => entry.modal === child) && "inert" in child) {
+      if (child.dataset.prevInert === undefined) child.dataset.prevInert = child.inert ? "1" : "";
+      child.inert = true;
+    }
+  });
+  const target = focusSelector ? modal.querySelector(focusSelector) : null;
+  const focusable = modal.querySelectorAll("button, input, select, textarea, a[href]");
+  (target || focusable[0])?.focus();
+}
+function closeOverlay(modal) {
+  const index = overlayStack.findIndex(entry => entry.modal === modal);
+  const entry = index >= 0 ? overlayStack.splice(index, 1)[0] : null;
+  modal.classList.remove("show");
+  if (!overlayStack.length) {
+    document.body.classList.remove("modal-open");
+    [...document.body.children].forEach(child => {
+      if ("inert" in child && child.dataset.prevInert !== undefined) {
+        child.inert = child.dataset.prevInert === "1";
+        delete child.dataset.prevInert;
+      }
+    });
+  }
+  if (entry?.trigger && document.contains(entry.trigger)) entry.trigger.focus();
+}
+function trapOverlayKeydown(event) {
+  const top = overlayStack[overlayStack.length - 1];
+  if (!top) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    if (top.modal.id === "confirmModal") settleConfirm(false);
+    else closeOverlay(top.modal);
+    return;
+  }
+  if (event.key !== "Tab") return;
+  const focusable = [...top.modal.querySelectorAll("button, input, select, textarea, a[href]")]
+    .filter(el => !el.disabled && el.offsetParent !== null);
+  if (!focusable.length) return;
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+}
+document.addEventListener("keydown", trapOverlayKeydown);
+
+let confirmResolve = null;
+function settleConfirm(value) {
+  closeOverlay($("confirmModal"));
+  if (confirmResolve) { confirmResolve(value); confirmResolve = null; }
+}
+function confirmDialog(message, options = {}) {
+  $("confirmTitle").textContent = options.title || "Are you sure?";
+  $("confirmMessage").textContent = message;
+  $("confirmOk").textContent = options.confirmText || "Delete";
+  return new Promise(resolve => {
+    confirmResolve = resolve;
+    openOverlay($("confirmModal"), document.activeElement, "#confirmCancel");
+  });
+}
+$("confirmCancel").onclick = () => settleConfirm(false);
+$("confirmOk").onclick = () => settleConfirm(true);
+$("confirmModal").onclick = event => {
+  if (event.target === $("confirmModal")) settleConfirm(false);
+};
+
 function openModal(app = null, job = null) {
   lastModalTrigger = document.activeElement;
   $("applicationForm").reset();
@@ -1464,13 +1853,11 @@ function openModal(app = null, job = null) {
   $("interviewDate").value = app?.interviewDate || "";
   $("appNotes").value = app?.notes || "";
   $("modalTitle").textContent = app ? "Edit Application" : "Add Application";
-  $("applicationModal").classList.add("show");
-  $("appJob").focus();
+  openOverlay($("applicationModal"), lastModalTrigger, "#appJob");
 }
 
 function closeModal() {
-  $("applicationModal").classList.remove("show");
-  if (lastModalTrigger && document.contains(lastModalTrigger)) lastModalTrigger.focus();
+  closeOverlay($("applicationModal"));
   lastModalTrigger = null;
 }
 
@@ -1625,10 +2012,10 @@ function renderCompanies() {
   const category = $("companyDirectoryCategory")?.value || "";
   const sort = $("companyDirectorySort")?.value || "name";
   const rows = companyMaster.filter(company => {
-    const searchable = [company.name, ...(company.aliases || []), ...(company.categories || [])].join(" ").toLowerCase();
+    const searchable = company._search || "";
     return (!query || searchable.includes(query)) && (!category || (company.categories || []).includes(category));
   }).sort((a,b) => sort === "jobs"
-    ? jobsForCompany(b).filter(job => job.availability_status === "active").length - jobsForCompany(a).filter(job => job.availability_status === "active").length || String(a.name).localeCompare(String(b.name))
+    ? getActiveJobs(jobsForCompany(b)).length - getActiveJobs(jobsForCompany(a)).length || String(a.name).localeCompare(String(b.name))
     : String(a.name).localeCompare(String(b.name)));
 
   $("companyDirectoryCount").textContent = rows.length + " matching companies · " + companyMaster.length + " in directory";
@@ -1658,7 +2045,7 @@ function renderCompanies() {
     card.append(identity);
 
     const companyJobs = jobsForCompany(company);
-    const activeCount = companyJobs.filter(job => (job.availability_status || "unverified") === "active").length;
+    const activeCount = getActiveJobs(companyJobs).length;
     const statusText = activeCount > 0
       ? "Active JobRadar listings"
       : company.vacancy_status === "closed"
@@ -1754,11 +2141,18 @@ function renderCompanies() {
 
 async function loadCompanyMaster() {
   try {
-    const response = await fetch("./company_master.json", {cache:"no-store"});
+    const response = await fetch(new URL("./company_master.json", location.href), {cache:"no-cache"});
     if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
     if (!Array.isArray(data.companies)) throw new Error("companies array missing");
     companyMaster = data.companies;
+    companyMaster.forEach(company => {
+      company._search = [company.name, ...(company.aliases || []),
+        ...(company.categories || []), company.organization_type || "",
+        company.headquarters || ""].join(" ").toLowerCase();
+      company._normNames = [company.name, ...(company.aliases || [])]
+        .map(normalizeCompanyKey).filter(Boolean);
+    });
     initCompanyDirectory();
     if (location.hash.startsWith("#company/")) renderCompanyProfile();
   } catch (error) {
@@ -1779,32 +2173,21 @@ function render() {
 
 function clearFilters() {
   currentJobsPage = 1;
-  $("searchInput").value = "";
-  $("locationFilter").value = "";
   selectedDiscoveryMode = "";
+  selectedRegion = "All";
+  selectedCategory = "All";
+  $("searchInput").value = "";
   if ($("homeSearchInput")) $("homeSearchInput").value = "";
   if ($("homeLocationFilter")) $("homeLocationFilter").value = "";
+  $("locationFilter").value = "";
   $("companyFilter").value = "";
   $("workFilter").value = "";
   $("jobTypeFilter").value = "";
   $("experienceFilter").value = "";
   $("indiaEligibilityFilter").value = "";
+  $("statusFilter").value = "active";
   $("sortFilter").value = "latest";
-  $("homeSearchInput").value = "";
-  $("homeLocationFilter").value = "";
-  selectedDiscoveryMode = "";
-  $("statusFilter").value = "all";
-  selectedRegion = "All";
-  selectedCategory = "All";
-
-  document.querySelectorAll("[data-region]").forEach(button =>
-    button.classList.toggle("active", button.dataset.region === "All")
-  );
-
-  document.querySelectorAll("[data-category]").forEach(button =>
-    button.classList.toggle("active", button.dataset.category === "All")
-  );
-
+  syncRegionCategoryButtons();
   renderJobs();
 }
 
@@ -1815,14 +2198,24 @@ async function loadJobs() {
   $("jobList").innerHTML = '<div class="skeleton-card" aria-hidden="true"></div>'.repeat(4) + '<span class="sr-only" role="status">Loading job database</span>';
 
   try {
-    const feedUrl = new URL("./jobs_public.json", document.baseURI);
-    let response = await fetch(feedUrl.href, {cache:"no-store", signal:controller.signal});
-
-    // Backward-compatible fallback until the first compact feed has been published.
-    if(response.status === 404) {
-      response = await fetch(new URL("./jobs.json", document.baseURI).href, {
-        cache:"no-store",
-        signal:controller.signal
+    // Split feed first: active jobs only, no descriptions (fast first load).
+    let response = await fetch(new URL("./jobs_active_index.json", location.href), {
+      cache: "no-cache",
+      signal: controller.signal
+    });
+    let loadedSplitFeed = response.ok;
+    // Backward-compatible fallbacks until the split feed is published.
+    if (response.status === 404) {
+      response = await fetch(new URL("./jobs_public.json", location.href), {
+        cache: "no-cache",
+        signal: controller.signal
+      });
+      loadedSplitFeed = false;
+    }
+    if (response.status === 404) {
+      response = await fetch(new URL("./jobs.json", location.href), {
+        cache: "no-cache",
+        signal: controller.signal
       });
     }
     if(!response.ok) throw new Error("HTTP " + response.status + " while loading the job feed");
@@ -1833,23 +2226,28 @@ async function loadJobs() {
       throw new Error("Job feed count does not match its records");
     }
 
+    feedMeta = data;
     allJobs = data.jobs;
-    allJobs.forEach(job => {
-      job._search = [job.title, job.company, job.location, job.category,
-        job.work_mode, job.job_type, job.experience, job.city, job.state, job.country,
-        String(job.description || "").slice(0, 900)].join(" ").toLowerCase();
-    });
+    allJobs.forEach(buildJobSearch);
+    if (!loadedSplitFeed) {
+      // Full feed already carries closed jobs and descriptions.
+      fullFeedLoaded = true;
+      descriptionsLoaded = true;
+    }
     stats();
     filtersInit();
     renderHomePopularSearches();
     render();
     renderCompanies();
+    renderSavedSearches();
     if (location.hash.startsWith("#company/")) renderCompanyProfile();
+    applyJobDeepLink();
 
     $("lastUpdated").textContent = "Last database update: " + (data.last_updated || "Not available");
     $("verificationUpdated").textContent = "Last data refresh: " + (data.last_updated || "Not available");
+    updateStaleBanner(data.last_updated);
 
-    fetch(new URL("./expiry_audit.json", document.baseURI).href, {cache:"no-store"})
+    fetch(new URL("./expiry_audit.json", location.href), {cache:"no-cache"})
       .then(r => r.ok ? r.json() : null)
       .then(a => {
         if(!a) return;
@@ -1880,6 +2278,23 @@ async function loadJobs() {
   } finally {
     clearTimeout(timeoutId);
   }
+}
+
+function applyJobDeepLink() {
+  if (!pendingJobId || !allJobs.length) return;
+  const job = allJobs.find(item => idOf(item) === pendingJobId);
+  if (!job) return;
+  $("searchInput").value = job.title || "";
+  $("statusFilter").value = (job.availability_status || "active") === "active" ? "active" : "all";
+  currentJobsPage = 1;
+  renderJobs();
+  const cardEl = document.querySelector('[data-job-id="' + CSS.escape(pendingJobId) + '"]');
+  if (cardEl) {
+    cardEl.scrollIntoView({behavior: "smooth", block: "center"});
+    const details = cardEl.querySelector("details");
+    if (details) details.open = true;
+  }
+  pendingJobId = "";
 }
 
 /* Hash router: one grouped view is visible at a time. */
@@ -1948,7 +2363,11 @@ function showView(route) {
 function routeFromHash() {
   let route = "";
   try {
-    route = decodeURIComponent(location.hash.slice(1)).trim().toLowerCase();
+    const rawHash = location.hash.slice(1);
+    const [routePart, queryPart] = rawHash.split("?");
+    route = decodeURIComponent(routePart).trim().toLowerCase();
+    const jobParam = new URLSearchParams(queryPart || "").get("job");
+    if (jobParam) pendingJobId = jobParam;
   } catch(error) {
     console.warn("Invalid navigation hash:", error);
   }
@@ -1970,6 +2389,7 @@ function routeFromHash() {
   }
   if (route === "company-profile" && !selectedCompanyId) route = "companies";
   showView(route);
+  if (route === "jobs") applyJobDeepLink();
 }
 
 window.addEventListener("hashchange", routeFromHash);
@@ -2055,11 +2475,7 @@ routeFromHash();
 
 $("searchBtn").onclick = () => { renderJobs(); if(location.hash !== "#jobs") location.hash = "jobs"; else showView("jobs"); };
 $("searchInput").addEventListener("keydown", event => { if(event.key === "Enter") $("searchBtn").click(); });
-let searchDebounce = null;
-$("searchInput").oninput = () => {
-  clearTimeout(searchDebounce);
-  searchDebounce = setTimeout(() => { currentJobsPage = 1; renderJobs(); }, 180);
-};
+$("searchInput").oninput = debounce(() => { currentJobsPage = 1; renderJobs(); }, 180);
 
 ["locationFilter", "companyFilter", "workFilter", "jobTypeFilter", "experienceFilter", "indiaEligibilityFilter", "sortFilter", "statusFilter"].forEach(id => {
   $(id).onchange = () => { currentJobsPage = 1; renderJobs(); };
@@ -2110,7 +2526,7 @@ document.querySelectorAll("#navigation a").forEach(link => {
 });
 
 $("addApplication").onclick = () => openModal();
-$("trackerSearch").oninput = renderApps;
+$("trackerSearch").oninput = debounce(renderApps, 150);
 $("trackerStatus").onchange = renderApps;
 
 $("closeModal").onclick = closeModal;
@@ -2118,17 +2534,6 @@ $("closeModal").onclick = closeModal;
 $("applicationModal").onclick = event => {
   if(event.target === $("applicationModal")) closeModal();
 };
-
-$("applicationModal").addEventListener("keydown", event => {
-  if (event.key === "Escape") { event.preventDefault(); closeModal(); return; }
-  if (event.key !== "Tab") return;
-  const focusable = [...$("applicationModal").querySelectorAll("button, input, select, textarea, a[href]")]
-    .filter(el => !el.disabled && el.offsetParent !== null);
-  if (!focusable.length) return;
-  const first = focusable[0], last = focusable[focusable.length - 1];
-  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-});
 
 $("applicationForm").onsubmit = event => {
   event.preventDefault();
@@ -2162,8 +2567,8 @@ $("applicationForm").onsubmit = event => {
 };
 
 
-function downloadText(filename, text) {
-  const blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+function downloadText(filename, text, type = "text/plain;charset=utf-8") {
+  const blob = new Blob([text], {type});
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a"); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -2221,8 +2626,25 @@ $("skillGap").onclick = () => {
   const missing=[...required].filter(x=>!mine.has(x));
   $("skillGapOutput").textContent = missing.length ? "Skills to develop:\n• " + missing.join("\n• ") : "No missing skills detected by exact text comparison. Check synonyms and proficiency manually.";
 };
+
+$("exportTrackerCsv").onclick = () => {
+  const button = $("exportTrackerCsv");
+  if (!applications.length) {
+    button.textContent = "No applications yet";
+    setTimeout(() => { button.textContent = "Export CSV"; }, 1600);
+    return;
+  }
+  const escapeCell = value => '"' + String(value ?? "").replaceAll('"', '""') + '"';
+  const rows = [["Job", "Company", "Status", "Application date", "Interview date", "Notes"]];
+  applications.forEach(app => rows.push([
+    app.jobTitle || "", app.company || "", app.status || "",
+    app.applicationDate || "", app.interviewDate || "", app.notes || ""
+  ]));
+  const csv = "\ufeff" + rows.map(row => row.map(escapeCell).join(",")).join("\r\n");
+  downloadText("jobradar-applications.csv", csv, "text/csv;charset=utf-8");
+};
 $("exportBackup").onclick = () => {
-  const data={exported_at:new Date().toISOString(),savedIds,applications};
+  const data={exported_at:new Date().toISOString(),savedIds:[...savedIdSet],applications};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="jobradar-personal-backup.json"; a.click(); URL.revokeObjectURL(url);
   $("backupOutput").textContent="Backup exported.";
@@ -2231,21 +2653,83 @@ $("restoreBackup").onchange = async event => {
   const file=event.target.files[0]; if(!file) return;
   try { const data=JSON.parse(await file.text()); if(!data || !Array.isArray(data.savedIds) || !Array.isArray(data.applications)) throw new Error("Invalid backup format");
     if(!data.savedIds.every(id => typeof id === "string") || !data.applications.every(app => app && typeof app === "object" && typeof app.id === "string" && typeof app.jobTitle === "string" && typeof app.company === "string" && ["Saved","Applied","Interview","Offer","Rejected"].includes(app.status))) throw new Error("Backup contains invalid application records");
-    savedIds=data.savedIds; applications=data.applications; persist(); render(); $("backupOutput").textContent="Backup restored.";
+    savedIds=data.savedIds; savedIdSet=new Set(data.savedIds.map(String)); applications=data.applications; persist(); render(); $("backupOutput").textContent="Backup restored.";
   } catch(e) {$("backupOutput").textContent="Restore failed: "+e.message;}
 };
-$("clearPersonalData").onclick = () => {
-  if(!confirm("Delete saved jobs and application tracker data from this browser? This cannot be undone unless you exported a backup.")) return;
-  savedIds=[]; applications=[]; persist(); render(); $("backupOutput").textContent="Personal data cleared.";
+$("clearPersonalData").onclick = async () => {
+  const confirmed = await confirmDialog(
+    "Delete saved jobs and application tracker data from this browser? This cannot be undone unless you exported a backup.",
+    {title: "Clear personal data?", confirmText: "Clear data"});
+  if (!confirmed) return;
+  savedIdSet.clear(); applications=[]; persist(); render(); $("backupOutput").textContent="Personal data cleared.";
 };
 
 
 /* Motion is managed by the unified flagship observer below. The previous
    observer conflicted with .rv opacity/transform and made job cards appear static. */
-if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.warn));
+
+let savedSearches = readStore("jobradar-saved-searches", []);
+function renderSavedSearches() {
+  const box = $("savedSearchList");
+  if (!box) return;
+  box.innerHTML = "";
+  if (!savedSearches.length) {
+    box.textContent = "No saved searches yet.";
+    return;
+  }
+  savedSearches.forEach((search, index) => {
+    const row = document.createElement("div");
+    const matches = getActiveJobs().filter(job =>
+      (!search.query || (job._search || "").includes(search.query.toLowerCase())) &&
+      (search.region === "All" || regionOf(job) === search.region ||
+        (search.region === "Remote" && remote(job)))).length;
+    const label = document.createElement("span");
+    label.textContent = (search.query || "All roles") + " · " + search.region +
+      " — " + matches + " active match" + (matches === 1 ? "" : "es") + " ";
+    const apply = document.createElement("button");
+    apply.type = "button";
+    apply.className = "secondary";
+    apply.textContent = "View";
+    apply.onclick = () => {
+      $("searchInput").value = search.query || "";
+      selectedRegion = search.region || "All";
+      selectedCategory = "All";
+      $("statusFilter").value = "active";
+      syncRegionCategoryButtons();
+      currentJobsPage = 1;
+      renderJobs();
+      if (location.hash !== "#jobs") location.hash = "jobs"; else showView("jobs");
+    };
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "secondary";
+    remove.textContent = "Remove";
+    remove.onclick = () => {
+      savedSearches.splice(index, 1);
+      try { localStorage.setItem("jobradar-saved-searches", JSON.stringify(savedSearches)); } catch {}
+      renderSavedSearches();
+    };
+    row.append(label, apply, remove);
+    box.append(row);
+  });
+}
+$("saveSearch").onclick = () => {
+  const query = $("alertQuery").value.trim();
+  const region = $("alertRegion").value || "All";
+  if (!query && region === "All") {
+    $("savedSearchList").textContent = "Enter a role or skill, or pick a region, before saving a search.";
+    return;
+  }
+  savedSearches.push({query, region, savedAt: new Date().toISOString()});
+  try { localStorage.setItem("jobradar-saved-searches", JSON.stringify(savedSearches)); } catch {}
+  renderSavedSearches();
+};
+renderSavedSearches();
+
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register(new URL("./sw.js", location.href)).catch(console.warn));
 loadJobs();
 loadCompanyMaster();
-$("companyDirectorySearch").oninput = () => { currentCompaniesPage = 1; renderCompanies(); };
+$("companyDirectorySearch").oninput = debounce(() => { currentCompaniesPage = 1; renderCompanies(); }, 180);
 $("companyDirectoryCategory").onchange = () => { currentCompaniesPage = 1; renderCompanies(); };
 $("companyDirectorySort").onchange = () => { currentCompaniesPage = 1; renderCompanies(); };
 </script>
@@ -2460,15 +2944,14 @@ $("companyDirectorySort").onchange = () => { currentCompaniesPage = 1; renderCom
   function fillHeroData(){
     if(typeof allJobs === "undefined" || !Array.isArray(allJobs) || !allJobs.length) return;
     var set = function(id, v){ var el = byId(id); if(el) el.textContent = String(v); };
-    var active = allJobs.filter(function(j){ return (j.availability_status || "") === "active"; });
-    set("hmJobs", active.length);
-    set("hmCompanies", new Set(active.map(function(j){ return j.company; })).size);
-    set("hmIndia", active.filter(function(j){ return (j.region || "") === "India"; }).length);
+    var jobStats = (typeof computeJobStats === "function") ? computeJobStats() : null;
+    var active = (typeof getActiveJobs === "function") ? getActiveJobs() : allJobs;
+    set("hmJobs", jobStats ? jobStats.total : active.length);
+    set("hmCompanies", jobStats ? jobStats.companies : new Set(active.map(function(j){ return j.company; })).size);
+    set("hmIndia", jobStats ? jobStats.india : active.length);
     var feed = byId("heroFeed");
     if(!feed) return;
-    var sorted = allJobs.slice().sort(function(a, b){ return timeOf(b) - timeOf(a); });
-    var live = sorted.filter(function(j){ return (j.availability_status || "") === "active"; });
-    var top = (live.length >= 3 ? live : sorted).slice(0, 3);
+    var top = active.slice().sort(function(a, b){ return timeOf(b) - timeOf(a); }).slice(0, 3);
     feed.textContent = "";
     top.forEach(function(job){
       var li = document.createElement("li");
@@ -2501,9 +2984,9 @@ $("companyDirectorySort").onchange = () => { currentCompaniesPage = 1; renderCom
     function end(){
       if(finished) return; finished = true;
       intro.classList.add("out");
-      try{ sessionStorage.setItem("jrIntroSeen", "1"); }catch(e){}
-      setTimeout(heroGo, 320);
-      setTimeout(function(){ root.classList.remove("intro-on"); if(intro.parentNode) intro.parentNode.removeChild(intro); }, 1050);
+      try{ localStorage.setItem("jrIntroSeen", "1"); }catch(e){}
+      setTimeout(heroGo, 120);
+      setTimeout(function(){ root.classList.remove("intro-on"); if(intro.parentNode) intro.parentNode.removeChild(intro); }, 300);
       document.removeEventListener("keydown", onKey);
     }
     function onKey(e){ if(e.key === "Escape" || e.key === "Enter" || e.key === " ") end(); }
@@ -2511,7 +2994,7 @@ $("companyDirectorySort").onchange = () => { currentCompaniesPage = 1; renderCom
     if(skip){ skip.addEventListener("click", function(e){ e.stopPropagation(); end(); }); try{ skip.focus({preventScroll:true}); }catch(e){} }
     intro.addEventListener("click", end);
     document.addEventListener("keydown", onKey);
-    setTimeout(end, 3700);
+    setTimeout(end, 300);
   }
 
   /* 5) Staggered reveals: cards and sections, armed per view */

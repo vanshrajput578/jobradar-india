@@ -31,7 +31,7 @@ A job is marked **active** when its ID appears in the latest successful fetch of
 - **Frontend:** single-file HTML/CSS/JavaScript (`index.html`), hosted on GitHub Pages
 - **Collector:** `fetch_jobs.py` runs in GitHub Actions every six hours and on manual dispatch
 - **Sources:** `sources.json` lists public Greenhouse company boards
-- **Data:** `jobs.json` (full database), `jobs_public.json` (compact feed built by `build_public_feed.py` for fast mobile loading)
+- **Data:** `jobs.json` (full database), `jobs_public.json` (compact full feed), and the split feed built by `build_public_feed.py` for fast mobile loading: `jobs_active_index.json` (active jobs only, no descriptions — loaded first) plus `jobs_descriptions.json` (id → description map, fetched lazily when a job detail or description search needs it)
 - **Audits:** `duplicate_audit.json` (possible duplicates for manual review), `expiry_audit.json` (source checks and status transitions)
 - **Tests:** `tests/` — verification rules, company matching, location intelligence, frontend contract
 

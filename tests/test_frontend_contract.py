@@ -1,8 +1,11 @@
+import json
 import unittest
 from pathlib import Path
 
 
-HTML = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+ROOT = Path(__file__).resolve().parents[1]
+HTML = (ROOT / "index.html").read_text(encoding="utf-8")
+SW = (ROOT / "sw.js").read_text(encoding="utf-8")
 
 
 class FrontendContractTests(unittest.TestCase):
@@ -76,6 +79,82 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn('class="jobs-layout"', HTML)
         self.assertIn('class="jobs-filters"', HTML)
         self.assertIn("job-card__avatar", HTML)
+
+    def test_split_feed_files_are_active_only_without_descriptions(self):
+        index = json.loads((ROOT / "jobs_active_index.json").read_text(encoding="utf-8"))
+        descriptions = json.loads((ROOT / "jobs_descriptions.json").read_text(encoding="utf-8"))
+        public = json.loads((ROOT / "jobs_public.json").read_text(encoding="utf-8"))
+        self.assertTrue(index["jobs"])
+        self.assertTrue(all(job["availability_status"] == "active" for job in index["jobs"]))
+        self.assertTrue(all("description" not in job for job in index["jobs"]))
+        self.assertEqual(set(descriptions), {str(job["id"]) for job in index["jobs"]})
+        self.assertEqual(index["total_jobs"], len(index["jobs"]))
+        self.assertGreaterEqual(len(public["jobs"]), len(index["jobs"]))
+        # Frontend loads the split index first and descriptions lazily.
+        self.assertIn('new URL("./jobs_active_index.json", location.href)', HTML)
+        self.assertIn('new URL("./jobs_descriptions.json", location.href)', HTML)
+        self.assertIn('cache: "no-cache"', HTML)
+        self.assertIn("ensureDescription(job)", HTML)
+        self.assertIn("loadDescriptions()", HTML)
+
+    def test_no_base_tag_and_no_native_confirm(self):
+        self.assertNotIn("<base", HTML)
+        self.assertNotIn("document.baseURI", HTML)
+        self.assertNotIn("if(!confirm(", HTML)
+        self.assertIn('id="confirmModal"', HTML)
+        self.assertIn("function confirmDialog(", HTML)
+
+    def test_active_only_counters_and_perf_helpers(self):
+        self.assertIn("function getActiveJobs(", HTML)
+        self.assertIn("function computeJobStats(", HTML)
+        self.assertIn("const jobStats = computeJobStats();", HTML)
+        self.assertIn("function debounce(", HTML)
+        self.assertIn('$("searchInput").oninput = debounce(', HTML)
+        self.assertIn('$("trackerSearch").oninput = debounce(', HTML)
+        self.assertIn('$("companyDirectorySearch").oninput = debounce(', HTML)
+        self.assertEqual(HTML.count("new Intl.DateTimeFormat"), 1)
+        self.assertIn("const DATE_FMT = new Intl.DateTimeFormat", HTML)
+        self.assertIn("let savedIdSet = new Set(", HTML)
+        self.assertIn("company._search = ", HTML)
+        self.assertEqual(HTML.count("function clearFilters()"), 1)
+
+    def test_saved_pagination_range_text(self):
+        self.assertIn('id="savedRange"', HTML)
+        self.assertIn(
+            '$("savedRange").textContent = "Showing " + (start + 1) + "–" '
+            '+ Math.min(start + JOBS_PER_PAGE, rows.length) + " of " + rows.length + " saved jobs"',
+            HTML,
+        )
+        self.assertIn('id="savedPagination"', HTML)
+
+    def test_modal_labels_focus_trap_and_scroll_lock(self):
+        for field_id in ("appJob", "appCompany", "appStatus", "appDate", "interviewDate", "appNotes"):
+            with self.subTest(field_id=field_id):
+                self.assertIn(f'<label for="{field_id}">', HTML)
+        self.assertIn("function openOverlay(", HTML)
+        self.assertIn("function trapOverlayKeydown(", HTML)
+        self.assertIn("child.inert = true", HTML)
+        self.assertIn('document.body.classList.add("modal-open")', HTML)
+
+    def test_ui_ux_chips_copy_relative_csv_stale_and_intro(self):
+        self.assertIn('id="activeFilterChips"', HTML)
+        self.assertIn("function renderActiveFilterChips()", HTML)
+        self.assertIn('"Copy link"', HTML)
+        self.assertIn("function relativeTime(", HTML)
+        self.assertIn('id="exportTrackerCsv"', HTML)
+        self.assertIn("jobradar-applications.csv", HTML)
+        self.assertIn('id="staleBanner"', HTML)
+        self.assertIn("function updateStaleBanner(", HTML)
+        self.assertIn("12 * 60 * 60 * 1000", HTML)
+        # Intro is short and skipped on repeat visits.
+        self.assertIn("setTimeout(end, 300);", HTML)
+        self.assertIn('localStorage.getItem("jrIntroSeen")', HTML)
+        self.assertIn(".filter{min-height:44px}", HTML)
+
+    def test_service_worker_v12_network_first_split_feed(self):
+        self.assertIn("jobradar-shell-v12", SW)
+        self.assertIn("/jobs_active_index.json", SW)
+        self.assertIn("/jobs_descriptions.json", SW)
 
 
 if __name__ == "__main__":

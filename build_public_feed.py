@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
-"""Build a lightweight public job feed for the GitHub Pages frontend."""
+"""Build lightweight public job feeds for the GitHub Pages frontend.
+
+Outputs:
+- jobs_public.json        full compact feed (all jobs, with descriptions);
+                          kept for backward compatibility / closed-job lookup.
+- jobs_active_index.json  active jobs only, WITHOUT any description field;
+                          this is what the frontend loads first.
+- jobs_descriptions.json  {job_id: description} map for active jobs only;
+                          fetched lazily when a job detail is opened or a
+                          description search is needed.
+"""
 import html
 import json
 import re
@@ -9,6 +19,8 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "jobs.json"
 COMPANY_MASTER = ROOT / "company_master.json"
 TARGET = ROOT / "jobs_public.json"
+INDEX_TARGET = ROOT / "jobs_active_index.json"
+DESCRIPTIONS_TARGET = ROOT / "jobs_descriptions.json"
 DESCRIPTION_LIMIT = 900
 
 PUBLIC_FIELDS = (
@@ -28,6 +40,34 @@ def clean_description(value):
     text = re.sub(r"<[^>]+>", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text[:DESCRIPTION_LIMIT]
+
+
+def write_json(path, payload):
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    return path.stat().st_size
+
+
+def active_stats(active_jobs):
+    """Region / work-mode counts computed from active jobs only."""
+    def count(predicate):
+        return sum(1 for job in active_jobs if predicate(job))
+
+    def mode(job):
+        return str(job.get("work_mode") or "").strip().lower()
+
+    return {
+        "india_jobs": count(lambda j: j.get("region") == "India"),
+        "global_jobs": count(lambda j: j.get("region") == "Global"),
+        "remote_jobs": count(lambda j: "remote" in mode(j)),
+        "hybrid_jobs": count(lambda j: "hybrid" in mode(j)),
+        "onsite_jobs": count(lambda j: mode(j) in ("on-site", "onsite", "on site")),
+        "unspecified_jobs": count(
+            lambda j: not mode(j) or mode(j) == "not specified"
+        ),
+    }
 
 
 def main():
@@ -68,15 +108,61 @@ def main():
         item["description"] = clean_description(job.get("description"))
         compact_jobs.append(item)
 
+    if len(compact_jobs) != len(jobs):
+        raise SystemExit("Public feed job count does not match source database")
+
+    # 1) Backward-compatible full feed (all jobs, descriptions inline).
     output = {key: value for key, value in data.items() if key != "jobs"}
     output["total_jobs"] = len(compact_jobs)
     output["jobs"] = compact_jobs
-    TARGET.write_text(json.dumps(output, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    public_size = write_json(TARGET, output)
 
-    size = TARGET.stat().st_size
-    print(f"Built jobs_public.json: {len(compact_jobs)} jobs, {size:,} bytes")
-    if len(compact_jobs) != len(jobs):
-        raise SystemExit("Public feed job count does not match source database")
+    # 2) Split feed: active-only index without descriptions + lazy map.
+    active_jobs = [
+        job for job in compact_jobs
+        if str(job.get("availability_status") or "").strip().lower() == "active"
+    ]
+    closed_count = sum(
+        1 for job in compact_jobs
+        if str(job.get("availability_status") or "").strip().lower() == "closed"
+    )
+    unverified_count = len(compact_jobs) - len(active_jobs) - closed_count
+
+    index_jobs = [
+        {key: value for key, value in job.items() if key != "description"}
+        for job in active_jobs
+    ]
+    if any("description" in job for job in index_jobs):
+        raise SystemExit("Active index must not contain a description field")
+
+    index_output = {key: value for key, value in data.items() if key != "jobs"}
+    index_output.update(active_stats(active_jobs))
+    index_output["total_jobs"] = len(index_jobs)
+    index_output["active_jobs"] = len(index_jobs)
+    index_output["closed_jobs"] = closed_count
+    index_output["unverified_jobs"] = unverified_count
+    index_output["jobs"] = index_jobs
+    index_size = write_json(INDEX_TARGET, index_output)
+
+    descriptions = {}
+    for job in active_jobs:
+        job_id = str(job.get("id") or "").strip()
+        if not job_id:
+            raise SystemExit("Active job is missing an id for the descriptions map")
+        if job_id in descriptions:
+            raise SystemExit(f"Duplicate active job id in descriptions map: {job_id}")
+        descriptions[job_id] = job.get("description") or ""
+    descriptions_size = write_json(DESCRIPTIONS_TARGET, descriptions)
+
+    print(f"Built jobs_public.json: {len(compact_jobs)} jobs, {public_size:,} bytes")
+    print(f"Built jobs_active_index.json: {len(index_jobs)} active jobs "
+          f"(no descriptions), {index_size:,} bytes")
+    print(f"Built jobs_descriptions.json: {len(descriptions)} descriptions, "
+          f"{descriptions_size:,} bytes")
+    if public_size:
+        saved = public_size - index_size
+        print(f"First-load saving vs jobs_public.json: {saved:,} bytes "
+              f"({saved / public_size:.1%} smaller)")
 
 
 if __name__ == "__main__":

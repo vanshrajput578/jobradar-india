@@ -21,5 +21,6 @@ Thumbs.db
 *.log
 tmp/
 
-# NOTE: jobs.json, jobs_public.json, company_master.json and audit JSON
+# NOTE: jobs.json, jobs_public.json, jobs_active_index.json,
+# jobs_descriptions.json, company_master.json and audit JSON
 # are intentionally tracked — GitHub Actions generates and commits them.
