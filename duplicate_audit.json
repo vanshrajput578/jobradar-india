@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T08:40:05.330129+00:00",
-  "total_jobs_checked": 806,
-  "candidate_pairs": 38,
+  "generated_at": "2026-12-16T17:43:40.931772+00:00",
+  "total_jobs_checked": 814,
+  "candidate_pairs": 37,
   "description_similarity_threshold": 0.92,
   "review_required": true,
   "automatic_deletion_enabled": false,
@@ -200,38 +200,6 @@
       "description_similarity": 1.0
     },
     {
-      "job_a_id": "gitlab-8986627002",
-      "job_b_id": "gitlab-8936142002",
-      "company_a": "GitLab",
-      "company_b": "GitLab",
-      "title_a": "Strategic Account Executive - Spain",
-      "title_b": "Strategic Account Executive - Spain",
-      "location_a": "Remote, Spain",
-      "location_b": "Remote, Spain",
-      "application_url_a": "https://job-boards.greenhouse.io/gitlab/jobs/8986627002",
-      "application_url_b": "https://job-boards.greenhouse.io/gitlab/jobs/8936142002",
-      "reason": "same_company_title_location_and_similar_description",
-      "review_required": true,
-      "automatic_action": "none",
-      "description_similarity": 1.0
-    },
-    {
-      "job_a_id": "gitlab-8986627002",
-      "job_b_id": "gitlab-8936156002",
-      "company_a": "GitLab",
-      "company_b": "GitLab",
-      "title_a": "Strategic Account Executive - Spain",
-      "title_b": "Strategic Account Executive - Spain",
-      "location_a": "Remote, Spain",
-      "location_b": "Remote, Spain",
-      "application_url_a": "https://job-boards.greenhouse.io/gitlab/jobs/8986627002",
-      "application_url_b": "https://job-boards.greenhouse.io/gitlab/jobs/8936156002",
-      "reason": "same_company_title_location_and_similar_description",
-      "review_required": true,
-      "automatic_action": "none",
-      "description_similarity": 1.0
-    },
-    {
       "job_a_id": "neo4j-4728771006",
       "job_b_id": "neo4j-4720046006",
       "company_a": "Neo4j",
@@ -406,6 +374,22 @@
       "review_required": true,
       "automatic_action": "none",
       "description_similarity": 0.9993
+    },
+    {
+      "job_a_id": "gitlab-8972130002",
+      "job_b_id": "gitlab-8868220002",
+      "company_a": "GitLab",
+      "company_b": "GitLab",
+      "title_a": "Strategic Account Executive, France",
+      "title_b": "Strategic Account Executive, France",
+      "location_a": "Remote, France",
+      "location_b": "Remote, France",
+      "application_url_a": "https://job-boards.greenhouse.io/gitlab/jobs/8972130002",
+      "application_url_b": "https://job-boards.greenhouse.io/gitlab/jobs/8868220002",
+      "reason": "same_company_title_location_and_similar_description",
+      "review_required": true,
+      "automatic_action": "none",
+      "description_similarity": 0.9991
     },
     {
       "job_a_id": "razorpay-4747004005",
