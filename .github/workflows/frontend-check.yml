@@ -7,6 +7,8 @@ on:
       - "index.html"
       - "jobs.json"
       - "jobs_public.json"
+      - "jobs_active_index.json"
+      - "jobs_descriptions.json"
       - "build_public_feed.py"
       - "fetch_jobs.py"
       - "company_master.json"
@@ -20,6 +22,8 @@ on:
       - "index.html"
       - "jobs.json"
       - "jobs_public.json"
+      - "jobs_active_index.json"
+      - "jobs_descriptions.json"
       - "build_public_feed.py"
       - "fetch_jobs.py"
       - "company_master.json"
@@ -68,6 +72,22 @@ jobs:
           if len(source.get("jobs", [])) != len(public.get("jobs", [])):
               raise SystemExit("Public feed count differs from jobs.json")
           print(f"Valid public feed: {len(public['jobs'])} jobs")
+          index_path = Path("jobs_active_index.json")
+          descriptions_path = Path("jobs_descriptions.json")
+          if not index_path.exists() or not descriptions_path.exists():
+              raise SystemExit("Split feed files have not been generated")
+          index = json.loads(index_path.read_text(encoding="utf-8"))
+          descriptions = json.loads(descriptions_path.read_text(encoding="utf-8"))
+          active = [j for j in source.get("jobs", []) if j.get("availability_status") == "active"]
+          if len(index.get("jobs", [])) != len(active):
+              raise SystemExit("Active index count differs from active jobs in jobs.json")
+          if any(j.get("availability_status") != "active" for j in index["jobs"]):
+              raise SystemExit("Active index contains a non-active job")
+          if any("description" in j for j in index["jobs"]):
+              raise SystemExit("Active index must not contain descriptions")
+          if set(descriptions) != {str(j.get("id")) for j in index["jobs"]}:
+              raise SystemExit("Descriptions map ids differ from active index ids")
+          print(f"Valid split feed: {len(index['jobs'])} active jobs, {len(descriptions)} descriptions")
           PY
 
       - name: Validate company-to-job mappings
