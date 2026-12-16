@@ -90,6 +90,8 @@ jobs:
           required = [
               "jobs.json",
               "jobs_public.json",
+              "jobs_active_index.json",
+              "jobs_descriptions.json",
               "duplicate_audit.json",
               "expiry_audit.json"
           ]
@@ -126,6 +128,30 @@ jobs:
 
           if len(public_database.get("jobs", [])) != len(database["jobs"]):
               raise SystemExit("Public feed job count does not match jobs.json")
+
+          with open("jobs_active_index.json", encoding="utf-8") as file:
+              active_index = json.load(file)
+
+          with open("jobs_descriptions.json", encoding="utf-8") as file:
+              descriptions = json.load(file)
+
+          active_jobs = [
+              job for job in database["jobs"]
+              if job.get("availability_status") == "active"
+          ]
+          if len(active_index.get("jobs", [])) != len(active_jobs):
+              raise SystemExit("Active index count does not match active jobs")
+          if any(
+              job.get("availability_status") != "active"
+              for job in active_index["jobs"]
+          ):
+              raise SystemExit("Active index contains a non-active job")
+          if any("description" in job for job in active_index["jobs"]):
+              raise SystemExit("Active index must not contain descriptions")
+          if set(descriptions) != {
+              str(job.get("id")) for job in active_index["jobs"]
+          }:
+              raise SystemExit("Descriptions map ids differ from active index")
 
           with open("duplicate_audit.json", encoding="utf-8") as file:
               duplicate_audit = json.load(file)
@@ -168,7 +194,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add jobs.json jobs_public.json duplicate_audit.json expiry_audit.json
+          git add jobs.json jobs_public.json jobs_active_index.json jobs_descriptions.json duplicate_audit.json expiry_audit.json
 
           if git diff --cached --quiet; then
             echo "No generated data changes to commit."
