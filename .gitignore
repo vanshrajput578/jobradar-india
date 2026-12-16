@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local scratch
+*.log
+tmp/
+
+# NOTE: jobs.json, jobs_public.json, company_master.json and audit JSON
+# are intentionally tracked — GitHub Actions generates and commits them.
