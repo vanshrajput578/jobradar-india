@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "jobs.json"
 COMPANY_MASTER = ROOT / "company_master.json"
 TARGET = ROOT / "jobs_public.json"
-DESCRIPTION_LIMIT = 2200
+DESCRIPTION_LIMIT = 900
 
 PUBLIC_FIELDS = (
     "id", "source_id", "company_id", "title", "company", "location", "region",

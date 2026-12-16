@@ -8,7 +8,7 @@
 <meta property="og:title" content="JobRadar India — Find jobs that are still open">
 <meta property="og:description" content="Live listings from employer boards, checked every six hours. Save jobs, track applications and prepare locally in your browser.">
 <meta property="og:type" content="website">
-<base href="/jobradar-india/">
+<base href="./">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -362,6 +362,9 @@ td button{min-height:34px;padding:0 12px;font-size:13px}
 .modal-content h2{font-size:24px;margin-bottom:16px}
 .modal-content label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.skeleton-card{min-height:150px;border-radius:var(--r-l);border:1px solid var(--line);background:linear-gradient(100deg,var(--surface) 40%,var(--surface-2,var(--surface)) 50%,var(--surface) 60%);background-size:200% 100%;animation:jr-shimmer 1.4s infinite}
+@keyframes jr-shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skeleton-card{animation:none}}
 
 /* ---------- Mobile dock (retired: full navigation lives in the header menu) ---------- */
 .mobile-dock{display:none!important}
@@ -545,7 +548,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <div class="home-popular-searches" id="homePopularSearches" aria-label="Popular job categories"></div>
 </div>
 <div class="hero-meta" data-hero style="--d:880">
-<div><b id="hmJobs">0</b><span>listings tracked</span></div>
+<div><b id="hmJobs">0</b><span>open listings</span></div>
 <div><b id="hmCompanies">0</b><span>employers</span></div>
 <div><b id="hmIndia">0</b><span>India listings</span></div>
 </div>
@@ -704,6 +707,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <span id="savedCount" class="muted">0 saved</span>
 </div>
 <div class="jobs" id="savedJobs"></div>
+<div class="pagination" id="savedPagination" aria-label="Saved job pages"></div>
 </div>
 </section>
 </div>
@@ -891,7 +895,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 
 
 <div class="modal" id="applicationModal">
-<div class="modal-content">
+<div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 <h2 id="modalTitle">Add Application</h2>
 <form id="applicationForm">
 <input type="hidden" id="applicationId"><input type="hidden" id="applicationJobId">
@@ -920,6 +924,8 @@ let selectedCategory = "All";
 let selectedDiscoveryMode = "";
 let currentJobsPage = 1;
 let currentCompaniesPage = 1;
+let currentSavedPage = 1;
+let lastModalTrigger = null;
 const JOBS_PER_PAGE = 12;
 const COMPANIES_PER_PAGE = 12;
 
@@ -1195,16 +1201,25 @@ function card(job) {
 
   const save = document.createElement("button");
   save.className = "secondary";
+  save.dataset.saveJob = id;
+  save.setAttribute("aria-pressed", String(savedIds.includes(id)));
   save.textContent = savedIds.includes(id) ? "♥ Saved" : "♡ Save";
   save.onclick = () => {
     savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id];
     persist();
-    render();
+    document.querySelectorAll("[data-save-job]").forEach(btn => {
+      if (btn.dataset.saveJob === id) {
+        btn.textContent = savedIds.includes(id) ? "♥ Saved" : "♡ Save";
+        btn.setAttribute("aria-pressed", String(savedIds.includes(id)));
+      }
+    });
+    renderSaved();
   };
   actions.append(save);
 
   const track = document.createElement("button");
   track.className = "secondary";
+  track.dataset.trackJob = id;
   track.textContent = applications.some(a => a.jobId === id) ? "Tracked" : "+ Track";
   track.onclick = () => {
     const existing = applications.find(a => a.jobId === id);
@@ -1272,10 +1287,7 @@ function renderJobs() {
     if(status === "closed" && availability !== "closed") return false;
     if(status === "unverified" && availability !== "unverified") return false;
     if(status === "all" && availability === "closed") return false;
-    const text = [
-      job.title, job.company, job.location, job.category,
-      job.work_mode, job.job_type, job.experience, job.city, job.state, job.country, job.description
-    ].join(" ").toLowerCase();
+    const text = job._search || "";
 
     if (selectedDiscoveryMode === "internships" && !/\b(internship|intern)\b/i.test(String(job.title || ""))) return false;
     if(queryCompanyMatches.length) {
@@ -1344,12 +1356,21 @@ function renderSaved() {
   $("savedCount").textContent = rows.length + " saved";
 
   if(!rows.length) {
+    $("savedPagination").innerHTML = "";
     box.innerHTML = '<div class="empty empty-state"><span class="empty-state__icon" aria-hidden="true">♡</span><h3>Your shortlist starts here</h3><p>Save roles while browsing and they will appear in this space.</p><button type="button" id="browseJobsFromSaved">Explore jobs</button></div>';
     $("browseJobsFromSaved").onclick = () => { location.hash = "jobs"; showView("jobs"); };
     return;
   }
 
-  rows.forEach(job => box.append(card(job)));
+  const pages = Math.max(1, Math.ceil(rows.length / JOBS_PER_PAGE));
+  currentSavedPage = Math.min(currentSavedPage, pages);
+  const start = (currentSavedPage - 1) * JOBS_PER_PAGE;
+  rows.slice(start, start + JOBS_PER_PAGE).forEach(job => box.append(card(job)));
+  renderPager("savedPagination", currentSavedPage, rows.length, JOBS_PER_PAGE, page => {
+    currentSavedPage = page;
+    renderSaved();
+    $("savedJobs").scrollIntoView({behavior: "smooth", block: "start"});
+  });
 }
 
 
@@ -1415,9 +1436,14 @@ function renderApps() {
     remove.textContent = "Delete";
     remove.style.marginLeft = "5px";
     remove.onclick = () => {
+      if(!confirm("Delete this application record for " + (app.jobTitle || "this job") + " at " + (app.company || "this company") + "?")) return;
       applications = applications.filter(x => x.id !== app.id);
       persist();
-      render();
+      renderApps();
+      renderCalendar();
+      document.querySelectorAll("[data-track-job]").forEach(btn => {
+        btn.textContent = applications.some(a => a.jobId === btn.dataset.trackJob) ? "Tracked" : "+ Track";
+      });
     };
 
     cell.append(edit, remove);
@@ -1427,6 +1453,7 @@ function renderApps() {
 }
 
 function openModal(app = null, job = null) {
+  lastModalTrigger = document.activeElement;
   $("applicationForm").reset();
   $("applicationId").value = app?.id || "";
   $("applicationJobId").value = app?.jobId || (job ? idOf(job) : "");
@@ -1438,6 +1465,13 @@ function openModal(app = null, job = null) {
   $("appNotes").value = app?.notes || "";
   $("modalTitle").textContent = app ? "Edit Application" : "Add Application";
   $("applicationModal").classList.add("show");
+  $("appJob").focus();
+}
+
+function closeModal() {
+  $("applicationModal").classList.remove("show");
+  if (lastModalTrigger && document.contains(lastModalTrigger)) lastModalTrigger.focus();
+  lastModalTrigger = null;
 }
 
 let companyMaster = [];
@@ -1778,7 +1812,7 @@ async function loadJobs() {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 60000);
   $("jobCount").textContent = "Loading jobs...";
-  $("jobList").innerHTML = '<div class="empty">Loading job database...</div>';
+  $("jobList").innerHTML = '<div class="skeleton-card" aria-hidden="true"></div>'.repeat(4) + '<span class="sr-only" role="status">Loading job database</span>';
 
   try {
     const feedUrl = new URL("./jobs_public.json", document.baseURI);
@@ -1800,6 +1834,11 @@ async function loadJobs() {
     }
 
     allJobs = data.jobs;
+    allJobs.forEach(job => {
+      job._search = [job.title, job.company, job.location, job.category,
+        job.work_mode, job.job_type, job.experience, job.city, job.state, job.country,
+        String(job.description || "").slice(0, 900)].join(" ").toLowerCase();
+    });
     stats();
     filtersInit();
     renderHomePopularSearches();
@@ -1821,7 +1860,6 @@ async function loadJobs() {
       })
       .catch(error => console.warn("Source health report unavailable:", error));
 
-    $("jobCount").textContent = allJobs.length + " jobs loaded";
   } catch(error) {
     console.error("JobRadar loading error:", error);
     const message = error.name === "AbortError"
@@ -2017,7 +2055,11 @@ routeFromHash();
 
 $("searchBtn").onclick = () => { renderJobs(); if(location.hash !== "#jobs") location.hash = "jobs"; else showView("jobs"); };
 $("searchInput").addEventListener("keydown", event => { if(event.key === "Enter") $("searchBtn").click(); });
-$("searchInput").oninput = () => { currentJobsPage = 1; renderJobs(); };
+let searchDebounce = null;
+$("searchInput").oninput = () => {
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(() => { currentJobsPage = 1; renderJobs(); }, 180);
+};
 
 ["locationFilter", "companyFilter", "workFilter", "jobTypeFilter", "experienceFilter", "indiaEligibilityFilter", "sortFilter", "statusFilter"].forEach(id => {
   $(id).onchange = () => { currentJobsPage = 1; renderJobs(); };
@@ -2071,14 +2113,22 @@ $("addApplication").onclick = () => openModal();
 $("trackerSearch").oninput = renderApps;
 $("trackerStatus").onchange = renderApps;
 
-$("closeModal").onclick = () =>
-  $("applicationModal").classList.remove("show");
+$("closeModal").onclick = closeModal;
 
 $("applicationModal").onclick = event => {
-  if(event.target === $("applicationModal")) {
-    $("applicationModal").classList.remove("show");
-  }
+  if(event.target === $("applicationModal")) closeModal();
 };
+
+$("applicationModal").addEventListener("keydown", event => {
+  if (event.key === "Escape") { event.preventDefault(); closeModal(); return; }
+  if (event.key !== "Tab") return;
+  const focusable = [...$("applicationModal").querySelectorAll("button, input, select, textarea, a[href]")]
+    .filter(el => !el.disabled && el.offsetParent !== null);
+  if (!focusable.length) return;
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
 
 $("applicationForm").onsubmit = event => {
   event.preventDefault();
@@ -2103,8 +2153,12 @@ $("applicationForm").onsubmit = event => {
   else applications.push(record);
 
   persist();
-  $("applicationModal").classList.remove("show");
-  render();
+  closeModal();
+  renderApps();
+  renderCalendar();
+  document.querySelectorAll("[data-track-job]").forEach(btn => {
+    btn.textContent = applications.some(a => a.jobId === btn.dataset.trackJob) ? "Tracked" : "+ Track";
+  });
 };
 
 
@@ -2406,9 +2460,10 @@ $("companyDirectorySort").onchange = () => { currentCompaniesPage = 1; renderCom
   function fillHeroData(){
     if(typeof allJobs === "undefined" || !Array.isArray(allJobs) || !allJobs.length) return;
     var set = function(id, v){ var el = byId(id); if(el) el.textContent = String(v); };
-    set("hmJobs", allJobs.length);
-    set("hmCompanies", new Set(allJobs.map(function(j){ return j.company; })).size);
-    set("hmIndia", allJobs.filter(function(j){ return (j.region || "") === "India"; }).length);
+    var active = allJobs.filter(function(j){ return (j.availability_status || "") === "active"; });
+    set("hmJobs", active.length);
+    set("hmCompanies", new Set(active.map(function(j){ return j.company; })).size);
+    set("hmIndia", active.filter(function(j){ return (j.region || "") === "India"; }).length);
     var feed = byId("heroFeed");
     if(!feed) return;
     var sorted = allJobs.slice().sort(function(a, b){ return timeOf(b) - timeOf(a); });
