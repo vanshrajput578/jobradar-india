@@ -917,6 +917,7 @@ function assetUrl(name) {
 
 let feedMeta = {};
 let descriptionsLoaded = false;
+let descriptionsMap = null;
 let descriptionsPromise = null;
 let descriptionsLastFailedAt = 0;
 let fullFeedLoaded = false;
@@ -1001,12 +1002,14 @@ async function loadDescriptions(forceRetry = false) {
   descriptionsPromise = (async () => {
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const response = await fetch(assetUrl("jobs_descriptions.json"), {cache: "no-cache"});
+        const url = assetUrl("jobs_descriptions.json"); url.searchParams.set("v", String(Date.now()));
+        const response = await fetch(url, {cache: "reload"});
         if (!response.ok) throw new Error("HTTP " + response.status);
         const map = await response.json();
         const descriptions = map && typeof map === "object"
           ? (map.descriptions && typeof map.descriptions === "object" ? map.descriptions : map)
           : {};
+        descriptionsMap = descriptions;
         allJobs.forEach(job => {
           const text = descriptions[String(job.id)];
           if (typeof text === "string" && text) {
@@ -1030,7 +1033,12 @@ async function loadDescriptions(forceRetry = false) {
 
 async function ensureDescription(job) {
   if (job.description) return cleanDescriptionText(job.description);
+  if (descriptionsMap && descriptionsMap[String(job.id)]) {
+    job.description = descriptionsMap[String(job.id)];
+    return cleanDescriptionText(job.description);
+  }
   await loadDescriptions(true);
+  if (!job.description && descriptionsMap) job.description = descriptionsMap[String(job.id)] || "";
   return cleanDescriptionText(job.description);
 }
 

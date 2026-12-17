@@ -1597,62 +1597,71 @@ def main():
     source_results = []
     successful_sources = 0
 
-    for raw_source in stagger_sources(sources):
-        source = normalize_source(raw_source)
-        if source is None or not source.get("enabled", False):
-            continue
-        source_id = source["id"]
-        source["industry"] = industries.get(str(source.get("company_id") or ""), "")
-        if source["provider"] not in PROVIDER_FETCHERS or not source.get("board_token"):
-            failed_source_ids.add(source_id)
-            source_results.append({
-                "source_id": source_id, "company": source["company"],
-                "status": "failed", "checked_at": checked_at,
-                "reason": "Unsupported provider or missing board token"
-            })
-            continue
-        print("Checking:", source["company"])
-        try:
-            postings = fetch_source(source)
-            source_jobs = {}
-            valid_count = 0
-            filtered_count = 0
-            for posting in postings:
-                previous_id = source_id + "-" + str(posting.get("id", "")) if isinstance(posting, dict) else ""
-                previous = next((j for j in existing_jobs if isinstance(j, dict) and str(j.get("id")) == previous_id), {})
-                job = make_job(source, posting, previous)
-                if job is None:
-                    continue
-                if source.get("india_only") and not is_india_job(job):
-                    # Never stored, so reconcile must not close it either.
-                    filtered_out_job_ids.add(job["id"])
-                    filtered_count += 1
-                    continue
-                source_jobs[job["id"]] = job
-                valid_count += 1
-            fetched_by_source[source_id] = source_jobs
-            successful_source_ids.add(source_id)
-            successful_sources += 1
-            source_results.append({
-                "source_id": source_id, "company": source["company"],
-                "status": "success", "checked_at": checked_at,
-                "fetched_jobs": len(postings), "valid_jobs": valid_count,
-                "india_only": bool(source.get("india_only")),
-                "filtered_out_jobs": filtered_count
-            })
-            print("Fetched", len(postings), "records; saved", valid_count,
-                  "valid jobs for", source["company"],
-                  ("(india_only: filtered out %d non-India)" % filtered_count)
-                  if source.get("india_only") else "")
-        except Exception as error:
-            failed_source_ids.add(source_id)
-            source_results.append({
-                "source_id": source_id, "company": source["company"],
-                "status": "failed", "checked_at": checked_at,
-                "reason": repr(error)
-            })
-            print("Source failed:", source["company"], repr(error))
+    pending_sources = stagger_sources(sources)
+    for pass_number in (1, 2):
+      if pass_number == 2:
+        if not pending_sources:
+          break
+        print("Cooldown 45s before retrying", len(pending_sources), "failed sources")
+        time.sleep(45)
+      retry_sources = []
+      for raw_source in pending_sources:
+            source = normalize_source(raw_source)
+            if source is None or not source.get("enabled", False):
+                continue
+            source_id = source["id"]
+            source["industry"] = industries.get(str(source.get("company_id") or ""), "")
+            if source["provider"] not in PROVIDER_FETCHERS or not source.get("board_token"):
+                failed_source_ids.add(source_id)
+                source_results.append({
+                    "source_id": source_id, "company": source["company"],
+                    "status": "failed", "checked_at": checked_at,
+                    "reason": "Unsupported provider or missing board token"
+                })
+                continue
+            print("Checking:", source["company"])
+            try:
+                postings = fetch_source(source)
+                source_jobs = {}
+                valid_count = 0
+                filtered_count = 0
+                for posting in postings:
+                    previous_id = source_id + "-" + str(posting.get("id", "")) if isinstance(posting, dict) else ""
+                    previous = next((j for j in existing_jobs if isinstance(j, dict) and str(j.get("id")) == previous_id), {})
+                    job = make_job(source, posting, previous)
+                    if job is None:
+                        continue
+                    if source.get("india_only") and not is_india_job(job):
+                        # Never stored, so reconcile must not close it either.
+                        filtered_out_job_ids.add(job["id"])
+                        filtered_count += 1
+                        continue
+                    source_jobs[job["id"]] = job
+                    valid_count += 1
+                fetched_by_source[source_id] = source_jobs
+                successful_source_ids.add(source_id)
+                successful_sources += 1
+                source_results.append({
+                    "source_id": source_id, "company": source["company"],
+                    "status": "success", "checked_at": checked_at,
+                    "fetched_jobs": len(postings), "valid_jobs": valid_count,
+                    "india_only": bool(source.get("india_only")),
+                    "filtered_out_jobs": filtered_count
+                })
+                print("Fetched", len(postings), "records; saved", valid_count,
+                      "valid jobs for", source["company"],
+                      ("(india_only: filtered out %d non-India)" % filtered_count)
+                      if source.get("india_only") else "")
+            except Exception as error:
+                failed_source_ids.add(source_id)
+                source_results.append({
+                    "source_id": source_id, "company": source["company"],
+                    "status": "failed", "checked_at": checked_at,
+                    "reason": repr(error)
+                })
+                print("Source failed:", source["company"], repr(error))
 
+      pending_sources = retry_sources
     if successful_sources == 0:
         raise RuntimeError("All enabled job sources failed. Existing jobs.json was not changed.")
 
