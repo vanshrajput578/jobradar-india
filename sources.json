@@ -281,6 +281,359 @@
       "enabled": true,
       "company_id": "co_netskope",
       "india_only": true
+    },
+    {
+      "id": "swiggy",
+      "company": "Swiggy",
+      "provider": "smartrecruiters",
+      "board_token": "swiggy",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_swiggy",
+      "india_only": true
+    },
+    {
+      "id": "cred",
+      "company": "CRED",
+      "provider": "lever",
+      "board_token": "cred",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_cred",
+      "india_only": true
+    },
+    {
+      "id": "meesho",
+      "company": "Meesho",
+      "provider": "lever",
+      "board_token": "meesho",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_meesho",
+      "india_only": true
+    },
+    {
+      "id": "paytm",
+      "company": "Paytm",
+      "provider": "lever",
+      "board_token": "paytm",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_paytm",
+      "india_only": true
+    },
+    {
+      "id": "zeta",
+      "company": "Zeta",
+      "provider": "lever",
+      "board_token": "zeta",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_zeta",
+      "india_only": true
+    },
+    {
+      "id": "mindtickle",
+      "company": "Mindtickle",
+      "provider": "lever",
+      "board_token": "mindtickle",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_mindtickle",
+      "india_only": true
+    },
+    {
+      "id": "pocketfm",
+      "company": "Pocket FM",
+      "provider": "lever",
+      "board_token": "pocketfm",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_pocketfm",
+      "india_only": true
+    },
+    {
+      "id": "acceldata",
+      "company": "Acceldata",
+      "provider": "lever",
+      "board_token": "acceldata",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_acceldata",
+      "india_only": true
+    },
+    {
+      "id": "coupa",
+      "company": "Coupa",
+      "provider": "lever",
+      "board_token": "coupa",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_coupa",
+      "india_only": true
+    },
+    {
+      "id": "freshworks",
+      "company": "Freshworks",
+      "provider": "smartrecruiters",
+      "board_token": "Freshworks",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_freshworks",
+      "india_only": true
+    },
+    {
+      "id": "arista",
+      "company": "Arista Networks",
+      "provider": "smartrecruiters",
+      "board_token": "AristaNetworks",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_arista",
+      "india_only": true
+    },
+    {
+      "id": "sarvam",
+      "company": "Sarvam AI",
+      "provider": "ashby",
+      "board_token": "sarvam",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_sarvam",
+      "india_only": true
+    },
+    {
+      "id": "atlan",
+      "company": "Atlan",
+      "provider": "ashby",
+      "board_token": "atlan",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_atlan",
+      "india_only": true
+    },
+    {
+      "id": "netgear",
+      "company": "NETGEAR",
+      "provider": "ashby",
+      "board_token": "netgear",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_netgear",
+      "india_only": true
+    },
+    {
+      "id": "openai",
+      "company": "OpenAI",
+      "provider": "ashby",
+      "board_token": "openai",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_openai",
+      "india_only": true
+    },
+    {
+      "id": "notion",
+      "company": "Notion",
+      "provider": "ashby",
+      "board_token": "notion",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_notion",
+      "india_only": true
+    },
+    {
+      "id": "snowflake",
+      "company": "Snowflake",
+      "provider": "ashby",
+      "board_token": "snowflake",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_snowflake",
+      "india_only": true
+    },
+    {
+      "id": "elevenlabs",
+      "company": "ElevenLabs",
+      "provider": "ashby",
+      "board_token": "elevenlabs",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_elevenlabs",
+      "india_only": true
+    },
+    {
+      "id": "anthropic",
+      "company": "Anthropic",
+      "provider": "greenhouse",
+      "board_token": "anthropic",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_anthropic",
+      "india_only": true
+    },
+    {
+      "id": "scaleai",
+      "company": "Scale AI",
+      "provider": "greenhouse",
+      "board_token": "scaleai",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_scaleai",
+      "india_only": true
+    },
+    {
+      "id": "amazon",
+      "company": "Amazon",
+      "provider": "amazon",
+      "board_token": "amazon",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_amazon",
+      "india_only": true,
+      "max_jobs": 200
+    },
+    {
+      "id": "samsung",
+      "company": "Samsung",
+      "provider": "workday",
+      "board_token": "sec|wd3|Samsung_Careers",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_samsung",
+      "india_only": true,
+      "max_jobs": 60
+    },
+    {
+      "id": "netflix",
+      "company": "Netflix",
+      "provider": "eightfold",
+      "board_token": "explore.jobs.netflix.net|netflix.com",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_netflix",
+      "india_only": true,
+      "max_jobs": 60
+    },
+    {
+      "id": "nvidia",
+      "company": "NVIDIA",
+      "provider": "workday",
+      "board_token": "nvidia|wd5|NVIDIAExternalCareerSite",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_nvidia",
+      "india_only": true,
+      "max_jobs": 60
+    },
+    {
+      "id": "salesforce",
+      "company": "Salesforce",
+      "provider": "workday",
+      "board_token": "salesforce|wd12|External_Career_Site",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_salesforce",
+      "india_only": true,
+      "max_jobs": 60
+    },
+    {
+      "id": "cisco",
+      "company": "Cisco",
+      "provider": "workday",
+      "board_token": "cisco|wd5|Cisco_Careers",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_cisco",
+      "india_only": true,
+      "max_jobs": 60
+    },
+    {
+      "id": "adobe",
+      "company": "Adobe",
+      "provider": "workday",
+      "board_token": "adobe|wd5|external_experienced",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_adobe",
+      "india_only": true,
+      "max_jobs": 60
+    },
+    {
+      "id": "intel",
+      "company": "Intel",
+      "provider": "workday",
+      "board_token": "intel|wd1|External",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_intel",
+      "india_only": true,
+      "max_jobs": 60
+    },
+    {
+      "id": "paypal",
+      "company": "PayPal",
+      "provider": "workday",
+      "board_token": "paypal|wd1|jobs",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_paypal",
+      "india_only": true,
+      "max_jobs": 60
+    },
+    {
+      "id": "mastercard",
+      "company": "Mastercard",
+      "provider": "workday",
+      "board_token": "mastercard|wd1|CorporateCareers",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_mastercard",
+      "india_only": true,
+      "max_jobs": 60
+    },
+    {
+      "id": "hp",
+      "company": "HP",
+      "provider": "workday",
+      "board_token": "hp|wd5|ExternalCareerSite",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_hp",
+      "india_only": true,
+      "max_jobs": 60
+    },
+    {
+      "id": "browserstack",
+      "company": "BrowserStack",
+      "provider": "workday",
+      "board_token": "browserstack|wd3|External",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_browserstack",
+      "india_only": true,
+      "max_jobs": 60
+    },
+    {
+      "id": "broadcom",
+      "company": "Broadcom",
+      "provider": "workday",
+      "board_token": "broadcom|wd1|External_Career",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_broadcom",
+      "india_only": true,
+      "max_jobs": 60
+    },
+    {
+      "id": "wise",
+      "company": "Wise",
+      "provider": "smartrecruiters",
+      "board_token": "Wise",
+      "region": "India",
+      "enabled": true,
+      "company_id": "co_wise",
+      "india_only": true
     }
   ]
 }

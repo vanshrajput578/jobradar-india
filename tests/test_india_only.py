@@ -129,9 +129,9 @@ class IndiaOnlyFilterTests(unittest.TestCase):
     def test_sources_flag_only_the_new_boards(self):
         data = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
         sources = data["sources"]
-        self.assertEqual(len(sources), 29)
+        self.assertEqual(len(sources), 63)
         flagged = {s["id"] for s in sources if s.get("india_only")}
-        self.assertEqual(len(flagged), 21)
+        self.assertEqual(len(flagged), 55)
         self.assertTrue(flagged.isdisjoint(EXISTING_SOURCE_IDS))
         for indian_origin in ("inmobi", "highradius", "zenoti", "druva"):
             self.assertIn(indian_origin, flagged)

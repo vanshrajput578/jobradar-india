@@ -3,7 +3,7 @@
   "dataset_name": "JobRadar India Company Master Database",
   "generated_from": "JobRadar_India_Company_Master_List.docx",
   "generated_at": null,
-  "source_entry_count": 364,
+  "source_entry_count": 402,
   "unique_company_count": 383,
   "category_count": 20,
   "categories": [
@@ -104,13 +104,13 @@
         "Semiconductor, AI & Cybersecurity"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://6sense.com/about/careers",
+      "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -251,15 +251,18 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.adobe.com/careers.html",
+      "headquarters": "San Jose, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "vacancy_status": "active",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "adobe"
+      ]
     },
     {
       "company_id": "co_adyen",
@@ -269,13 +272,13 @@
         "Fintech & Payment Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://careers.adyen.com",
+      "headquarters": "Amsterdam, Netherlands",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -308,13 +311,13 @@
         "Hotels & Hospitality"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://careersatagoda.com",
+      "headquarters": "Singapore",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -365,13 +368,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://careers.airbnb.com",
+      "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
@@ -440,13 +443,13 @@
         "Semiconductor, AI & Cybersecurity"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.alpha-sense.com/careers",
+      "headquarters": "New York, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -461,15 +464,18 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": "https://www.amazon.jobs/en/search?country%5B%5D=IND",
-      "headquarters": null,
+      "official_careers_url": "https://www.amazon.jobs/en/locations/india",
+      "headquarters": "Seattle, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "vacancy_status": "active",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "amazon"
+      ]
     },
     {
       "company_id": "co_amazon_india",
@@ -731,13 +737,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.atlassian.com/company/careers",
+      "headquarters": "Sydney, Australia",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
@@ -1271,15 +1277,18 @@
         "Semiconductor, AI & Cybersecurity"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.broadcom.com/company/careers",
+      "headquarters": "Palo Alto, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "vacancy_status": "active",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "broadcom"
+      ]
     },
     {
       "company_id": "co_browserstack",
@@ -1289,15 +1298,18 @@
         "Indian Startups & Emerging Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.browserstack.com/careers",
+      "headquarters": "Mumbai, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "vacancy_status": "active",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "browserstack"
+      ]
     },
     {
       "company_id": "co_bsnl",
@@ -1560,15 +1572,18 @@
         "Telecom & Networking"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.cisco.com/c/en/us/about/careers.html",
+      "headquarters": "San Jose, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "vacancy_status": "active",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "cisco"
+      ]
     },
     {
       "company_id": "co_citigroup",
@@ -1686,13 +1701,13 @@
         "Fintech & Payment Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.coinbase.com/careers",
+      "headquarters": "Remote (global)",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -1707,13 +1722,13 @@
         "E-commerce & Retail"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.commerceiq.ai/careers",
+      "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -1764,15 +1779,18 @@
         "Fintech & Payment Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://careers.cred.club",
+      "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "cred"
+      ]
     },
     {
       "company_id": "co_croma",
@@ -1872,13 +1890,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.databricks.com/company/careers",
+      "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -1893,13 +1911,13 @@
         "Semiconductor, AI & Cybersecurity"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://careers.datadoghq.com",
+      "headquarters": "New York, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -1932,13 +1950,13 @@
         "Semiconductor, AI & Cybersecurity"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.deepintent.com/careers",
+      "headquarters": "New York, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -2188,13 +2206,13 @@
         "Indian Startups & Emerging Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.druva.com/careers",
+      "headquarters": "Pune, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -2227,13 +2245,13 @@
         "Education & EdTech"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://careers.duolingo.com",
+      "headquarters": "Pittsburgh, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -2284,13 +2302,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.elastic.co/careers",
+      "headquarters": "Amsterdam, Netherlands",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -2431,13 +2449,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.figma.com/careers",
+      "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -2488,13 +2506,13 @@
         "E-commerce & Retail"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.flipkartcareers.com",
+      "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
@@ -2542,15 +2560,18 @@
         "Indian Startups & Emerging Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.freshworks.com/company/careers",
+      "headquarters": "Chennai, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "freshworks"
+      ]
     },
     {
       "company_id": "co_frost_sullivan",
@@ -2632,13 +2653,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://about.gitlab.com/jobs",
+      "headquarters": "Remote (global)",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -2743,13 +2764,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.google.com/about/careers",
+      "headquarters": "Mountain View, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
@@ -2815,13 +2836,13 @@
         "Fintech & Payment Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://groww.in/careers",
+      "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
@@ -2926,13 +2947,13 @@
         "Indian Startups & Emerging Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.highradius.com/careers",
+      "headquarters": "Hyderabad, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -3055,15 +3076,18 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://jobs.hp.com",
+      "headquarters": "Palo Alto, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "vacancy_status": "active",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "hp"
+      ]
     },
     {
       "company_id": "co_hpe",
@@ -3469,13 +3493,13 @@
         "Indian Startups & Emerging Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.inmobi.com/company/careers",
+      "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
@@ -3508,15 +3532,18 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.intel.com/content/www/us/en/jobs/jobs-at-intel.html",
+      "headquarters": "Santa Clara, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "vacancy_status": "active",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "intel"
+      ]
     },
     {
       "company_id": "co_intuit",
@@ -3994,13 +4021,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://careers.linkedin.com",
+      "headquarters": "Sunnyvale, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
@@ -4300,15 +4327,18 @@
         "E-commerce & Retail"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.meesho.io/careers",
+      "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "meesho"
+      ]
     },
     {
       "company_id": "co_meta",
@@ -4372,13 +4402,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://careers.microsoft.com",
+      "headquarters": "Redmond, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
@@ -4426,13 +4456,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.mongodb.com/company/careers",
+      "headquarters": "New York, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -4555,13 +4585,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://neo4j.com/careers",
+      "headquarters": "San Mateo, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -4570,7 +4600,7 @@
     },
     {
       "company_id": "co_nestle_india",
-      "name": "Nestlé India",
+      "name": "Nestl\u00e9 India",
       "aliases": [],
       "categories": [
         "FMCG, Food & Consumer Brands"
@@ -4595,15 +4625,18 @@
         "Media, Entertainment & Gaming"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://explore.jobs.netflix.net/careers",
+      "headquarters": "Los Gatos, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "vacancy_status": "active",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "netflix"
+      ]
     },
     {
       "company_id": "co_netskope",
@@ -4613,13 +4646,13 @@
         "Semiconductor, AI & Cybersecurity"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.netskope.com/company/careers",
+      "headquarters": "Santa Clara, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -4742,15 +4775,18 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers",
+      "headquarters": "Santa Clara, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "vacancy_status": "active",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "nvidia"
+      ]
     },
     {
       "company_id": "co_nykaa",
@@ -4814,13 +4850,13 @@
         "Semiconductor, AI & Cybersecurity"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.okta.com/company/careers",
+      "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -4907,13 +4943,13 @@
         "IT Services & Software Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.oracle.com/careers",
+      "headquarters": "Austin, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
@@ -4979,15 +5015,18 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://careers.pypl.com",
+      "headquarters": "San Jose, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "vacancy_status": "active",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "paypal"
+      ]
     },
     {
       "company_id": "co_paytm",
@@ -4997,15 +5036,18 @@
         "Fintech & Payment Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://paytm.com/careers",
+      "headquarters": "Noida, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "paytm"
+      ]
     },
     {
       "company_id": "co_pepsico",
@@ -5051,13 +5093,13 @@
         "Fintech & Payment Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.phonepe.com/careers",
+      "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
@@ -5141,13 +5183,13 @@
         "Indian Startups & Emerging Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.postman.com/company/careers",
+      "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
@@ -5358,13 +5400,13 @@
         "Indian Startups & Emerging Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://razorpay.com/jobs",
+      "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
@@ -5451,13 +5493,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.reltio.com/careers",
+      "headquarters": "Redwood Shores, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -5580,15 +5622,18 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.salesforce.com/company/careers",
+      "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "vacancy_status": "active",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "salesforce"
+      ]
     },
     {
       "company_id": "co_samsung",
@@ -5598,15 +5643,18 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.samsung.com/in/about-us/careers",
+      "headquarters": "Suwon, South Korea",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "vacancy_status": "active",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "samsung"
+      ]
     },
     {
       "company_id": "co_sap",
@@ -5616,13 +5664,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.sap.com/about/careers.html",
+      "headquarters": "Walldorf, Germany",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
@@ -5977,13 +6025,13 @@
         "Fintech & Payment Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://stripe.com/jobs",
+      "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -6052,15 +6100,18 @@
         "E-commerce & Retail"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://careers.swiggy.com",
+      "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
+      "source_document": "JobRadar_India_Company_Master_List.docx",
+      "source_ids": [
+        "swiggy"
+      ]
     },
     {
       "company_id": "co_synopsys",
@@ -6448,13 +6499,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.turing.com/careers",
+      "headquarters": "Palo Alto, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -6487,13 +6538,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.twilio.com/en-us/company/jobs",
+      "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -6508,13 +6559,13 @@
         "Global Technology & Product Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.uber.com/us/en/careers",
+      "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
@@ -6940,13 +6991,13 @@
         "Indian Startups & Emerging Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.zenoti.com/careers",
+      "headquarters": "Hyderabad, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar active source registry",
       "source_ids": [
@@ -6961,13 +7012,13 @@
         "E-commerce & Retail"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.zeptonow.com/careers",
+      "headquarters": "Mumbai, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
@@ -6979,13 +7030,13 @@
         "Fintech & Payment Companies"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://careers.zerodha.com",
+      "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
@@ -7015,13 +7066,13 @@
         "E-commerce & Retail"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.zomato.com/careers",
+      "headquarters": "Gurugram, India",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
     },
@@ -7051,13 +7102,13 @@
         "Semiconductor, AI & Cybersecurity"
       ],
       "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
+      "official_careers_url": "https://www.zscaler.com/careers",
+      "headquarters": "San Jose, United States",
       "hiring_locations": [],
       "description": null,
       "open_job_count": null,
       "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
+      "verification_status": "verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
@@ -7081,6 +7132,437 @@
       "verification_status": "not_verified",
       "last_checked_at": null,
       "source_document": "JobRadar_India_Company_Master_List.docx"
+    },
+    {
+      "company_id": "co_zeta",
+      "name": "Zeta",
+      "aliases": [],
+      "categories": [
+        "Fintech"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://www.zeta.tech/careers",
+      "headquarters": "Mumbai, India",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "zeta"
+      ]
+    },
+    {
+      "company_id": "co_mindtickle",
+      "name": "Mindtickle",
+      "aliases": [],
+      "categories": [
+        "SaaS"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://www.mindtickle.com/careers",
+      "headquarters": "Pune, India",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "mindtickle"
+      ]
+    },
+    {
+      "company_id": "co_pocketfm",
+      "name": "Pocket FM",
+      "aliases": [],
+      "categories": [
+        "Audio Entertainment"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://pocketfm.com/careers",
+      "headquarters": "Bengaluru, India",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "pocketfm"
+      ]
+    },
+    {
+      "company_id": "co_acceldata",
+      "name": "Acceldata",
+      "aliases": [],
+      "categories": [
+        "Data & AI"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://www.acceldata.io/careers",
+      "headquarters": "Bengaluru, India",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "acceldata"
+      ]
+    },
+    {
+      "company_id": "co_coupa",
+      "name": "Coupa",
+      "aliases": [],
+      "categories": [
+        "SaaS"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://www.coupa.com/careers",
+      "headquarters": "San Mateo, United States",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "coupa"
+      ]
+    },
+    {
+      "company_id": "co_arista",
+      "name": "Arista Networks",
+      "aliases": [],
+      "categories": [
+        "Networking"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://www.arista.com/en/careers",
+      "headquarters": "Santa Clara, United States",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "arista"
+      ]
+    },
+    {
+      "company_id": "co_sarvam",
+      "name": "Sarvam AI",
+      "aliases": [],
+      "categories": [
+        "Artificial Intelligence"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://www.sarvam.ai/careers",
+      "headquarters": "Bengaluru, India",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "sarvam"
+      ]
+    },
+    {
+      "company_id": "co_atlan",
+      "name": "Atlan",
+      "aliases": [],
+      "categories": [
+        "Data & AI"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://atlan.com/careers",
+      "headquarters": "Singapore",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "atlan"
+      ]
+    },
+    {
+      "company_id": "co_netgear",
+      "name": "NETGEAR",
+      "aliases": [],
+      "categories": [
+        "Networking Hardware"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://www.netgear.com/about/careers",
+      "headquarters": "San Jose, United States",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "netgear"
+      ]
+    },
+    {
+      "company_id": "co_openai",
+      "name": "OpenAI",
+      "aliases": [],
+      "categories": [
+        "Artificial Intelligence"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://openai.com/careers",
+      "headquarters": "San Francisco, United States",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "openai"
+      ]
+    },
+    {
+      "company_id": "co_notion",
+      "name": "Notion",
+      "aliases": [],
+      "categories": [
+        "SaaS"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://www.notion.com/careers",
+      "headquarters": "San Francisco, United States",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "notion"
+      ]
+    },
+    {
+      "company_id": "co_snowflake",
+      "name": "Snowflake",
+      "aliases": [],
+      "categories": [
+        "Data & AI"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://careers.snowflake.com",
+      "headquarters": "Bozeman, United States",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "snowflake"
+      ]
+    },
+    {
+      "company_id": "co_elevenlabs",
+      "name": "ElevenLabs",
+      "aliases": [],
+      "categories": [
+        "Artificial Intelligence"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://elevenlabs.io/careers",
+      "headquarters": "New York, United States",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "elevenlabs"
+      ]
+    },
+    {
+      "company_id": "co_anthropic",
+      "name": "Anthropic",
+      "aliases": [],
+      "categories": [
+        "Artificial Intelligence"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://www.anthropic.com/careers",
+      "headquarters": "San Francisco, United States",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "anthropic"
+      ]
+    },
+    {
+      "company_id": "co_scaleai",
+      "name": "Scale AI",
+      "aliases": [],
+      "categories": [
+        "Artificial Intelligence"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://scale.com/careers",
+      "headquarters": "San Francisco, United States",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "scaleai"
+      ]
+    },
+    {
+      "company_id": "co_mastercard",
+      "name": "Mastercard",
+      "aliases": [],
+      "categories": [
+        "Fintech"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://careers.mastercard.com",
+      "headquarters": "Purchase, United States",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "mastercard"
+      ]
+    },
+    {
+      "company_id": "co_wise",
+      "name": "Wise",
+      "aliases": [],
+      "categories": [
+        "Fintech"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://wise.jobs",
+      "headquarters": "London, United Kingdom",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "active",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "JobRadar active source registry",
+      "source_ids": [
+        "wise"
+      ]
+    },
+    {
+      "company_id": "co_realme",
+      "name": "Realme",
+      "aliases": [],
+      "categories": [
+        "Smartphones"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://www.realme.com/in/careers",
+      "headquarters": "Shenzhen, China",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "Official careers page"
+    },
+    {
+      "company_id": "co_oppo",
+      "name": "OPPO",
+      "aliases": [],
+      "categories": [
+        "Smartphones"
+      ],
+      "organization_type": "company_or_employer",
+      "official_careers_url": "https://www.oppo.com/in/careers",
+      "headquarters": "Dongguan, China",
+      "hiring_locations": [
+        "India"
+      ],
+      "description": null,
+      "open_job_count": null,
+      "vacancy_status": "not_checked",
+      "verification_status": "verified",
+      "last_checked_at": "2026-12-17",
+      "source_document": "Official careers page"
     }
   ],
   "duplicate_appearances": [

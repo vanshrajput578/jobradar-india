@@ -864,6 +864,372 @@ def fetch_greenhouse(source):
     return payload["jobs"]
 
 
+def _fetch_json(url):
+    last_error = None
+    for _attempt in range(2):
+        request = urllib.request.Request(
+            url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"}
+        )
+        try:
+            with urllib.request.urlopen(
+                    request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except Exception as error:  # one retry for flaky public endpoints
+            last_error = error
+    raise last_error
+
+
+def _posting(external_id, title, location, department, content, url,
+             updated_at, metadata=None):
+    """Normalize every provider posting into the Greenhouse-like shape."""
+    return {
+        "id": str(external_id),
+        "title": title or "Untitled",
+        "location": {"name": location or "Not specified"},
+        "departments": [{"name": department}] if department else [],
+        "content": content or "",
+        "absolute_url": url or "",
+        "updated_at": updated_at,
+        "metadata": metadata or [],
+    }
+
+
+def _meta(name, value):
+    return {"name": name, "value": value} if value else None
+
+
+def fetch_lever(source):
+    token = str(source.get("board_token", "")).strip()
+    if not token:
+        raise ValueError("Missing Lever board_token")
+    payload = _fetch_json(
+        f"https://api.lever.co/v0/postings/{urllib.parse.quote(token)}?mode=json"
+    )
+    if not isinstance(payload, list):
+        raise ValueError("Invalid Lever API response: list missing")
+    postings = []
+    for job in payload:
+        if not isinstance(job, dict):
+            continue
+        categories = job.get("categories") or {}
+        locations = categories.get("allLocations") or []
+        location = "; ".join(str(x) for x in locations if x) or categories.get("location")
+        lists_html = "".join(
+            f"<h3>{html.escape(str(item.get('text') or ''))}</h3>{item.get('content') or ''}"
+            for item in (job.get("lists") or []) if isinstance(item, dict)
+        )
+        created = job.get("createdAt")
+        updated = None
+        if isinstance(created, (int, float)) and created > 0:
+            updated = datetime.fromtimestamp(created / 1000, timezone.utc).isoformat()
+        metadata = [m for m in (
+            _meta("Employment Type", categories.get("commitment")),
+            _meta("Working Model", job.get("workplaceType")),
+        ) if m]
+        postings.append(_posting(
+            job.get("id"), job.get("text"), location,
+            categories.get("department") or categories.get("team"),
+            (job.get("description") or "") + lists_html + (job.get("additional") or ""),
+            job.get("hostedUrl") or job.get("applyUrl"), updated, metadata,
+        ))
+    return postings
+
+
+def fetch_ashby(source):
+    token = str(source.get("board_token", "")).strip()
+    if not token:
+        raise ValueError("Missing Ashby board_token")
+    payload = _fetch_json(
+        "https://api.ashbyhq.com/posting-api/job-board/"
+        + urllib.parse.quote(token)
+    )
+    if not isinstance(payload, dict) or not isinstance(payload.get("jobs"), list):
+        raise ValueError("Invalid Ashby API response: 'jobs' list missing")
+    postings = []
+    for job in payload["jobs"]:
+        if not isinstance(job, dict) or job.get("isListed") is False:
+            continue
+        secondary = job.get("secondaryLocations") or []
+        locations = [job.get("location")] + [
+            item.get("location") for item in secondary if isinstance(item, dict)
+        ]
+        location = "; ".join(str(x) for x in locations if x)
+        metadata = [m for m in (
+            _meta("Employment Type", job.get("employmentType")),
+            _meta("Working Model", job.get("workplaceType")),
+        ) if m]
+        postings.append(_posting(
+            job.get("id"), job.get("title"), location, job.get("department"),
+            job.get("descriptionHtml") or job.get("descriptionPlain"),
+            job.get("jobUrl") or job.get("applyUrl"),
+            job.get("publishedAt"), metadata,
+        ))
+    return postings
+
+
+def _smartrecruiters_is_india(job):
+    location = job.get("location") or {}
+    return (
+        str(location.get("country") or "").lower() == "in"
+        or "india" in str(location.get("fullLocation") or "").lower()
+    )
+
+
+def fetch_smartrecruiters(source):
+    token = str(source.get("board_token", "")).strip()
+    if not token:
+        raise ValueError("Missing SmartRecruiters board_token")
+    base = ("https://api.smartrecruiters.com/v1/companies/"
+            + urllib.parse.quote(token) + "/postings")
+    raw_jobs = []
+    offset = 0
+    while True:
+        payload = _fetch_json(f"{base}?limit=100&offset={offset}")
+        if not isinstance(payload, dict) or not isinstance(payload.get("content"), list):
+            raise ValueError("Invalid SmartRecruiters response: 'content' missing")
+        raw_jobs.extend(payload["content"])
+        offset += len(payload["content"])
+        if not payload["content"] or offset >= int(payload.get("totalFound") or 0):
+            break
+    postings = []
+    for job in raw_jobs:
+        if not isinstance(job, dict):
+            continue
+        location_data = job.get("location") or {}
+        location = location_data.get("fullLocation") or ", ".join(
+            str(location_data.get(key)) for key in ("city", "region", "country")
+            if location_data.get(key)
+        )
+        if location_data.get("remote"):
+            location = (location + "; Remote").strip("; ")
+        # Description lives on the detail endpoint; fetch it only for jobs
+        # that will be stored (India jobs when the source is india_only).
+        content = ""
+        if not source.get("india_only") or _smartrecruiters_is_india(job):
+            try:
+                detail = _fetch_json(f"{base}/{urllib.parse.quote(str(job.get('id')))}")
+                sections = ((detail.get("jobAd") or {}).get("sections") or {})
+                content = "".join(
+                    f"<h3>{html.escape(str(sec.get('title') or ''))}</h3>{sec.get('text') or ''}"
+                    for sec in sections.values() if isinstance(sec, dict)
+                )
+            except Exception:
+                content = ""
+        department = (job.get("department") or {}).get("label") or \
+            (job.get("function") or {}).get("label")
+        metadata = [m for m in (
+            _meta("Employment Type",
+                  (job.get("typeOfEmployment") or {}).get("label")),
+            _meta("Experience Level",
+                  (job.get("experienceLevel") or {}).get("label")),
+            _meta("Working Model",
+                  "Remote" if location_data.get("remote")
+                  else "Hybrid" if location_data.get("hybrid") else None),
+        ) if m]
+        postings.append(_posting(
+            job.get("id"), job.get("name"), location, department, content,
+            f"https://jobs.smartrecruiters.com/{token}/{job.get('id')}",
+            job.get("releasedDate"), metadata,
+        ))
+    return postings
+
+
+
+def _source_limit(source, default):
+    try:
+        return max(1, int(source.get("max_jobs") or default))
+    except (TypeError, ValueError):
+        return default
+
+
+def fetch_amazon(source):
+    """Amazon's own public search.json, India only, capped per source."""
+    limit = _source_limit(source, 200)
+    postings = []
+    offset = 0
+    while len(postings) < limit:
+        page = min(100, limit - len(postings))
+        url = ("https://www.amazon.jobs/en/search.json?country=IND"
+               f"&result_limit={page}&offset={offset}&sort=recent")
+        payload = _fetch_json(url)
+        jobs = payload.get("jobs") if isinstance(payload, dict) else None
+        if not isinstance(jobs, list):
+            raise ValueError("Invalid Amazon response: 'jobs' missing")
+        if not jobs:
+            break
+        for job in jobs:
+            if not isinstance(job, dict) or job.get("country_code") != "IND":
+                continue
+            location = job.get("normalized_location") or ", ".join(
+                str(job.get(k)) for k in ("city", "state") if job.get(k))
+            if "india" not in location.lower():
+                location = (location + ", India").strip(", ")
+            content = "<br/>".join(str(job.get(k) or "") for k in
+                ("description", "basic_qualifications", "preferred_qualifications"))
+            metadata = [m for m in (
+                _meta("Employment Type", job.get("job_schedule_type")),
+                _meta("Experience Level",
+                      "Intern" if job.get("is_intern") else
+                      "Manager" if job.get("is_manager") else None),
+            ) if m]
+            postings.append(_posting(
+                job.get("id_icims") or job.get("id"), job.get("title"), location,
+                job.get("job_category") or job.get("business_category"),
+                content,
+                "https://www.amazon.jobs" + str(job.get("job_path") or ""),
+                job.get("updated_time") or job.get("posted_date"), metadata))
+        offset += len(jobs)
+    return postings[:limit]
+
+
+_INDIA_LOCATION_RE = re.compile(
+    r"\bindia\b|\b(bengaluru|bangalore|hyderabad|mumbai|pune|gurugram|"
+    r"gurgaon|noida|delhi|chennai|kolkata|ahmedabad|jaipur|kochi)\b|^ind[- ]",
+    re.IGNORECASE)
+
+
+def _is_india_location_text(text):
+    """Explicit India only; Indiana/Indianapolis never matches (word boundary)."""
+    return bool(_INDIA_LOCATION_RE.search(str(text or "")))
+
+
+def _post_json(url, data):
+    request = urllib.request.Request(
+        url, data=json.dumps(data).encode("utf-8"), method="POST",
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json",
+                 "Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def fetch_workday(source):
+    """Generic Workday CXS. board_token = tenant|host|site, e.g. sec|wd3|Samsung_Careers."""
+    token = str(source.get("board_token", "")).strip()
+    parts = token.split("|")
+    if len(parts) != 3 or not all(parts):
+        raise ValueError("Workday board_token must be tenant|host|site")
+    tenant, host, site = parts
+    base = f"https://{tenant}.{host}.myworkdayjobs.com/wday/cxs/{tenant}/{site}"
+    limit = _source_limit(source, 60)
+    postings = []
+    offset = 0
+    scanned = 0
+    while len(postings) < limit and scanned < 400:
+        payload = _post_json(base + "/jobs", {
+            "appliedFacets": {}, "limit": 20, "offset": offset,
+            "searchText": "India"})
+        jobs = payload.get("jobPostings") if isinstance(payload, dict) else None
+        if not isinstance(jobs, list):
+            raise ValueError("Invalid Workday response: 'jobPostings' missing")
+        if not jobs:
+            break
+        for job in jobs:
+            scanned += 1
+            if len(postings) >= limit:
+                break
+            if not isinstance(job, dict):
+                continue
+            locations_text = str(job.get("locationsText") or "")
+            multi = bool(re.match(r"^\d+ Locations?$", locations_text.strip()))
+            if not multi and not _is_india_location_text(locations_text):
+                continue
+            # Detail carries real locations + description; required for
+            # multi-location postings, useful for all kept jobs.
+            info = {}
+            try:
+                detail = _fetch_json(base + str(job.get("externalPath") or ""))
+                info = detail.get("jobPostingInfo") or {}
+            except Exception:
+                info = {}
+            locations = [info.get("location")] + list(info.get("additionalLocations") or [])
+            locations = [str(x) for x in locations if x]
+            if locations and not any(_is_india_location_text(x) for x in locations):
+                continue
+            location = "; ".join(locations) or locations_text
+            bullet = job.get("bulletFields") or []
+            external_id = bullet[0] if bullet else job.get("externalPath")
+            metadata = [m for m in (
+                _meta("Working Model", job.get("remoteType") or info.get("remoteType")),
+                _meta("Employment Type", info.get("timeType")),
+            ) if m]
+            postings.append(_posting(
+                external_id, job.get("title"), location, None,
+                info.get("jobDescription") or "",
+                f"https://{tenant}.{host}.myworkdayjobs.com/{site}"
+                + str(job.get("externalPath") or ""),
+                info.get("startDate") or job.get("postedOn"), metadata))
+        offset += len(jobs)
+        if offset >= int(payload.get("total") or 0):
+            break
+    return postings
+
+
+def fetch_eightfold(source):
+    """Eightfold apply/v2 search (Netflix). board_token = host|domain."""
+    token = str(source.get("board_token", "")).strip()
+    parts = token.split("|")
+    if len(parts) != 2 or not all(parts):
+        raise ValueError("Eightfold board_token must be host|domain")
+    host, domain = parts
+    limit = _source_limit(source, 60)
+    postings = []
+    start = 0
+    while len(postings) < limit:
+        page = min(50, limit - len(postings))
+        url = (f"https://{host}/api/apply/v2/jobs?domain={domain}"
+               f"&location=India&start={start}&num={page}")
+        payload = _fetch_json(url)
+        positions = payload.get("positions") if isinstance(payload, dict) else None
+        if not isinstance(positions, list):
+            raise ValueError("Invalid Eightfold response: 'positions' missing")
+        if not positions:
+            break
+        for job in positions:
+            if not isinstance(job, dict):
+                continue
+            location = job.get("location") or "; ".join(
+                str(x) for x in (job.get("locations") or []) if x)
+            if not _is_india_location_text(location):
+                continue
+            postings.append(_posting(
+                job.get("id"), job.get("name") or job.get("title"), location,
+                job.get("department"), job.get("job_description") or "",
+                job.get("canonicalPositionUrl") or "",
+                job.get("t_create") or job.get("t_update"), []))
+        start += len(positions)
+        if start >= int(payload.get("count") or 0):
+            break
+    return postings
+
+
+PROVIDER_FETCHERS = {
+    "greenhouse": fetch_greenhouse,
+    "lever": fetch_lever,
+    "ashby": fetch_ashby,
+    "smartrecruiters": fetch_smartrecruiters,
+    "amazon": fetch_amazon,
+    "workday": fetch_workday,
+    "eightfold": fetch_eightfold,
+}
+
+PROVIDER_BOARD_URLS = {
+    "greenhouse": "https://boards.greenhouse.io/{token}",
+    "lever": "https://jobs.lever.co/{token}",
+    "ashby": "https://jobs.ashbyhq.com/{token}",
+    "smartrecruiters": "https://jobs.smartrecruiters.com/{token}",
+    "amazon": "https://www.amazon.jobs/en/locations/india",
+    "workday": "",
+    "eightfold": "",
+}
+
+
+def fetch_source(source):
+    fetcher = PROVIDER_FETCHERS.get(str(source.get("provider", "")).lower())
+    if fetcher is None:
+        raise ValueError(f"Unsupported provider: {source.get('provider')}")
+    return fetcher(source)
+
+
 def normalize_source(source):
     if not isinstance(source, dict):
         return None
@@ -954,7 +1320,8 @@ def make_job(source, posting, previous):
         "first_detected_at": previous.get("first_detected_at") or now_utc(),
         "posted_at": posting.get("updated_at") or previous.get("posted_at"),
         "application_url": absolute_url,
-        "source_url": f"https://boards.greenhouse.io/{board_token}" if board_token else "",
+        "source_url": (PROVIDER_BOARD_URLS.get(source.get("provider", ""), "")
+                       .format(token=board_token) if board_token else ""),
         "description": posting.get("content") or ""
     }
 
@@ -1125,7 +1492,7 @@ def main():
             continue
         source_id = source["id"]
         source["industry"] = industries.get(str(source.get("company_id") or ""), "")
-        if source["provider"] != "greenhouse" or not source.get("board_token"):
+        if source["provider"] not in PROVIDER_FETCHERS or not source.get("board_token"):
             failed_source_ids.add(source_id)
             source_results.append({
                 "source_id": source_id, "company": source["company"],
@@ -1135,7 +1502,7 @@ def main():
             continue
         print("Checking:", source["company"])
         try:
-            postings = fetch_greenhouse(source)
+            postings = fetch_source(source)
             source_jobs = {}
             valid_count = 0
             filtered_count = 0

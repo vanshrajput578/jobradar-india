@@ -1352,12 +1352,12 @@ function card(job) {
   const description = document.createElement("p");
   let descriptionReady = Boolean(job.description);
   description.textContent = descriptionReady
-    ? cleanDescriptionText(job.description) || "No description supplied by source."
+    ? cleanDescriptionText(job.description)
     : "Loading description…";
   details.addEventListener("toggle", async () => {
     if (!details.open || descriptionReady) return;
     const text = await ensureDescription(job);
-    description.textContent = text || "No description supplied by source.";
+    description.textContent = text; description.hidden = !text;
     previewNote.hidden = !(text && text.length >= 2500);
     descriptionReady = true;
   });
@@ -1907,8 +1907,9 @@ function initCompanyDirectory() {
 let selectedCompanyId = "";
 
 function addProfileLine(container, label, value) {
+  if (!value) return;
   const row = document.createElement("p");
-  row.textContent = label + ": " + (value || "Not provided");
+  row.textContent = label + ": " + value;
   container.append(row);
 }
 
@@ -1963,15 +1964,16 @@ function renderCompanyProfile() {
   };
   (company.categories || []).forEach(addBadge);
   addBadge(company.organization_type ? company.organization_type.replaceAll("_", " ") : "");
-  addBadge(company.verification_status === "verified" ? "Profile verified" : "Profile not independently verified");
+  if (company.verification_status === "verified") addBadge("Profile verified");
 
-  $("companyProfileDescription").textContent = company.description || "A detailed company description has not been added to the JobRadar directory yet.";
+  $("companyProfileDescription").textContent = company.description || "";
+  $("companyProfileDescription").hidden = !company.description;
   const info = $("companyProfileInfo");
   info.innerHTML = "";
   addProfileLine(info, "Headquarters", company.headquarters);
   addProfileLine(info, "Hiring locations", (company.hiring_locations || []).join(", "));
   addProfileLine(info, "Last checked", company.last_checked_at);
-  addProfileLine(info, "Vacancy status", String(company.vacancy_status || "not_checked").replaceAll("_", " "));
+  if (company.vacancy_status && company.vacancy_status !== "not_checked") addProfileLine(info, "Vacancy status", company.vacancy_status.replaceAll("_", " "));
 
   const actions = $("companyProfileActions");
   actions.innerHTML = "";
@@ -1984,18 +1986,13 @@ function renderCompanyProfile() {
     link.className = "apply";
     link.textContent = "Visit official careers page";
     actions.append(link);
-  } else {
-    const note = document.createElement("span");
-    note.className = "muted";
-    note.textContent = "Official careers URL has not been added or verified.";
-    actions.append(note);
   }
 
   const matchingJobs = jobsForCompany(company);
   const jobsBox = $("companyProfileJobs");
   jobsBox.innerHTML = "";
   if (!matchingJobs.length) {
-    jobsBox.innerHTML = '<div class="empty">No matching JobRadar listings are currently recorded for this company. This does not prove the company has no vacancies.</div>';
+    jobsBox.innerHTML = '<div class="empty">Openings will appear here when this company posts on a connected board. Check the official careers page for the latest roles.</div>';
     return;
   }
 
@@ -2085,23 +2082,19 @@ function renderCompanies() {
     title.textContent = company.name || "Unnamed company";
     const categoryText = document.createElement("p");
     categoryText.className = "company-card__category";
-    categoryText.textContent = (company.categories || []).join(" · ") || "Category not supplied";
+    categoryText.textContent = (company.categories || []).join(" · ");
+    categoryText.hidden = !categoryText.textContent;
     identity.append(title, categoryText);
     card.append(identity);
 
     const companyJobs = jobsForCompany(company);
     const activeCount = getActiveJobs(companyJobs).length;
-    const statusText = activeCount > 0
-      ? "Active JobRadar listings"
-      : company.vacancy_status === "closed"
-        ? "No active listing in latest successful check"
-        : company.vacancy_status === "active"
-          ? "Active listing reported by company source"
-          : "Vacancy status not checked";
-    const status = document.createElement("span");
-    status.className = "company-status";
-    status.textContent = statusText;
-    card.append(status);
+    if (activeCount > 0) {
+      const status = document.createElement("span");
+      status.className = "company-status";
+      status.textContent = "Hiring now";
+      card.append(status);
+    }
 
     /* Labeled facts prevent category, location and verification copy blending together. */
     const facts = document.createElement("dl");
@@ -2116,13 +2109,9 @@ function renderCompanies() {
       row.append(term, detail);
       facts.append(row);
     }
-    addFact("Headquarters", company.headquarters || "Not provided");
-    addFact("JobRadar listings", companyJobs.length > 0
-      ? companyJobs.length + " recorded · " + activeCount + " active"
-      : "No matching listings recorded");
-    addFact("Profile verification", company.verification_status === "verified"
-      ? "Verified"
-      : "Not independently verified");
+    if (company.headquarters) addFact("Headquarters", company.headquarters);
+    if (activeCount > 0) addFact("Open listings", String(activeCount));
+    if (company.verification_status === "verified") addFact("Profile", "Verified");
     if (company.description) addFact("About", company.description);
     card.append(facts);
 
@@ -2151,11 +2140,6 @@ function renderCompanies() {
       careersLink.textContent = "Official careers website";
       careersLink.className = "secondary";
       actions.append(careersLink);
-    } else {
-      const missingCareers = document.createElement("span");
-      missingCareers.className = "company-card__missing-link";
-      missingCareers.textContent = "Careers link not available";
-      actions.append(missingCareers);
     }
 
     if (activeCount > 0) {

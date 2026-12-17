@@ -149,8 +149,8 @@ class FrontendContractTests(unittest.TestCase):
             self.assertNotIn(gone, HTML)
         self.assertIn(".filter{min-height:44px}", HTML)
 
-    def test_service_worker_v18_network_first_split_feed(self):
-        self.assertIn("jobradar-shell-v18", SW)
+    def test_service_worker_v19_network_first_split_feed(self):
+        self.assertIn("jobradar-shell-v19", SW)
         self.assertIn("/jobs_active_index.json", SW)
         self.assertIn("/jobs_descriptions.json", SW)
 
