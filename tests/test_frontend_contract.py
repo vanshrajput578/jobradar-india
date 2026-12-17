@@ -150,8 +150,8 @@ class FrontendContractTests(unittest.TestCase):
             self.assertNotIn(gone, HTML)
         self.assertIn(".filter{min-height:44px}", HTML)
 
-    def test_service_worker_v15_network_first_split_feed(self):
-        self.assertIn("jobradar-shell-v15", SW)
+    def test_service_worker_v16_network_first_split_feed(self):
+        self.assertIn("jobradar-shell-v16", SW)
         self.assertIn("/jobs_active_index.json", SW)
         self.assertIn("/jobs_descriptions.json", SW)
 
@@ -171,3 +171,11 @@ class FrontendContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+    def test_canonical_location_filter_and_audit_fixes(self):
+        self.assertIn("function canonicalLocations(job)", HTML)
+        self.assertIn("canonicalLocations(job).includes(location)", HTML)
+        self.assertIn('option.textContent = loc + " (" + count + ")"', HTML)
+        self.assertIn('<option value="jobs">Most active listings</option><option value="name">', HTML)
+        self.assertNotIn("[Add specific evidence", HTML)
+        self.assertIn("Preview only", HTML)

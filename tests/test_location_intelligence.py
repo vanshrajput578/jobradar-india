@@ -56,6 +56,18 @@ class LocationIntelligenceTests(unittest.TestCase):
         result = classify_india_eligibility("Bengaluru, India", "")
         self.assertEqual(result["india_eligibility"], "eligible")
 
+    def test_multi_location_including_india_is_eligible(self):
+        result = classify_india_eligibility(
+            "Remote, Canada; Remote, India; Remote, United States", ""
+        )
+        self.assertEqual(result["india_eligibility"], "eligible")
+
+    def test_known_foreign_city_without_country_is_not_eligible(self):
+        for location in ("London", "Malmö", "New York, New York", "Remote, KSA"):
+            with self.subTest(location=location):
+                result = classify_india_eligibility(location, "")
+                self.assertEqual(result["india_eligibility"], "not_eligible")
+
     def test_make_job_includes_structured_location_fields(self):
         job = make_job(
             {"id": "sample", "company": "Sample Co", "board_token": "sample"},

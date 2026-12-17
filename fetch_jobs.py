@@ -249,6 +249,31 @@ def _find_alias(text, aliases):
             return alias
     return None
 
+
+FOREIGN_CITY_COUNTRY = {
+    "london": "United Kingdom", "manchester": "United Kingdom",
+    "edinburgh": "United Kingdom", "dublin": "Ireland",
+    "malmö": "Sweden", "malmo": "Sweden", "stockholm": "Sweden",
+    "berlin": "Germany", "munich": "Germany", "paris": "France",
+    "amsterdam": "Netherlands", "madrid": "Spain", "barcelona": "Spain",
+    "warsaw": "Poland", "krakow": "Poland", "prague": "Czechia",
+    "banja luka": "Bosnia and Herzegovina", "sarajevo": "Bosnia and Herzegovina",
+    "new york": "United States", "washington, d.c.": "United States",
+    "washington dc": "United States", "chicago": "United States",
+    "austin": "United States", "dallas": "United States",
+    "san francisco": "United States", "san mateo": "United States",
+    "seattle": "United States", "boston": "United States",
+    "denver": "United States", "atlanta": "United States",
+    "los angeles": "United States", "san jose": "United States",
+    "toronto": "Canada", "vancouver": "Canada", "montreal": "Canada",
+    "sydney": "Australia", "melbourne": "Australia",
+    "singapore": "Singapore", "tokyo": "Japan", "seoul": "South Korea",
+    "bangkok": "Thailand", "kuala lumpur": "Malaysia",
+    "dubai": "United Arab Emirates", "abu dhabi": "United Arab Emirates",
+    "riyadh": "Saudi Arabia", "ksa": "Saudi Arabia",
+    "emea": "EMEA", "north america": "North America",
+}
+
 def detect_location_details(location):
     """Return conservative structured location fields without guessing ambiguous places."""
     text = normalize_location_text(location)
@@ -293,6 +318,22 @@ def detect_location_details(location):
     if country_match:
         result["country"] = country_match
         result["location_confidence"] = "high"
+
+    # Multi-location postings that explicitly include India are open to
+    # India even when other countries are listed first
+    # (e.g. "Remote, Canada; Remote, India; Remote, United States").
+    if contains_keyword(text, ["india", "bharat"]):
+        result["country"] = "India"
+        result["location_confidence"] = "high"
+
+    # Well-known foreign cities/regions without an explicit country still
+    # identify a non-India hiring location.
+    if result["country"] is None:
+        for alias, country in FOREIGN_CITY_COUNTRY.items():
+            if contains_keyword(text, [alias]):
+                result["country"] = country
+                result["location_confidence"] = "high"
+                break
 
     if result["country"] == "India":
         result["region"] = "India"

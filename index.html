@@ -745,7 +745,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <div class="company-directory-tools">
 <input class="field" id="companyDirectorySearch" type="search" aria-label="Search companies by name, industry or category" placeholder="Search companies by name, industry or category...">
 <select class="field" id="companyDirectoryCategory" aria-label="Filter companies by category"><option value="">All company categories</option></select>
-<select class="field" id="companyDirectorySort" aria-label="Sort companies"><option value="name">Name A–Z</option><option value="jobs">Most active listings</option></select>
+<select class="field" id="companyDirectorySort" aria-label="Sort companies"><option value="jobs">Most active listings</option><option value="name">Name A–Z</option></select>
 </div>
 <div class="company-directory-meta">
 <strong id="companyDirectoryCount">Loading company directory...</strong>
@@ -1067,20 +1067,50 @@ function fillSelect(id, values, placeholder) {
   if(values.includes(oldValue)) select.value = oldValue;
 }
 
+
+const CITY_ALIASES = {bangalore:"Bengaluru",bengaluru:"Bengaluru",gurgaon:"Gurugram",gurugram:"Gurugram",bombay:"Mumbai",madras:"Chennai",calcutta:"Kolkata","new delhi":"Delhi",delhi:"Delhi",poona:"Pune",hyd:"Hyderabad"};
+function canonicalLocations(job) {
+  if (job._locs) return job._locs;
+  const out = new Set();
+  String(job.location || "").split(";").forEach(segment => {
+    const seg = segment.trim();
+    if (!seg) return;
+    if (/remote/i.test(seg)) {
+      const place = seg.replace(/remote/gi, "").replace(/^[\s,:\-\u2013]+|[\s,:\-\u2013]+$/g, "").split(",")[0].trim();
+      out.add(place ? "Remote \u2013 " + (CITY_ALIASES[place.toLowerCase()] || place) : "Remote");
+      return;
+    }
+    seg.split("&").forEach(part => {
+      const first = part.split(",")[0].trim();
+      if (first) out.add(CITY_ALIASES[first.toLowerCase()] || first);
+    });
+  });
+  if (job.city) out.add(CITY_ALIASES[String(job.city).toLowerCase()] || job.city);
+  job._locs = [...out];
+  return job._locs;
+}
+function locationOptions() {
+  const counts = new Map();
+  getActiveJobs().forEach(job => canonicalLocations(job).forEach(loc => counts.set(loc, (counts.get(loc) || 0) + 1)));
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+function fillLocationSelect(select) {
+  if (!select) return;
+  const current = select.value;
+  select.innerHTML = '<option value="">All locations</option>';
+  locationOptions().forEach(([loc, count]) => {
+    const option = document.createElement("option");
+    option.value = loc;
+    option.textContent = loc + " (" + count + ")";
+    select.append(option);
+  });
+  if ([...select.options].some(o => o.value === current)) select.value = current;
+}
+
 function populateHomeLocations() {
   const select = $("homeLocationFilter");
   if (!select) return;
-  const current = select.value;
-  const locations = [...new Set(getActiveJobs().map(job => String(job.location || "").trim())
-    .filter(value => value && value.toLowerCase() !== "not specified"))].sort((a,b)=>a.localeCompare(b));
-  select.innerHTML = '<option value="">All locations</option>';
-  locations.forEach(location => {
-    const option = document.createElement("option");
-    option.value = location;
-    option.textContent = location;
-    select.append(option);
-  });
-  if (locations.includes(current)) select.value = current;
+  fillLocationSelect(select);
 }
 
 function renderHomePopularSearches() {
@@ -1137,7 +1167,7 @@ function applyHomeSearch(event) {
 
 function filtersInit() {
   const activeJobs = getActiveJobs();
-  fillSelect("locationFilter", [...new Set(activeJobs.map(j => j.location).filter(x => x && x !== "Not specified"))].sort(), "All locations");
+  fillLocationSelect($("locationFilter"));
   fillSelect("companyFilter", [...new Set(activeJobs.map(j => j.company).filter(Boolean))].sort(), "All companies");
   populateHomeLocations();
   renderHomePopularSearches();
@@ -1228,9 +1258,14 @@ function card(job) {
     if (!details.open || descriptionReady) return;
     const text = await ensureDescription(job);
     description.textContent = text || "No description supplied by source.";
+    previewNote.hidden = !(text && text.length >= 900);
     descriptionReady = true;
   });
-  details.append(summary, description);
+  const previewNote = document.createElement("p");
+  previewNote.className = "muted job-card__preview-note";
+  previewNote.textContent = "Preview only \u2014 full description on the employer site.";
+  previewNote.hidden = !(job.description && job.description.length >= 900);
+  details.append(summary, description, previewNote);
   article.append(details);
 
   const footer = document.createElement("div");
@@ -1459,7 +1494,7 @@ function renderJobs() {
     } else if(query && !text.includes(query)) {
       return false;
     }
-    if(location && job.location !== location) return false;
+    if(location && !canonicalLocations(job).includes(location)) return false;
     if(company && job.company !== company) return false;
     if(work === "Remote" && !remote(job)) return false;
     if(work && work !== "Remote" && String(job.work_mode || "Not specified") !== work) return false;
@@ -2095,8 +2130,12 @@ async function loadJobs() {
     if (location.hash.startsWith("#company/")) renderCompanyProfile();
     applyJobDeepLink();
 
-    $("lastUpdated").textContent = "Last database update: " + (data.last_updated || "Not available");
-    $("verificationUpdated").textContent = "Last data refresh: " + (data.last_updated || "Not available");
+    const updatedAt = Date.parse(data.last_updated || "");
+    const updatedText = Number.isFinite(updatedAt)
+      ? DATE_FMT.format(new Date(updatedAt)) + ", " + new Date(updatedAt).toLocaleTimeString("en-IN", {hour: "numeric", minute: "2-digit"})
+      : "Not available";
+    $("lastUpdated").textContent = "Last database update: " + updatedText;
+    $("verificationUpdated").textContent = "Last data refresh: " + updatedText;
     updateStaleBanner(data.last_updated);
 
     fetch(new URL("./expiry_audit.json", location.href), {cache:"no-cache"})
@@ -2447,7 +2486,8 @@ $("downloadResume").onclick = () => {
   if(generatedResume.trim()) downloadText("JobRadar-Resume.txt", generatedResume);
 };
 $("analyzeMatch").onclick = () => {
-  const words = s => [...new Set((String(s).toLowerCase().match(/c\+\+|c#|\.net|node\.js|react\.js|[a-z][a-z0-9+#.-]*/g) || []).filter(w => w.length > 1 || ["c","r","go"].includes(w)))];
+  const STOP = new Set("the and for with we need developer developers engineer engineers you your our are will have has from this that who can all any job work working team years year experience required requirements skills ability strong good knowledge including etc role position candidate candidates applicants apply using use used day days new help build building develop development".split(" "));
+  const words = s => [...new Set((String(s).toLowerCase().match(/c\+\+|c#|\.net|node\.js|react\.js|[a-z][a-z0-9+#.-]*/g) || []).filter(w => (w.length > 1 || ["c","r","go"].includes(w)) && !STOP.has(w)))];
   const required = words($("matchDescription").value);
   const mine = new Set(words($("matchSkills").value));
   const matched = required.filter(x => mine.has(x));
@@ -2456,8 +2496,10 @@ $("analyzeMatch").onclick = () => {
   $("matchOutput").textContent = "Keyword overlap estimate: " + score + "%\nMatched: " + (matched.join(", ") || "None") + "\nPotential gaps: " + (missing.slice(0,35).join(", ") || "None") + "\nThis is not an ATS score or hiring prediction.";
 };
 $("buildCover").onclick = () => {
-  const name=$("coverName").value.trim() || "[Your name]", role=$("coverRole").value.trim() || "[Role]", company=$("coverCompany").value.trim() || "[Company]", evidence=$("coverEvidence").value.trim() || "[Add specific evidence of your skills and achievements]";
-  $("coverOutput").textContent = "Dear Hiring Team,\n\nI am applying for the " + role + " position at " + company + ". My experience and skills include " + evidence + ". I am interested in contributing these capabilities to your team and would welcome the opportunity to discuss how my background aligns with the role.\n\nThank you for your consideration.\n\nSincerely,\n" + name;
+  const name=$("coverName").value.trim(), role=$("coverRole").value.trim(), company=$("coverCompany").value.trim(), evidence=$("coverEvidence").value.trim();
+  if (!name || !role || !company) { $("coverOutput").textContent = "Add your name, the role and the company first."; return; }
+  const evidenceSentence = evidence ? " My experience and skills include " + evidence + "." : "";
+  $("coverOutput").textContent = "Dear Hiring Team,\n\nI am applying for the " + role + " position at " + company + "." + evidenceSentence + " I am interested in contributing to your team and would welcome the opportunity to discuss how my background aligns with the role.\n\nThank you for your consideration.\n\nSincerely,\n" + name;
 };
 const interviewQuestions = {
   "Software Engineer":["Explain the difference between a process and a thread.","How would you design a rate limiter?","Describe time and space complexity with an example."],
