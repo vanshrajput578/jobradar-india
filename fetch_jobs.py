@@ -2,8 +2,11 @@ import difflib
 import html
 import json
 import os
+import random
 import re
 import tempfile
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict
@@ -847,36 +850,83 @@ def build_duplicate_audit(jobs):
     }
 
 
+
+# --- Polite HTTP: per-host pacing + 429/503 backoff -----------------------
+# Workday tenants share myworkdayjobs.com infrastructure; bursting detail
+# requests across 10 tenants earned HTTP 429s. Every provider request now
+# goes through _request_json: same-host requests are paced with jitter and
+# rate-limit responses back off honouring Retry-After.
+_HOST_LAST_REQUEST = {}
+_HOST_MIN_INTERVAL_SECONDS = 0.45
+_MAX_REQUEST_ATTEMPTS = 4
+
+
+def _retry_after_seconds(error, attempt):
+    headers = getattr(error, "headers", None) or getattr(error, "hdrs", None)
+    value = headers.get("Retry-After") if headers else None
+    if value:
+        try:
+            return min(60.0, max(1.0, float(value)))
+        except (TypeError, ValueError):
+            pass  # HTTP-date form: fall through to exponential backoff
+    return min(30.0, (2 ** attempt) + random.uniform(0, 1.0))
+
+
+def _pace_host(host):
+    now = time.monotonic()
+    wait = _HOST_LAST_REQUEST.get(host, 0) + _HOST_MIN_INTERVAL_SECONDS \
+        + random.uniform(0, 0.25) - now
+    if wait > 0:
+        time.sleep(wait)
+    _HOST_LAST_REQUEST[host] = time.monotonic()
+
+
+def _request_json(url, data=None):
+    host = urllib.parse.urlparse(url).netloc.lower()
+    last_error = None
+    for attempt in range(_MAX_REQUEST_ATTEMPTS):
+        _pace_host(host)
+        headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+        body = None
+        if data is not None:
+            body = json.dumps(data).encode("utf-8")
+            headers["Content-Type"] = "application/json"
+        request = urllib.request.Request(
+            url, data=body, method="POST" if data is not None else "GET",
+            headers=headers)
+        try:
+            with urllib.request.urlopen(
+                    request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as error:
+            last_error = error
+            if error.code in (429, 503) and attempt < _MAX_REQUEST_ATTEMPTS - 1:
+                time.sleep(_retry_after_seconds(error, attempt))
+                continue
+            raise
+        except Exception as error:  # transient network flake: one backoff retry
+            last_error = error
+            if attempt < 1:
+                time.sleep(1.0 + random.uniform(0, 1.0))
+                continue
+            raise
+    raise last_error
+
+
 def fetch_greenhouse(source):
     token = str(source.get("board_token", "")).strip()
     if not token:
         raise ValueError("Missing Greenhouse board_token")
     token = urllib.parse.quote(token, safe="")
     url = f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true"
-    request = urllib.request.Request(
-        url,
-        headers={"User-Agent": USER_AGENT, "Accept": "application/json"}
-    )
-    with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    payload = _request_json(url)
     if not isinstance(payload, dict) or not isinstance(payload.get("jobs"), list):
         raise ValueError("Invalid Greenhouse API response: 'jobs' list missing")
     return payload["jobs"]
 
 
 def _fetch_json(url):
-    last_error = None
-    for _attempt in range(2):
-        request = urllib.request.Request(
-            url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"}
-        )
-        try:
-            with urllib.request.urlopen(
-                    request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
-                return json.loads(response.read().decode("utf-8"))
-        except Exception as error:  # one retry for flaky public endpoints
-            last_error = error
-    raise last_error
+    return _request_json(url)
 
 
 def _posting(external_id, title, location, department, content, url,
@@ -1094,12 +1144,7 @@ def _is_india_location_text(text):
 
 
 def _post_json(url, data):
-    request = urllib.request.Request(
-        url, data=json.dumps(data).encode("utf-8"), method="POST",
-        headers={"User-Agent": USER_AGENT, "Accept": "application/json",
-                 "Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
-        return json.loads(response.read().decode("utf-8"))
+    return _request_json(url, data=data)
 
 
 def fetch_workday(source):
@@ -1463,6 +1508,65 @@ def build_expiry_audit(jobs, checked_at, source_results, events):
     }
 
 
+
+def stagger_sources(sources):
+    """Interleave providers so same-host tenants (10 Workday boards) are
+    never fetched back-to-back; other providers fill the gaps."""
+    buckets = {}
+    order = []
+    for source in sources:
+        provider = str((source or {}).get("provider", "")).lower() \
+            if isinstance(source, dict) else ""
+        if provider not in buckets:
+            buckets[provider] = []
+            order.append(provider)
+        buckets[provider].append(source)
+    staggered = []
+    while any(buckets.values()):
+        for provider in order:
+            if buckets[provider]:
+                staggered.append(buckets[provider].pop(0))
+    return staggered
+
+
+def sync_company_master(jobs, checked_at):
+    """Keep company_master vacancy fields in sync with the live feed.
+
+    Only companies present in the feed (or previously marked active) are
+    touched; directory-only companies stay honestly not_checked.
+    """
+    data = read_json(COMPANY_MASTER_FILE, None)
+    if not isinstance(data, dict) or not isinstance(data.get("companies"), list):
+        return False
+    active_counts = {}
+    for job in jobs:
+        if job.get("availability_status") != "active":
+            continue
+        company_id = str(job.get("company_id") or "").strip()
+        if company_id:
+            active_counts[company_id] = active_counts.get(company_id, 0) + 1
+    changed = False
+    for company in data["companies"]:
+        if not isinstance(company, dict):
+            continue
+        company_id = str(company.get("company_id") or "")
+        count = active_counts.get(company_id, 0)
+        if count == 0 and company.get("vacancy_status") != "active" \
+                and not company.get("source_ids"):
+            continue
+        status = "active" if count > 0 else "no_current_listings"
+        if (company.get("open_job_count") != count
+                or company.get("vacancy_status") != status
+                or company.get("last_checked_at") != checked_at):
+            company["open_job_count"] = count
+            company["vacancy_status"] = status
+            company["last_checked_at"] = checked_at
+            changed = True
+    if changed:
+        atomic_write_json(COMPANY_MASTER_FILE, data)
+    return changed
+
+
 def main():
     sources_data = read_json(SOURCES_FILE, {"sources": []})
     database = read_json(JOBS_FILE, {"last_updated": None, "total_jobs": 0, "jobs": []})
@@ -1486,7 +1590,7 @@ def main():
     source_results = []
     successful_sources = 0
 
-    for raw_source in sources:
+    for raw_source in stagger_sources(sources):
         source = normalize_source(raw_source)
         if source is None or not source.get("enabled", False):
             continue
@@ -1568,6 +1672,7 @@ def main():
     atomic_write_json(DUPLICATE_AUDIT_FILE, duplicate_audit)
     atomic_write_json(EXPIRY_AUDIT_FILE, expiry_audit)
     atomic_write_json(JOBS_FILE, result)
+    sync_company_master(jobs_list, checked_at)
 
     print("--------------------------------")
     print("JobRadar update complete.")

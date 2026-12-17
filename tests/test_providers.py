@@ -128,6 +128,43 @@ class ProviderNormalizeTests(unittest.TestCase):
                        "Official careers URL has not been added"):
             self.assertNotIn(banned, html)
 
+    def test_429_retry_after_backoff(self):
+        import io, urllib.error
+        calls = {"n": 0}
+        class Resp:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return b'{"ok": true}'
+        def fake_urlopen(request, timeout=None):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise urllib.error.HTTPError(
+                    request.full_url, 429, "Too Many Requests",
+                    {"Retry-After": "2"}, io.BytesIO(b""))
+            return Resp()
+        sleeps = []
+        with patch.object(fetch_jobs.urllib.request, "urlopen", fake_urlopen), \
+             patch.object(fetch_jobs.time, "sleep", sleeps.append), \
+             patch.object(fetch_jobs, "_HOST_LAST_REQUEST", {}):
+            result = fetch_jobs._request_json("https://sec.wd3.myworkdayjobs.com/x")
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(calls["n"], 2)
+        self.assertIn(2.0, sleeps)
+
+    def test_stagger_sources_interleaves_workday(self):
+        sources = [{"provider": "workday", "id": "w1"},
+                   {"provider": "workday", "id": "w2"},
+                   {"provider": "greenhouse", "id": "g1"},
+                   {"provider": "lever", "id": "l1"}]
+        order = [x["id"] for x in fetch_jobs.stagger_sources(sources)]
+        self.assertEqual(order, ["w1", "g1", "l1", "w2"])
+
+    def test_amazon_profiles_merged(self):
+        rows = json.loads((ROOT / "company_master.json").read_text())["companies"]
+        amazon = [r for r in rows if r["name"].startswith("Amazon")]
+        self.assertEqual(len(amazon), 1)
+        self.assertIn("Amazon India", amazon[0]["aliases"])
+
 
 if __name__ == "__main__":
     unittest.main()

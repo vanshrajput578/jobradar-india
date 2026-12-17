@@ -4,7 +4,7 @@
   "generated_from": "JobRadar_India_Company_Master_List.docx",
   "generated_at": null,
   "source_entry_count": 402,
-  "unique_company_count": 383,
+  "unique_company_count": 400,
   "category_count": 20,
   "categories": [
     {
@@ -459,9 +459,14 @@
     {
       "company_id": "co_amazon",
       "name": "Amazon",
-      "aliases": [],
+      "aliases": [
+        "Amazon India",
+        "Amazon MGM Studios"
+      ],
       "categories": [
-        "Global Technology & Product Companies"
+        "Global Technology & Product Companies",
+        "E-commerce & Retail",
+        "Media, Entertainment & Gaming"
       ],
       "organization_type": "company_or_employer",
       "official_careers_url": "https://www.amazon.jobs/en/locations/india",
@@ -476,42 +481,6 @@
       "source_ids": [
         "amazon"
       ]
-    },
-    {
-      "company_id": "co_amazon_india",
-      "name": "Amazon India",
-      "aliases": [],
-      "categories": [
-        "E-commerce & Retail"
-      ],
-      "organization_type": "company_or_employer",
-      "official_careers_url": "https://www.amazon.jobs/en/search?country%5B%5D=IND",
-      "headquarters": null,
-      "hiring_locations": [],
-      "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
-      "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
-    },
-    {
-      "company_id": "co_amazon_mgm_studios",
-      "name": "Amazon MGM Studios",
-      "aliases": [],
-      "categories": [
-        "Media, Entertainment & Gaming"
-      ],
-      "organization_type": "company_or_employer",
-      "official_careers_url": null,
-      "headquarters": null,
-      "hiring_locations": [],
-      "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
-      "verification_status": "not_verified",
-      "last_checked_at": null,
-      "source_document": "JobRadar_India_Company_Master_List.docx"
     },
     {
       "company_id": "co_ambuja_cements",
@@ -4600,7 +4569,7 @@
     },
     {
       "company_id": "co_nestle_india",
-      "name": "Nestl\u00e9 India",
+      "name": "Nestlé India",
       "aliases": [],
       "categories": [
         "FMCG, Food & Consumer Brands"

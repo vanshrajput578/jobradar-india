@@ -149,11 +149,28 @@ class FrontendContractTests(unittest.TestCase):
             self.assertNotIn(gone, HTML)
         self.assertIn(".filter{min-height:44px}", HTML)
 
-    def test_service_worker_v19_network_first_split_feed(self):
-        self.assertIn("jobradar-shell-v19", SW)
+    def test_service_worker_v20_network_first_split_feed(self):
+        self.assertIn("jobradar-shell-v20", SW)
         self.assertIn("/jobs_active_index.json", SW)
         self.assertIn("/jobs_descriptions.json", SW)
 
+
+
+    def test_gemini_review_fixes(self):
+        # Description retry/fallback, never blank details.
+        self.assertIn("loadDescriptions(true)", HTML)
+        self.assertIn("Description could not be loaded here", HTML)
+        self.assertNotIn("descriptionsLoaded = true; // do not retry", HTML)
+        # SVG location pin, no unicode pin; duplicate pills deduped.
+        self.assertIn("LOCATION_PIN_SVG", HTML)
+        self.assertNotIn("\u2316", HTML)
+        self.assertIn("seenPills", HTML)
+        # Latest 6, clean locations, company dedup + live vacancy + grammar.
+        self.assertIn("})).slice(0,6)", HTML)
+        self.assertIn("function cleanLocationText(value)", HTML)
+        self.assertIn("function dedupeCompanyMaster(rows)", HTML)
+        self.assertIn("plural(liveActive, \"open listing\")", HTML)
+        self.assertIn("job.company_id || normalizeCompanyKey(job.company)", HTML)
 
     def test_palette_is_solid_stride_mint_sage_no_gradient_no_purple_blue(self):
         # Vansh order 2026-12-17: Stride mint/sage palette, gradient/purple/blue/burnt-orange nahi.

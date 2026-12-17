@@ -256,7 +256,7 @@ body.dark .job-card__avatar{background:hsl(var(--h,160) 35% 22%);color:hsl(var(-
 .job-card__company{color:var(--brand-text);font-weight:700;font-size:15px;margin-top:3px}
 .job-card__meta{grid-area:meta;display:flex;gap:8px;flex-wrap:wrap}
 .job-meta-item{font-size:13px;color:var(--muted);background:var(--bg-2);border-radius:8px;padding:4px 10px;font-weight:600}
-.job-meta-location{color:var(--ink)}
+.job-meta-location{color:var(--ink);display:inline-flex;align-items:center;gap:5px}.loc-icon{width:14px;height:14px;flex:none}.hero-search__location .loc-icon{width:18px;height:18px;color:#3f5a4a}
 .job-card__details{grid-area:details;border-top:1px solid var(--line);padding-top:10px}
 .job-card__details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--brand-text);list-style:none;display:flex;align-items:center;gap:8px}
 .job-card__details summary::-webkit-details-marker{display:none}
@@ -494,12 +494,12 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <form class="hero-search" id="homeSearchForm" role="search" novalidate data-hero style="--d:640">
 <label class="sr-only" for="homeSearchInput">Job title, skill or company</label>
 <span class="hero-search__query">
-<span class="hero-search__icon" aria-hidden="true">⌕</span>
+<svg class="hero-search__icon loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
 <input id="homeSearchInput" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" aria-label="Search jobs by title, skill or company" placeholder="Job title, skill or company">
 </span>
 <label class="sr-only" for="homeLocationFilter">Filter by location</label>
 <span class="hero-search__location">
-<span aria-hidden="true">⌖</span>
+<svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
 <select id="homeLocationFilter" aria-label="Filter jobs by location">
 <option value="">All locations</option>
 </select>
@@ -876,9 +876,37 @@ function debounce(fn, wait = 180) {
   };
 }
 
+const LOCATION_PIN_SVG = '<svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+function plural(count, singular, pluralForm) {
+  return count + " " + (count === 1 ? singular : (pluralForm || singular + "s"));
+}
+function cleanLocationText(value) {
+  const seen = new Set();
+  const parts = String(value || "").split(";").map(segment => {
+    let seg = segment.trim().replace(/\s+/g, " ");
+    if (!seg) return "";
+    seg = seg.replace(/\bIND\b/g, "India")
+      .replace(/\bBangalore\b/gi, "Bengaluru")
+      .replace(/\bGurgaon\b/gi, "Gurugram")
+      .replace(/\bBombay\b/gi, "Mumbai")
+      .replace(/\bMadras\b/gi, "Chennai")
+      .replace(/\bCalcutta\b/gi, "Kolkata")
+      .replace(/\bNew Delhi\b/gi, "Delhi")
+      .replace(/,\s*India,\s*India\b/gi, ", India")
+      .replace(/\s*,\s*,/g, ",")
+      .replace(/^[,\s-]+|[,\s-]+$/g, "");
+    const key = seg.toLowerCase();
+    if (seen.has(key)) return "";
+    seen.add(key);
+    return seg;
+  }).filter(Boolean);
+  return parts.join(" · ") || "Location not specified";
+}
+
 let feedMeta = {};
 let descriptionsLoaded = false;
 let descriptionsPromise = null;
+let descriptionsLastFailedAt = 0;
 let fullFeedLoaded = false;
 let fullFeedPromise = null;
 let pendingJobId = "";
@@ -904,7 +932,7 @@ function computeJobStats(jobs = allJobs) {
     india: active.filter(job => regionOf(job) === "India").length,
     global: active.filter(job => regionOf(job) === "Global").length,
     remote: active.filter(remote).length,
-    companies: new Set(active.map(job => job.company).filter(Boolean)).size,
+    companies: new Set(active.map(job => String(job.company_id || normalizeCompanyKey(job.company)).trim()).filter(Boolean)).size,
     categories,
     // Closed/unverified totals come from feed metadata until the full
     // feed is lazy-loaded, so counters stay accurate on the split feed.
@@ -952,40 +980,45 @@ function buildJobSearch(job) {
     String(job.description || "").slice(0, 900)].join(" ").toLowerCase();
 }
 
-async function loadDescriptions() {
+async function loadDescriptions(forceRetry = false) {
   if (descriptionsLoaded) return true;
   if (descriptionsPromise) return descriptionsPromise;
+  // A failed load must not poison the session: retry on the next explicit
+  // request (details open), throttled for background search calls.
+  if (!forceRetry && Date.now() - descriptionsLastFailedAt < 15000) return false;
   descriptionsPromise = (async () => {
-    try {
-      const response = await fetch(new URL("./jobs_descriptions.json", location.href), {cache: "no-cache"});
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const map = await response.json();
-      const descriptions = map && typeof map === "object"
-        ? (map.descriptions && typeof map.descriptions === "object" ? map.descriptions : map)
-        : {};
-      allJobs.forEach(job => {
-        const text = descriptions[String(job.id)];
-        if (typeof text === "string" && text) {
-          job.description = text;
-          buildJobSearch(job);
-        }
-      });
-      descriptionsLoaded = true;
-      return true;
-    } catch (error) {
-      console.warn("Job descriptions unavailable:", error);
-      descriptionsLoaded = true; // do not retry in a render loop
-      return false;
-    } finally {
-      descriptionsPromise = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const response = await fetch(new URL("./jobs_descriptions.json", location.href), {cache: "no-cache"});
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const map = await response.json();
+        const descriptions = map && typeof map === "object"
+          ? (map.descriptions && typeof map.descriptions === "object" ? map.descriptions : map)
+          : {};
+        allJobs.forEach(job => {
+          const text = descriptions[String(job.id)];
+          if (typeof text === "string" && text) {
+            job.description = text;
+            buildJobSearch(job);
+          }
+        });
+        descriptionsLoaded = true;
+        return true;
+      } catch (error) {
+        console.warn("Job descriptions unavailable (attempt " + (attempt + 1) + "):", error);
+        if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 600 * (attempt + 1)));
+      }
     }
+    descriptionsLastFailedAt = Date.now();
+    return false;
   })();
-  return descriptionsPromise;
+  try { return await descriptionsPromise; }
+  finally { descriptionsPromise = null; }
 }
 
 async function ensureDescription(job) {
   if (job.description) return cleanDescriptionText(job.description);
-  await loadDescriptions();
+  await loadDescriptions(true);
   return cleanDescriptionText(job.description);
 }
 
@@ -1323,14 +1356,24 @@ function card(job) {
   const meta = document.createElement("div");
   meta.className = "job-card__meta";
 
-  const locationText = String(job.location || "").trim() || "Location not specified";
+  const locationText = cleanLocationText(job.location);
   const location = document.createElement("span");
   location.className = "job-meta-item job-meta-location";
-  location.textContent = "⌖ " + locationText;
+  location.innerHTML = LOCATION_PIN_SVG;
+  location.append(document.createTextNode(locationText));
   meta.append(location);
 
+  const seenPills = new Set([locationText.toLowerCase()]);
   [job.category, job.department, job.work_mode, job.job_type, job.experience]
-    .filter(value => value && value !== "Not specified")
+    .filter(value => {
+      if (!value || value === "Not specified") return false;
+      const key = String(value).trim().toLowerCase();
+      if (seenPills.has(key)) return false;
+      // "Remote" pill duplicates a Remote location string.
+      if (key === "remote" && /remote/i.test(locationText)) return false;
+      seenPills.add(key);
+      return true;
+    })
     .forEach(value => {
       const tag = document.createElement("span");
       tag.className = "job-meta-item";
@@ -1356,10 +1399,19 @@ function card(job) {
     : "Loading description…";
   details.addEventListener("toggle", async () => {
     if (!details.open || descriptionReady) return;
+    description.hidden = false;
+    description.textContent = "Loading description\u2026";
     const text = await ensureDescription(job);
-    description.textContent = text; description.hidden = !text;
+    if (text) {
+      description.textContent = text;
+      descriptionReady = true;
+    } else {
+      // Never a blank details panel: honest fallback, retry on reopen.
+      description.textContent = "Description could not be loaded here. " +
+        "Use \u201cApply on employer site\u201d for the full posting, " +
+        "or close and reopen this section to retry.";
+    }
     previewNote.hidden = !(text && text.length >= 2500);
-    descriptionReady = true;
   });
   const previewNote = document.createElement("p");
   previewNote.className = "muted job-card__preview-note";
@@ -1676,7 +1728,7 @@ function renderLatest() {
     const indiaA = (a.india_eligibility === "eligible" || regionOf(a) === "India") ? 0 : 1;
     const indiaB = (b.india_eligibility === "eligible" || regionOf(b) === "India") ? 0 : 1;
     return indiaA - indiaB || timeOf(b) - timeOf(a);
-  })).slice(0,4)
+  })).slice(0,6)
     .forEach(job => box.append(card(job)));
 
   if(!allJobs.length) box.textContent = "No jobs available.";
@@ -1955,15 +2007,21 @@ function renderCompanyProfile() {
 
   $("companyProfileName").textContent = company.name || "Company";
   $("companyProfileMeta").innerHTML = "";
+  const seenBadges = new Set();
   const addBadge = value => {
-    if (!value) return;
+    const text = String(value || "").trim();
+    if (!text || seenBadges.has(text.toLowerCase())) return;
+    seenBadges.add(text.toLowerCase());
     const badge = document.createElement("span");
     badge.className = "badge";
-    badge.textContent = value;
+    badge.textContent = text;
     $("companyProfileMeta").append(badge);
   };
   (company.categories || []).forEach(addBadge);
-  addBadge(company.organization_type ? company.organization_type.replaceAll("_", " ") : "");
+  const orgType = String(company.organization_type || "").replaceAll("_", " ");
+  if (orgType && !/company or employer/i.test(orgType)) {
+    addBadge(orgType.replace(/\b\w/g, ch => ch.toUpperCase()));
+  }
   if (company.verification_status === "verified") addBadge("Profile verified");
 
   $("companyProfileDescription").textContent = company.description || "";
@@ -1973,7 +2031,12 @@ function renderCompanyProfile() {
   addProfileLine(info, "Headquarters", company.headquarters);
   addProfileLine(info, "Hiring locations", (company.hiring_locations || []).join(", "));
   addProfileLine(info, "Last checked", company.last_checked_at);
-  if (company.vacancy_status && company.vacancy_status !== "not_checked") addProfileLine(info, "Vacancy status", company.vacancy_status.replaceAll("_", " "));
+  const liveActive = getActiveJobs(jobsForCompany(company)).length;
+  addProfileLine(info, "Vacancy status", liveActive > 0
+    ? "Hiring now \u00b7 " + plural(liveActive, "open listing")
+    : (company.source_ids?.length
+        ? "No current listings on the connected board"
+        : ""));
 
   const actions = $("companyProfileActions");
   actions.innerHTML = "";
@@ -2003,7 +2066,7 @@ function renderCompanyProfile() {
     heading.textContent = job.title || "Untitled role";
     const companyLine = document.createElement("p");
     companyLine.className = "muted";
-    companyLine.textContent = [job.location || "Location not specified", job.work_mode || ""].filter(Boolean).join(" · ");
+    companyLine.textContent = [cleanLocationText(job.location), job.work_mode && !/remote/i.test(job.location || "") ? job.work_mode : ""].filter(Boolean).join(" · ");
     const status = document.createElement("p");
     status.className = "muted";
     status.textContent = "Status: " + String(job.availability_status || "not verified").replaceAll("_", " ");
@@ -2051,8 +2114,9 @@ function renderCompanies() {
   const withListings = companyMaster.filter(company =>
     getActiveJobs(jobsForCompany(company)).length > 0).length;
   $("companyDirectoryCount").textContent = searching || showEmptyCompanies
-    ? rows.length + " matching companies · " + companyMaster.length + " in directory"
-    : rows.length + " companies with active listings · " +
+    ? plural(rows.length, "matching company", "matching companies") +
+      " \u00b7 " + companyMaster.length + " in directory"
+    : plural(rows.length, "company", "companies") + " with active listings \u00b7 " +
       (companyMaster.length - withListings) + " with no current listings hidden";
   const toggle = $("toggleEmptyCompanies");
   if (toggle) {
@@ -2110,7 +2174,7 @@ function renderCompanies() {
       facts.append(row);
     }
     if (company.headquarters) addFact("Headquarters", company.headquarters);
-    if (activeCount > 0) addFact("Open listings", String(activeCount));
+    if (activeCount > 0) addFact("Open listings", plural(activeCount, "listing"));
     if (company.verification_status === "verified") addFact("Profile", "Verified");
     if (company.description) addFact("About", company.description);
     card.append(facts);
@@ -2168,13 +2232,53 @@ function renderCompanies() {
   });
 }
 
+function dedupeCompanyMaster(rows) {
+  // One profile per employer: merge rows sharing a company_id, an exact
+  // normalized name, or an alias (Amazon / Amazon India / Amazon MGM).
+  const byKey = new Map();
+  const merged = [];
+  const score = c => (c.source_ids?.length ? 4 : 0) +
+    (c.verification_status === "verified" ? 2 : 0) +
+    (c.headquarters ? 1 : 0) + (c.official_careers_url ? 1 : 0);
+  rows.forEach(company => {
+    const keys = [String(company.company_id || ""),
+      normalizeCompanyKey(company.name),
+      ...(company.aliases || []).map(normalizeCompanyKey)].filter(Boolean);
+    let target = keys.map(k => byKey.get(k)).find(Boolean);
+    if (!target) {
+      target = company;
+      merged.push(target);
+    } else if (target !== company) {
+      const keep = score(company) > score(target) ? company : target;
+      const drop = keep === company ? target : company;
+      keep.aliases = [...new Set([keep.name, drop.name,
+        ...(keep.aliases || []), ...(drop.aliases || [])])]
+        .filter(name => name && name !== keep.name);
+      keep.categories = [...new Set([...(keep.categories || []),
+        ...(drop.categories || [])])];
+      keep.source_ids = [...new Set([...(keep.source_ids || []),
+        ...(drop.source_ids || [])])];
+      keep.headquarters = keep.headquarters || drop.headquarters;
+      keep.official_careers_url =
+        keep.official_careers_url || drop.official_careers_url;
+      keep.description = keep.description || drop.description;
+      if (keep !== target) merged[merged.indexOf(target)] = keep;
+      target = keep;
+    }
+    keys.forEach(k => byKey.set(k, target));
+    byKey.set(normalizeCompanyKey(target.name), target);
+    (target.aliases || []).forEach(a => byKey.set(normalizeCompanyKey(a), target));
+  });
+  return merged;
+}
+
 async function loadCompanyMaster() {
   try {
     const response = await fetch(new URL("./company_master.json", location.href), {cache:"no-cache"});
     if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
     if (!Array.isArray(data.companies)) throw new Error("companies array missing");
-    companyMaster = data.companies;
+    companyMaster = dedupeCompanyMaster(data.companies);
     companyMaster.forEach(company => {
       company._search = [company.name, ...(company.aliases || []),
         ...(company.categories || []), company.organization_type || "",
