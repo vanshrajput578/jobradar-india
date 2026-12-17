@@ -4,7 +4,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0e0b30",
-  "theme_color": "#0e0b30",
+  "background_color": "#f7f3ea",
+  "theme_color": "#10251f",
   "description": "Discover, verify and track job opportunities."
 }

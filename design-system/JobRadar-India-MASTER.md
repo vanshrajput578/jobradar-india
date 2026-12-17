@@ -8,7 +8,7 @@
 
 ## Design direction
 
-**Selected direction: Minimalism & Swiss Style adapted to a modern recruitment SaaS dashboard.** Prioritize scannability, trust, fast job discovery and compact information density. Use a disciplined grid, strong typographic hierarchy, calm surfaces, restrained shadows and one blue primary action color. Keep semantic status colors distinct and never communicate status by color alone. Avoid glassmorphism, excessive gradients, decorative 3D and visual clutter.
+**Selected direction: Minimalism & Swiss Style adapted to a modern recruitment SaaS dashboard.** Prioritize scannability, trust, fast job discovery and compact information density. Use a disciplined grid, strong typographic hierarchy, calm surfaces, restrained shadows and one deep teal-green primary action color. Keep semantic status colors distinct and never communicate status by color alone. Avoid glassmorphism, gradients of any kind, purple/blue palettes, decorative 3D and visual clutter.
 
 ## Tokens
 
@@ -89,8 +89,8 @@ The upstream project contains a CLI, searchable datasets and stack-specific guid
 
 ## v11 redesign — 2026-10-31 (supersedes the tokens above)
 
-- **Identity:** "night radar" hero in deep indigo with a marigold signal colour; calm paper UI below. Light theme by default, dark theme follows the system or the saved `jobradar-theme` value.
-- **Tokens:** ink `#15123a`, paper `#f6f5fb`, brand indigo `#4a3ce0`, marigold `#ffb320`, signal mint `#25d3a6`. Dark surfaces `#0c0a22` / `#15123a`.
+- **Identity:** deep forest-teal hero with a burnt-orange signal colour; warm paper editorial UI below. Solid colours only. Light theme by default, dark theme follows the system or the saved `jobradar-theme` value.
+- **Tokens (2026-12-17):** warm paper `#f7f3ea`, ink `#1c2420`, brand deep teal-green `#0d5c4d`, burnt-orange signal `#e8833a`, mint `#2fbf8f`, hero deep forest `#10251f`. Dark surfaces `#141a17` / `#1e2622`. Solid colours only, no gradients, no purple/blue.
 - **Type:** Bricolage Grotesque (display) + Figtree (body), with system fallbacks.
 - **Layout:** desktop-first website structure — sticky header with sliding nav pill, hero with live "Just detected" panel, jobs page with sticky filter sidebar and list-style job cards with company avatars, four-column footer. The Android-style bottom dock is retired; navigation lives in the header (hamburger on mobile).
 - **Motion:** one welcome intro per session (skippable, disabled for reduced motion), radar canvas in the hero, animated counters, staggered card reveals, view slide. All honour `prefers-reduced-motion`.
