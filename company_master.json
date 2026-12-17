@@ -108,10 +108,10 @@
       "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 39,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "6sense"
@@ -255,10 +255,10 @@
       "headquarters": "San Jose, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "active",
+      "open_job_count": 0,
+      "vacancy_status": "no_current_listings",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "adobe"
@@ -276,10 +276,10 @@
       "headquarters": "Amsterdam, Netherlands",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 2,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "adyen"
@@ -315,10 +315,10 @@
       "headquarters": "Singapore",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 9,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "agoda"
@@ -372,10 +372,10 @@
       "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 8,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "airbnb"
@@ -447,10 +447,10 @@
       "headquarters": "New York, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 31,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "alphasense"
@@ -473,10 +473,10 @@
       "headquarters": "Seattle, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 200,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "amazon"
@@ -1250,10 +1250,10 @@
       "headquarters": "Palo Alto, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "active",
+      "open_job_count": 0,
+      "vacancy_status": "no_current_listings",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "broadcom"
@@ -1271,10 +1271,10 @@
       "headquarters": "Mumbai, India",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "active",
+      "open_job_count": 0,
+      "vacancy_status": "no_current_listings",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "browserstack"
@@ -1545,10 +1545,10 @@
       "headquarters": "San Jose, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "active",
+      "open_job_count": 0,
+      "vacancy_status": "no_current_listings",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "cisco"
@@ -1674,10 +1674,10 @@
       "headquarters": "Remote (global)",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 5,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "coinbase"
@@ -1695,10 +1695,10 @@
       "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 15,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "commerceiq"
@@ -1752,10 +1752,10 @@
       "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 9,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "cred"
@@ -1863,10 +1863,10 @@
       "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 48,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "databricks"
@@ -1884,10 +1884,10 @@
       "headquarters": "New York, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 6,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "datadog"
@@ -1923,10 +1923,10 @@
       "headquarters": "New York, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 30,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "deepintent"
@@ -2179,10 +2179,10 @@
       "headquarters": "Pune, India",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 5,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "druva"
@@ -2218,10 +2218,10 @@
       "headquarters": "Pittsburgh, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 1,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "duolingo"
@@ -2275,10 +2275,10 @@
       "headquarters": "Amsterdam, Netherlands",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 11,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "elastic"
@@ -2422,10 +2422,10 @@
       "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 1,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "figma"
@@ -2533,10 +2533,10 @@
       "headquarters": "Chennai, India",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 26,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "freshworks"
@@ -2626,10 +2626,10 @@
       "headquarters": "Remote (global)",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 239,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "gitlab"
@@ -2809,10 +2809,10 @@
       "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 10,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "groww"
@@ -2920,10 +2920,10 @@
       "headquarters": "Hyderabad, India",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 36,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "highradius"
@@ -3049,10 +3049,10 @@
       "headquarters": "Palo Alto, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "active",
+      "open_job_count": 0,
+      "vacancy_status": "no_current_listings",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "hp"
@@ -3466,10 +3466,10 @@
       "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 34,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "inmobi"
@@ -3505,10 +3505,10 @@
       "headquarters": "Santa Clara, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "active",
+      "open_job_count": 0,
+      "vacancy_status": "no_current_listings",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "intel"
@@ -4300,10 +4300,10 @@
       "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 64,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "meesho"
@@ -4429,10 +4429,10 @@
       "headquarters": "New York, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 87,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "mongodb"
@@ -4558,10 +4558,10 @@
       "headquarters": "San Mateo, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 57,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "neo4j"
@@ -4598,10 +4598,10 @@
       "headquarters": "Los Gatos, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 7,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "netflix"
@@ -4619,10 +4619,10 @@
       "headquarters": "Santa Clara, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 15,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "netskope"
@@ -4748,10 +4748,10 @@
       "headquarters": "Santa Clara, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "active",
+      "open_job_count": 0,
+      "vacancy_status": "no_current_listings",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "nvidia"
@@ -4823,10 +4823,10 @@
       "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 102,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "okta"
@@ -4988,10 +4988,10 @@
       "headquarters": "San Jose, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 31,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "paypal"
@@ -5009,10 +5009,10 @@
       "headquarters": "Noida, India",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 183,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "paytm"
@@ -5373,10 +5373,10 @@
       "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 22,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "razorpay"
@@ -5466,10 +5466,10 @@
       "headquarters": "Redwood Shores, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 7,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "reltio"
@@ -5595,10 +5595,10 @@
       "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 25,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "salesforce"
@@ -5616,10 +5616,10 @@
       "headquarters": "Suwon, South Korea",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "active",
+      "open_job_count": 0,
+      "vacancy_status": "no_current_listings",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "samsung"
@@ -5998,10 +5998,10 @@
       "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 48,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "stripe"
@@ -6073,10 +6073,10 @@
       "headquarters": "Bengaluru, India",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 134,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "swiggy"
@@ -6472,10 +6472,10 @@
       "headquarters": "Palo Alto, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 4,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "turing"
@@ -6511,10 +6511,10 @@
       "headquarters": "San Francisco, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 11,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "twilio"
@@ -6964,10 +6964,10 @@
       "headquarters": "Hyderabad, India",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 31,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "zenoti"
@@ -7075,10 +7075,10 @@
       "headquarters": "San Jose, United States",
       "hiring_locations": [],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "not_checked",
+      "open_job_count": 79,
+      "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": null,
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar_India_Company_Master_List.docx",
       "source_ids": [
         "zscaler"
@@ -7116,10 +7116,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 26,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "zeta"
@@ -7139,10 +7139,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 17,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "mindtickle"
@@ -7162,10 +7162,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 2,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "pocketfm"
@@ -7185,10 +7185,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 16,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "acceldata"
@@ -7208,10 +7208,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 7,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "coupa"
@@ -7231,10 +7231,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 25,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "arista"
@@ -7254,10 +7254,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 45,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "sarvam"
@@ -7277,10 +7277,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 5,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "atlan"
@@ -7300,10 +7300,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 29,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "netgear"
@@ -7323,10 +7323,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 12,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "openai"
@@ -7346,10 +7346,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 1,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "notion"
@@ -7369,10 +7369,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 15,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "snowflake"
@@ -7392,10 +7392,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 7,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "elevenlabs"
@@ -7415,10 +7415,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 8,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "anthropic"
@@ -7438,10 +7438,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 1,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "scaleai"
@@ -7461,10 +7461,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
-      "vacancy_status": "active",
+      "open_job_count": 0,
+      "vacancy_status": "no_current_listings",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "mastercard"
@@ -7484,10 +7484,10 @@
         "India"
       ],
       "description": null,
-      "open_job_count": null,
+      "open_job_count": 27,
       "vacancy_status": "active",
       "verification_status": "verified",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:15:03.670122+00:00",
       "source_document": "JobRadar active source registry",
       "source_ids": [
         "wise"
