@@ -88,8 +88,10 @@ class FrontendContractTests(unittest.TestCase):
         self.assertEqual(index["total_jobs"], len(index["jobs"]))
         self.assertGreaterEqual(len(public["jobs"]), len(index["jobs"]))
         # Frontend loads the split index first and descriptions lazily.
-        self.assertIn('new URL("./jobs_active_index.json", location.href)', HTML)
-        self.assertIn('new URL("./jobs_descriptions.json", location.href)', HTML)
+        self.assertIn('assetUrl("jobs_active_index.json")', HTML)
+        self.assertIn('assetUrl("jobs_descriptions.json")', HTML)
+        self.assertIn("function assetUrl(name)", HTML)
+        self.assertIn('assetUrl("jobs_descriptions.json")', HTML)
         self.assertIn('cache: "no-cache"', HTML)
         self.assertIn("ensureDescription(job)", HTML)
         self.assertIn("loadDescriptions()", HTML)
@@ -149,8 +151,8 @@ class FrontendContractTests(unittest.TestCase):
             self.assertNotIn(gone, HTML)
         self.assertIn(".filter{min-height:44px}", HTML)
 
-    def test_service_worker_v20_network_first_split_feed(self):
-        self.assertIn("jobradar-shell-v20", SW)
+    def test_service_worker_v21_network_first_split_feed(self):
+        self.assertIn("jobradar-shell-v21", SW)
         self.assertIn("/jobs_active_index.json", SW)
         self.assertIn("/jobs_descriptions.json", SW)
 

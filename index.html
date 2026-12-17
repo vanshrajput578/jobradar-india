@@ -903,6 +903,18 @@ function cleanLocationText(value) {
   return parts.join(" · ") || "Location not specified";
 }
 
+function assetUrl(name) {
+  // Resolve feed files against the app directory, not the raw URL:
+  // "/jobradar-india#jobs" (no trailing slash) would otherwise resolve
+  // "./jobs_descriptions.json" to the domain root and 404.
+  let base = location.pathname;
+  if (!base.endsWith("/")) {
+    const last = base.split("/").pop() || "";
+    base = last.includes(".") ? base.slice(0, base.length - last.length) : base + "/";
+  }
+  return new URL(base + name, location.origin);
+}
+
 let feedMeta = {};
 let descriptionsLoaded = false;
 let descriptionsPromise = null;
@@ -989,7 +1001,7 @@ async function loadDescriptions(forceRetry = false) {
   descriptionsPromise = (async () => {
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const response = await fetch(new URL("./jobs_descriptions.json", location.href), {cache: "no-cache"});
+        const response = await fetch(assetUrl("jobs_descriptions.json"), {cache: "no-cache"});
         if (!response.ok) throw new Error("HTTP " + response.status);
         const map = await response.json();
         const descriptions = map && typeof map === "object"
@@ -1027,7 +1039,7 @@ async function ensureFullFeed() {
   if (fullFeedPromise) return fullFeedPromise;
   fullFeedPromise = (async () => {
     try {
-      const response = await fetch(new URL("./jobs_public.json", location.href), {cache: "no-cache"});
+      const response = await fetch(assetUrl("jobs_public.json"), {cache: "no-cache"});
       if (!response.ok) throw new Error("HTTP " + response.status);
       const data = await response.json();
       if (!data || !Array.isArray(data.jobs)) throw new Error("Full feed is missing its jobs array");
@@ -2274,7 +2286,7 @@ function dedupeCompanyMaster(rows) {
 
 async function loadCompanyMaster() {
   try {
-    const response = await fetch(new URL("./company_master.json", location.href), {cache:"no-cache"});
+    const response = await fetch(assetUrl("company_master.json"), {cache:"no-cache"});
     if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
     if (!Array.isArray(data.companies)) throw new Error("companies array missing");
@@ -2334,21 +2346,21 @@ async function loadJobs() {
 
   try {
     // Split feed first: active jobs only, no descriptions (fast first load).
-    let response = await fetch(new URL("./jobs_active_index.json", location.href), {
+    let response = await fetch(assetUrl("jobs_active_index.json"), {
       cache: "no-cache",
       signal: controller.signal
     });
     let loadedSplitFeed = response.ok;
     // Backward-compatible fallbacks until the split feed is published.
     if (response.status === 404) {
-      response = await fetch(new URL("./jobs_public.json", location.href), {
+      response = await fetch(assetUrl("jobs_public.json"), {
         cache: "no-cache",
         signal: controller.signal
       });
       loadedSplitFeed = false;
     }
     if (response.status === 404) {
-      response = await fetch(new URL("./jobs.json", location.href), {
+      response = await fetch(assetUrl("jobs.json"), {
         cache: "no-cache",
         signal: controller.signal
       });
@@ -2386,7 +2398,7 @@ async function loadJobs() {
     $("verificationUpdated").textContent = "Last data refresh: " + updatedText;
     updateStaleBanner(data.last_updated);
 
-    fetch(new URL("./expiry_audit.json", location.href), {cache:"no-cache"})
+    fetch(assetUrl("expiry_audit.json"), {cache:"no-cache"})
       .then(r => r.ok ? r.json() : null)
       .then(a => {
         if(!a) return;
@@ -2887,7 +2899,7 @@ $("saveSearch").onclick = () => {
 };
 renderSavedSearches();
 
-if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register(new URL("./sw.js", location.href)).catch(console.warn));
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register(assetUrl("sw.js")).catch(console.warn));
 loadJobs();
 loadCompanyMaster();
 $("toggleEmptyCompanies").onclick = () => {
