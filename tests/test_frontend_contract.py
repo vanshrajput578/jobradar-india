@@ -150,20 +150,21 @@ class FrontendContractTests(unittest.TestCase):
             self.assertNotIn(gone, HTML)
         self.assertIn(".filter{min-height:44px}", HTML)
 
-    def test_service_worker_v14_network_first_split_feed(self):
-        self.assertIn("jobradar-shell-v14", SW)
+    def test_service_worker_v15_network_first_split_feed(self):
+        self.assertIn("jobradar-shell-v15", SW)
         self.assertIn("/jobs_active_index.json", SW)
         self.assertIn("/jobs_descriptions.json", SW)
 
 
-    def test_palette_is_solid_warm_paper_teal_no_gradient_no_purple_blue(self):
-        # Vansh order 2026-12-17: purple/blue gradient bilkul nahi.
+    def test_palette_is_solid_stride_mint_sage_no_gradient_no_purple_blue(self):
+        # Vansh order 2026-12-17: Stride mint/sage palette, gradient/purple/blue/burnt-orange nahi.
         for banned in ("linear-gradient", "radial-gradient", "conic-gradient",
-                       "createConicGradient", "#4a3ce0", "#0e0b30", "#ffb320"):
+                       "createConicGradient", "#4a3ce0", "#0e0b30", "#ffb320", "#e8833a", "#f7f3ea", "232,131,58"):
             with self.subTest(banned=banned):
                 self.assertNotIn(banned, HTML)
-        for token in ("--bg:#f7f3ea", "--ink:#1c2420", "--brand:#0d5c4d",
-                      "--mark:#e8833a", "background:#10251f"):
+        for token in ("--bg:#dff0e4", "--bg-2:#cfe8d8", "--ink:#12261c",
+                      "--brand:#4a7a5c", "--mark:#12261c", "background:#12261c",
+                      "--surface:#ffffff"):
             with self.subTest(token=token):
                 self.assertIn(token, HTML)
 

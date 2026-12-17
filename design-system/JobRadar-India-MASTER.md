@@ -89,8 +89,8 @@ The upstream project contains a CLI, searchable datasets and stack-specific guid
 
 ## v11 redesign — 2026-10-31 (supersedes the tokens above)
 
-- **Identity:** deep forest-teal hero with a burnt-orange signal colour; warm paper editorial UI below. Solid colours only. Light theme by default, dark theme follows the system or the saved `jobradar-theme` value.
-- **Tokens (2026-12-17):** warm paper `#f7f3ea`, ink `#1c2420`, brand deep teal-green `#0d5c4d`, burnt-orange signal `#e8833a`, mint `#2fbf8f`, hero deep forest `#10251f`. Dark surfaces `#141a17` / `#1e2622`. Solid colours only, no gradients, no purple/blue.
+- **Identity:** Stride-style mint/sage green palette; deep forest hero, pale mint background, white cards. Solid colours only. Light theme by default, dark theme follows the system or the saved `jobradar-theme` value.
+- **Tokens (2026-12-17, Stride reference):** pale mint `#dff0e4`, mint-2 `#cfe8d8`, sage `#8fbc9f`, mid green `#4a7a5c`, deep forest `#12261c`, darkest `#0e2018`, white cards `#ffffff`, ink `#12261c`. Solid colours only, no gradients, no purple/blue, no burnt orange.
 - **Type:** Bricolage Grotesque (display) + Figtree (body), with system fallbacks.
 - **Layout:** desktop-first website structure — sticky header with sliding nav pill, hero with live "Just detected" panel, jobs page with sticky filter sidebar and list-style job cards with company avatars, four-column footer. The Android-style bottom dock is retired; navigation lives in the header (hamburger on mobile).
 - **Motion:** one welcome intro per session (skippable, disabled for reduced motion), radar canvas in the hero, animated counters, staggered card reveals, view slide. All honour `prefers-reduced-motion`.
