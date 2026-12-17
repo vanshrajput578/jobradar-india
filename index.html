@@ -14,11 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
 <title>JobRadar India — Find jobs that are still open</title>
-<script>
-(function(){var r=document.documentElement;r.classList.add("js-motion");
-try{var h=location.hash.replace("#","");
-if(!localStorage.getItem("jrIntroSeen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&(h===""||h==="home"))r.classList.add("intro-on");}catch(e){}})();
-</script>
+<script>document.documentElement.classList.add("js-motion");</script>
 <style>
 /* ==========================================================================
    JobRadar India — unified flagship interface layer (v11 redesign)
@@ -70,8 +66,6 @@ img,svg{max-width:100%}
 :focus-visible{outline:3px solid var(--mark);outline-offset:2px;border-radius:6px}
 
 /* ---------- Scroll progress ---------- */
-.scroll-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:120;pointer-events:none}
-.scroll-progress span{display:block;height:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:var(--mark)}
 
 /* ---------- Header ---------- */
 header{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:20px;padding:0 max(20px,calc((100% - var(--wrap))/2));height:68px;
@@ -171,7 +165,6 @@ html[data-fx="low"] .hero-canvas{display:none}
 .hero-search__submit{height:54px;padding:0 26px;border-radius:13px;background:var(--mark);color:var(--mark-ink);font-size:15.5px;white-space:nowrap}
 .hero-search__submit:hover{background:var(--mark-hover);box-shadow:0 10px 26px -10px rgba(232,131,58,.8)}
 .home-search-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
-.home-search-meta__label{font-size:14px;color:#a9bda9;font-weight:600}
 .home-popular-searches{display:flex;gap:8px;flex-wrap:wrap}
 .home-popular-search{min-height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#f4efe3;font-size:13.5px;font-weight:600}
 .home-popular-search:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);box-shadow:none}
@@ -190,7 +183,6 @@ html[data-fx="low"] .hero-canvas{display:none}
 #heroFeed li::before{content:"";position:absolute;left:14px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--mark);box-shadow:0 0 0 4px rgba(232,131,58,.2)}
 #heroFeed strong{display:block;font-size:14.5px;line-height:1.3;color:#fff;font-weight:700}
 #heroFeed span{display:block;font-size:13px;color:#b9c6b4;margin-top:2px}
-.radar-panel__foot{margin:14px 2px 0;font-size:12.5px;color:#a9bda9}
 @media(max-width:980px){.radar-panel{display:none}.hero-inner{grid-template-columns:1fr;padding:60px 0 96px}}
 
 /* hero entry */
@@ -211,18 +203,8 @@ html.js-motion:not(.hero-failsafe) .hero:not(.hero-go) .w>span{transform:transla
 .flow-steps li::before{content:counter(step);grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand-soft);color:var(--brand-text);font:800 16px var(--font-display)}
 .flow-steps h3{font-size:19px}
 .flow-steps p{margin:0;color:var(--muted);max-width:56ch}
-.flow-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 
 .home-latest-section{padding-top:36px}
-#market-insights{padding-top:0}
-#market-insights .panel{background:#12362c;border:0;color:#f4efe3;position:relative;overflow:hidden}
-#market-insights .panel::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;box-shadow:0 0 0 36px rgba(255,255,255,.035),0 0 0 72px rgba(255,255,255,.03),inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:none}
-#market-insights .muted{color:#b9c6b4}
-#market-insights .verification-grid{background:transparent;border-color:rgba(255,255,255,.14);position:relative;z-index:1}
-#market-insights .stat{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
-#market-insights .stat strong{color:#fff}
-#market-insights .stat span{color:#b9c6b4}
-#topCategories{margin:20px 0 0;font-size:15px}
 
 footer{background:#101512;color:#b9c6b4;padding:56px max(20px,calc((100% - var(--wrap))/2)) 40px;margin-top:20px}
 .footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:36px}
@@ -240,8 +222,6 @@ footer{background:#101512;color:#b9c6b4;padding:56px max(20px,calc((100% - var(-
 .stat:first-child{border-left:0}
 .stat strong{display:block;font:800 clamp(26px,3vw,34px)/1.1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stat span{font-size:13.5px;color:var(--muted)}
-.jobs-supplemental{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 28px;font-size:14px;color:var(--muted)}
-.jobs-supplemental strong{color:var(--ink)}
 
 /* ---------- Jobs page ---------- */
 .search{display:flex;gap:8px;padding:7px;background:var(--surface);border:1px solid var(--line-strong);border-radius:18px;margin-bottom:22px;box-shadow:var(--shadow)}
@@ -259,7 +239,6 @@ footer{background:#101512;color:#b9c6b4;padding:56px max(20px,calc((100% - var(-
 .advanced-filters{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);overflow:hidden}
 .advanced-filters summary{display:flex;flex-direction:column;gap:2px;padding:14px 18px;cursor:pointer;font-weight:700;list-style:none}
 .advanced-filters summary::-webkit-details-marker{display:none}
-.advanced-filters__hint{font-weight:500;font-size:12.5px;color:var(--muted)}
 .advanced-filters .controls{display:grid;gap:10px;padding:2px 18px 18px}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
 .jobs{display:grid;gap:16px}
@@ -323,6 +302,7 @@ td button{min-height:34px;padding:0 12px;font-size:13px}
 .tool-card{display:grid;gap:10px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:24px}
 .tool-card h3{margin-bottom:4px}
 .tool-card button{justify-self:start}
+.tool-output:empty{display:none}
 .tool-output{background:var(--bg-2);border-radius:var(--r-m);padding:14px 16px;font-size:14.5px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
 #interview-calendar,#saved-searches{padding-top:0}
 
@@ -366,35 +346,6 @@ td button{min-height:34px;padding:0 12px;font-size:13px}
 .mobile-dock{display:none!important}
 
 /* ---------- Intro overlay ---------- */
-.intro{position:fixed;inset:0;z-index:1000;display:none;place-items:center;overflow:hidden}
-html.intro-on .intro{display:grid}
-html.intro-on{overflow:hidden}
-.intro-panel{position:absolute;top:0;bottom:0;width:50.4%;background:#10251f;transition:transform .3s var(--ease)}
-.intro-panel.l{left:0}.intro-panel.r{right:0}
-.intro.out .intro-panel.l{transform:translate3d(-101%,0,0)}
-.intro.out .intro-panel.r{transform:translate3d(101%,0,0)}
-.intro-stage{position:relative;z-index:2;text-align:center;color:#fff;padding:24px;transition:opacity .2s ease,transform .3s var(--ease)}
-.intro.out .intro-stage{opacity:0;transform:scale(1.12)}
-.intro-radar{position:relative;width:min(280px,58vw);aspect-ratio:1;margin:0 auto 30px}
-.intro-radar .r{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(169,201,184,.42);opacity:0;transform:scale(.2);animation:jr-ring .45s var(--ease) forwards}
-.intro-radar .r2{inset:17%;animation-delay:.05s}.intro-radar .r3{inset:34%;animation-delay:.1s}
-.intro-radar::before,.intro-radar::after{content:"";position:absolute;background:rgba(169,201,184,.22);opacity:0;animation:jr-fade .3s .1s forwards}
-.intro-radar::before{left:0;right:0;top:50%;height:1px}.intro-radar::after{top:0;bottom:0;left:50%;width:1px}
-.intro-radar .sweep{position:absolute;inset:0;border-radius:50%;opacity:0;animation:jr-fade .25s .08s forwards,jr-spin 1.7s linear .08s infinite;background:rgba(232,131,58,.28);clip-path:polygon(50% 50%,50% 0,86% 14%)}
-.intro-radar .core{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;box-shadow:0 0 22px 6px rgba(232,131,58,.7)}
-.intro-radar .blip{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--signal);opacity:0;transform:scale(0);animation:jr-blip .7s var(--ease) forwards;animation-delay:var(--bd,1s)}
-.intro-radar .blip::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--signal);animation:jr-ping 1.4s ease-out infinite;animation-delay:var(--bd,1s)}
-.intro-welcome{font-size:13px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#a9c9b8;opacity:0;animation:jr-fade .3s .05s forwards}
-.intro-title{margin:12px 0 0;font:800 clamp(38px,8vw,84px)/1.05 var(--font-display);letter-spacing:-.045em;perspective:700px}
-.intro-title .ch{display:inline-block;opacity:0;transform:translateY(42px) rotateX(-75deg);transform-origin:50% 100%;animation:jr-letter .35s var(--ease) forwards;animation-delay:calc(var(--i)*16ms)}
-.intro-title .ch.sp{width:.28em}
-.intro-title .gl{color:var(--mark)}
-.intro-tag{margin:14px 0 0;color:#cfe0d2;font-size:clamp(15px,2vw,19px);opacity:0;animation:jr-fade .3s .18s forwards}
-.intro-bar{width:min(240px,60vw);height:3px;margin:30px auto 0;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
-.intro-bar span{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--mark);animation:jr-bar .3s linear forwards}
-.intro-skip{position:absolute;z-index:3;right:20px;bottom:20px;min-height:42px;padding:0 18px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);font-size:13px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.intro-skip:hover{background:rgba(255,255,255,.2);box-shadow:none;transform:none}
-.intro.out .intro-skip{opacity:0;pointer-events:none}
 
 /* ---------- Reveals (visibility-first; content never hidden if JS fails) ---------- */
 .rv{opacity:1;transform:none}
@@ -402,16 +353,9 @@ html.intro-on{overflow:hidden}
 .rv-wait{opacity:0}
 
 /* ---------- Keyframes ---------- */
-@keyframes jr-spin{to{transform:rotate(360deg)}}
 @keyframes jr-pulse{0%{box-shadow:0 0 0 0 rgba(47,191,143,.65)}70%{box-shadow:0 0 0 10px rgba(47,191,143,0)}100%{box-shadow:0 0 0 0 rgba(47,191,143,0)}}
 @keyframes jr-rise{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:none}}
 @keyframes jr-word{from{transform:translateY(112%)}to{transform:translateY(0)}}
-@keyframes jr-fade{to{opacity:1}}
-@keyframes jr-ring{to{opacity:1;transform:scale(1)}}
-@keyframes jr-blip{to{opacity:1;transform:scale(1)}}
-@keyframes jr-ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3);opacity:0}}
-@keyframes jr-letter{to{opacity:1;transform:none}}
-@keyframes jr-bar{to{transform:scaleX(1)}}
 @keyframes jr-card-in{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
 @keyframes jr-view-fwd{from{opacity:0;transform:translate3d(36px,0,0)}to{opacity:1;transform:none}}
 @keyframes jr-view-back{from{opacity:0;transform:translate3d(-36px,0,0)}to{opacity:1;transform:none}}
@@ -470,7 +414,6 @@ button.secondary,a.secondary{min-height:44px}
 td button{min-height:44px}
 .company-profile-button{min-height:44px}
 .job-card__actions .apply{min-height:44px}
-.intro-skip{min-height:44px}
 .footer-grid a{min-height:44px;display:flex;align-items:center;padding:6px 0}
 .job-card__details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 .advanced-filters summary{min-height:44px}
@@ -491,9 +434,7 @@ body.modal-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .intro{display:none!important}
-  html.intro-on{overflow:auto}
-  .hero-canvas,.scroll-progress{display:none}
+  .hero-canvas{display:none}
   html.js-motion .hero [data-hero],html.js-motion .hero .w>span{opacity:1!important;transform:none!important}
 }
 </style>
@@ -504,23 +445,6 @@ body.modal-open{overflow:hidden}
 if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))document.body.classList.add("dark");}catch(e){}})();
 </script>
 <a class="skip-link" href="#jobs">Skip to job listings</a>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
-
-<div class="intro" id="jrIntro" role="dialog" aria-label="Welcome to JobRadar India">
-<div class="intro-panel l"></div><div class="intro-panel r"></div>
-<div class="intro-stage">
-<div class="intro-radar" aria-hidden="true">
-<span class="r r1"></span><span class="r r2"></span><span class="r r3"></span><span class="sweep"></span>
-<span class="blip" style="left:68%;top:30%;--bd:.12s"></span><span class="blip" style="left:30%;top:62%;--bd:.18s"></span><span class="blip" style="left:74%;top:70%;--bd:.24s"></span>
-<span class="core"></span>
-</div>
-<div class="intro-welcome">Welcome to</div>
-<div class="intro-title" data-text="JobRadar India">JobRadar India</div>
-<p class="intro-tag">Jobs that are still open.</p>
-<div class="intro-bar"><span></span></div>
-</div>
-<button type="button" class="intro-skip">Skip intro</button>
-</div>
 
 <header>
 <a class="logo" href="#home" aria-label="JobRadar India home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0d5c4d"/><circle cx="24" cy="24" r="16" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><circle cx="24" cy="24" r="9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/><path d="M24 24 L24 8 A16 16 0 0 1 38.9 17.9 Z" fill="#e8833a" fill-opacity=".9"/><circle cx="24" cy="24" r="2.6" fill="#fff"/><circle cx="33" cy="15.5" r="2.4" fill="#2fbf8f"/></svg><span>JobRadar</span><small>India</small></a>
@@ -531,7 +455,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <a href="#companies" data-view="companies">Companies</a>
 <a href="#jobs" data-nav-intent="internships">Internships</a>
 <a href="#companies" data-nav-intent="government-recruiters">Government recruiters</a>
-<a href="#tools" data-view="tools" data-nav-intent="resources">Resources</a>
+<a href="#tools" data-view="tools">Career Tools</a>
 <details class="nav-more" id="navMore">
 <summary aria-label="More navigation options">More</summary>
 <div class="nav-more__panel">
@@ -552,7 +476,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <div class="hero-inner">
 <div class="hero-main">
 <h1>Find jobs that are still open.</h1>
-<p class="hero-copy" data-hero style="--d:520">JobRadar re-checks employer career boards every six hours, so you can see what is <b>live in India, remote or worldwide</b> before you spend an evening applying.</p>
+<p class="hero-copy" data-hero style="--d:520">Employer boards re-checked every six hours. <b>India, remote and worldwide.</b></p>
 <form class="hero-search" id="homeSearchForm" role="search" novalidate data-hero style="--d:640">
 <label class="sr-only" for="homeSearchInput">Job title, skill or company</label>
 <span class="hero-search__query">
@@ -569,7 +493,6 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <button type="submit" class="hero-search__submit">Search jobs</button>
 </form>
 <div class="home-search-meta" data-hero style="--d:760">
-<span class="home-search-meta__label">Explore by category</span>
 <div class="home-popular-searches" id="homePopularSearches" aria-label="Popular job categories"></div>
 </div>
 <div class="hero-meta" data-hero style="--d:880">
@@ -581,7 +504,6 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <aside class="radar-panel" data-hero style="--d:760" aria-label="Newest detected listings">
 <div class="radar-panel__head"><span class="live-dot" aria-hidden="true"></span>Just detected<small>on employer boards</small></div>
 <ul id="heroFeed"><li><strong>Loading latest listings…</strong><span>Reading the job feed</span></li></ul>
-<p class="radar-panel__foot">Open the Jobs page to filter by region, category and India eligibility.</p>
 </aside>
 </div>
 </section>
@@ -590,74 +512,42 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <div class="flow-grid">
 <div>
 <h2>How we know a job is open</h2>
-<p class="muted">JobRadar reads public employer job boards directly. Nothing is guessed from reposts or third-party copies.</p>
-<div class="flow-legend" aria-label="Status labels used on job cards">
-<span class="status-pill">Active on source board</span>
-<span class="status-pill status-unverified">Needs verification</span>
-<span class="status-pill status-closed">Not listed on latest check</span>
-</div>
 </div>
 <ol class="flow-steps">
-<li><h3>Collected from the employer's own board</h3><p>Listings come from public company career boards, so the apply button always leads to the employer's page.</p></li>
-<li><h3>Checked again every six hours</h3><p>An automated run fetches each board again and compares it with what JobRadar saw before.</p></li>
-<li><h3>Marked closed only when it disappears</h3><p>A role is marked not listed only after a successful check no longer shows it. If a board cannot be reached, the earlier status stays.</p></li>
+<li><h3>From the employer's own board</h3><p>Apply always leads to the employer's page.</p></li>
+<li><h3>Re-checked every six hours</h3><p>Each board is fetched again and compared.</p></li>
+<li><h3>Closed only when it disappears</h3><p>If a board cannot be reached, the earlier status stays.</p></li>
 </ol>
 </div>
 </section>
 
 <section class="container home-latest-section">
 <div class="section-heading">
-<div><h2>Latest jobs</h2><p class="muted">Recently detected opportunities from connected employer boards.</p></div>
+<div><h2>Latest jobs</h2></div>
 <a href="#jobs" data-view="jobs" class="text-link">View all jobs</a>
 </div>
 <div class="jobs" id="latestJobs"></div>
 </section>
 
-<section class="container" id="market-insights">
-<div class="panel">
-<h2>Job Market Snapshot</h2>
-<p class="muted">Snapshot of the current connected feed. These figures describe JobRadar listings, not the entire labour market.</p>
-<div class="verification-grid">
-<div class="stat"><strong id="insightIndia">0</strong><span>India listings</span></div>
-<div class="stat"><strong id="insightRemote">0</strong><span>Remote listings</span></div>
-<div class="stat"><strong id="insightCompanies">0</strong><span>Companies represented</span></div>
-</div>
-<p id="topCategories" class="muted"></p>
-</div>
-</section>
-
 <footer>
 <div class="footer-grid">
-<div><b>JobRadar India</b><p>Discover, verify and track job opportunities. Listings link to the employer's own application page.</p></div>
+<div><b>JobRadar India</b><p>Listings link to the employer's own application page. Saved jobs and tracker data stay in this browser.</p></div>
 <div><h4>Explore</h4><a href="#jobs" data-view="jobs">Jobs</a><a href="#companies" data-view="companies">Companies</a><a href="#saved" data-view="saved">Saved jobs</a><a href="#tracker" data-view="tracker">My applications</a></div>
-<div><h4>Prepare</h4><a href="#tools" data-view="tools">Resume builder</a><a href="#tools" data-view="tools">Job match analyzer</a><a href="#tools" data-view="tools">Interview practice</a></div>
-<div><h4>Trust</h4><a href="#verification" data-view="verification">Verification centre</a><a href="#about" data-view="about">About JobRadar</a></div>
+<div><h4>More</h4><a href="#tools" data-view="tools">Career tools</a><a href="#verification" data-view="verification">Verification</a><a href="#about" data-view="about">About</a></div>
 </div>
-<div class="footer-base"><p>Saved jobs and tracker data stay in this browser. Always confirm vacancies on the employer's official website.</p><p>Discover. Track. Apply.</p></div>
+<div class="footer-base"><p>Always confirm vacancies on the employer's official website.</p></div>
 </footer>
 
 </div>
 
 <div class="view" id="view-jobs">
 <main class="container" id="jobs">
-<h2>Explore opportunities</h2>
-<p class="muted">Find jobs that match your career goals.</p>
+<h2>Jobs</h2>
 <div class="search" role="search">
 <input id="searchInput" aria-label="Search jobs by title, skill or company" placeholder="Job title, skill or company...">
 <button id="searchBtn" type="button">Search jobs</button>
 </div>
 
-<div class="stats jobs-overview">
-<div class="stat"><strong id="statAll">0</strong><span>Total jobs</span></div>
-<div class="stat"><strong id="statIndia">0</strong><span>India listings</span></div>
-<div class="stat"><strong id="statRemote">0</strong><span>Remote roles</span></div>
-<div class="stat"><strong id="statActive">0</strong><span>Active on source board</span></div>
-</div>
-<div class="jobs-supplemental" aria-label="Additional listing metrics">
-<span><strong id="statGlobal">0</strong> Global</span>
-<span><strong id="statClosed">0</strong> Closed</span>
-<span><strong id="statUnverified">0</strong> Unverified</span>
-</div>
 
 <div class="jobs-layout">
 <aside class="jobs-filters" aria-label="Job filters">
@@ -686,19 +576,13 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 </div>
 
 <details class="advanced-filters" id="advancedFilters">
-<summary><span>Advanced filters</span><span class="advanced-filters__hint">Location · Company · Work mode · India eligibility · Status · Sort</span></summary>
+<summary><span>Advanced filters</span></summary>
 <div class="controls">
 <select class="field" id="locationFilter" aria-label="Filter by location"><option value="">All locations</option></select>
 <select class="field" id="companyFilter" aria-label="Filter by company"><option value="">All companies</option></select>
 <select class="field" id="workFilter" aria-label="Filter by work mode">
 <option value="">All work modes</option>
 <option>Remote</option><option>Hybrid</option><option>On-site</option><option>Not specified</option>
-</select>
-<select class="field" id="jobTypeFilter" aria-label="Filter by job type" disabled>
-<option value="">Job type not supplied by current sources</option>
-</select>
-<select class="field" id="experienceFilter" aria-label="Filter by experience" disabled>
-<option value="">Experience not supplied by current sources</option>
 </select>
 <select class="field" id="indiaEligibilityFilter" aria-label="Filter by India eligibility">
 <option value="">India eligibility: All</option><option value="eligible">Open to India</option><option value="not_eligible">Not open to India</option><option value="unclear">Eligibility unclear</option>
@@ -729,7 +613,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <section class="container" id="saved">
 <div class="panel">
 <div class="panel-head">
-<div><h2>Saved Jobs</h2><p class="muted">Your personally saved opportunities.</p></div>
+<div><h2>Saved Jobs</h2></div>
 <span id="savedCount" class="muted">0 saved</span>
 </div>
 <div class="jobs" id="savedJobs"></div>
@@ -743,7 +627,6 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <section class="container" id="tracker">
 <div class="panel">
 <h2>My Applications</h2>
-<p class="muted">Track your job application progress.</p>
 <div class="stats">
 <div class="stat"><strong id="appliedCount">0</strong><span>Applied</span></div>
 <div class="stat"><strong id="interviewCount">0</strong><span>Interviews</span></div>
@@ -764,7 +647,6 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <section class="container" id="interview-calendar">
 <div class="panel">
 <h2>Interview Calendar & Follow-ups</h2>
-<p class="muted">Dates are based on the interview dates you enter in My Applications.</p>
 <div id="calendarEvents" class="tool-output">No interview dates saved.</div>
 </div>
 </section>
@@ -772,7 +654,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <section class="container" id="saved-searches">
 <div class="panel">
 <h2>Saved Searches & Alerts</h2>
-<p class="muted">Save a search on this device. Alerts are checked when you open the website; there is no background notification service on static hosting.</p>
+<p class="muted">Checked when you open the site. No background notifications.</p>
 <div class="controls">
 <input class="field" id="alertQuery" aria-label="Role or skill for saved search" placeholder="Role or skill">
 <select class="field" id="alertRegion" aria-label="Region for saved search"><option>All</option><option>India</option><option>Global</option><option>Remote</option></select>
@@ -787,13 +669,13 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <section class="container" id="verification">
 <div class="panel">
 <h2>Job Verification Center</h2>
-<p class="muted">Status is based on the latest successful check of each connected employer board. A missing listing is marked closed, not deleted. Failed checks remain unverified.</p>
+<p class="muted">Based on the latest successful check of each employer board. Missing listings are marked closed, not deleted.</p>
 <div class="verification-grid">
 <div class="stat"><strong id="verifyActive">0</strong><span>Active on source board</span></div>
 <div class="stat"><strong id="verifyClosed">0</strong><span>Not listed on latest check</span></div>
 <div class="stat"><strong id="verifyUnknown">0</strong><span>Unverified / legacy</span></div>
 </div>
-<p class="muted" id="sourceHealth">Source health report will appear after the next automated collection.</p>
+<p class="muted" id="sourceHealth"></p>
 <p class="muted" id="verificationUpdated"></p>
 </div>
 </section>
@@ -802,7 +684,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <div class="view" id="view-tools">
 <section class="container" id="career-tools">
 <h2>Career Workspace</h2>
-<p class="muted">These tools run locally in your browser. They do not send your personal information to an AI service.</p>
+<p class="muted">Runs locally in your browser. Nothing is sent anywhere.</p>
 <div class="tool-grid">
 <div class="tool-card">
 <h3>Resume Builder</h3>
@@ -813,14 +695,14 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <textarea id="resumeEducation" placeholder="Education and experience"></textarea>
 <button id="buildResume">Generate resume</button>
 <button class="secondary" id="downloadResume">Download TXT</button>
-<div class="tool-output" id="resumeOutput">Your resume preview will appear here.</div>
+<div class="tool-output" id="resumeOutput"></div>
 </div>
 <div class="tool-card">
 <h3>Job Match Analyzer</h3>
 <textarea id="matchSkills" placeholder="Paste your skills / experience"></textarea>
 <textarea id="matchDescription" placeholder="Paste job description"></textarea>
 <button id="analyzeMatch">Calculate keyword match</button>
-<div class="tool-output" id="matchOutput">A transparent keyword overlap estimate—not an ATS score.</div>
+<div class="tool-output" id="matchOutput"></div>
 </div>
 <div class="tool-card">
 <h3>Cover Letter Builder</h3>
@@ -829,28 +711,28 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <input id="coverCompany" placeholder="Company">
 <textarea id="coverEvidence" placeholder="Your relevant skills, projects and achievements"></textarea>
 <button id="buildCover">Generate draft</button>
-<div class="tool-output" id="coverOutput">Add your details to generate a draft.</div>
+<div class="tool-output" id="coverOutput"></div>
 </div>
 <div class="tool-card">
 <h3>Interview Practice</h3>
 <select id="interviewRole" class="field"><option>Software Engineer</option><option>Data Analyst</option><option>Frontend Developer</option><option>Backend Developer</option><option>Intern</option></select>
 <button id="newQuestion">Generate practice question</button>
-<div class="tool-output" id="interviewQuestion">Press the button for a practice question.</div>
+<div class="tool-output" id="interviewQuestion"></div>
 </div>
 <div class="tool-card">
 <h3>Skill Gap Checklist</h3>
 <textarea id="requiredSkills" placeholder="Skills required by target role, comma separated"></textarea>
 <textarea id="mySkills" placeholder="Your current skills, comma separated"></textarea>
 <button id="skillGap">Find missing skills</button>
-<div class="tool-output" id="skillGapOutput">Enter required and current skills.</div>
+<div class="tool-output" id="skillGapOutput"></div>
 </div>
 <div class="tool-card">
 <h3>Backup & Privacy</h3>
-<p class="muted">Export or restore locally stored saved jobs and applications. This backup stays on your device.</p>
+<p class="muted">Export or restore saved jobs and applications.</p>
 <button id="exportBackup">Export personal data</button>
 <input type="file" id="restoreBackup" accept="application/json" aria-label="Restore personal data backup file">
 <button class="secondary" id="clearPersonalData">Clear personal data</button>
-<div class="tool-output" id="backupOutput">Your personal data remains in this browser until cleared.</div>
+<div class="tool-output" id="backupOutput"></div>
 </div>
 </div>
 </section>
@@ -859,7 +741,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <div class="view" id="view-companies">
 <section class="container" id="companies">
 <h2>Company Directory</h2>
-<p class="muted">Browse the JobRadar master directory. A company appearing here does not mean it currently has a vacancy on JobRadar.</p>
+<p class="muted">A company here may not have a current vacancy.</p>
 <div class="company-directory-tools">
 <input class="field" id="companyDirectorySearch" type="search" aria-label="Search companies by name, industry or category" placeholder="Search companies by name, industry or category...">
 <select class="field" id="companyDirectoryCategory" aria-label="Filter companies by category"><option value="">All company categories</option></select>
@@ -867,7 +749,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 </div>
 <div class="company-directory-meta">
 <strong id="companyDirectoryCount">Loading company directory...</strong>
-<span class="muted" id="companyDirectoryNote">Vacancy status is shown separately from directory membership.</span>
+<span class="muted" id="companyDirectoryNote"></span>
 </div>
 <div class="company-grid" id="companyGrid"><div class="empty">Loading company directory...</div></div>
 <div class="pagination" id="companyPagination" aria-label="Company result pages"></div>
@@ -878,19 +760,17 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <section class="container" id="company-profile">
 <div class="panel">
 <div class="company-profile-head">
-<div><p class="muted">Company profile</p><h2 id="companyProfileName">Company</h2></div>
+<div><h2 id="companyProfileName">Company</h2></div>
 <button type="button" class="secondary" id="backToCompanies">← Back to companies</button>
 </div>
 <div class="company-profile-meta" id="companyProfileMeta"></div>
 <p class="muted" id="companyProfileDescription"></p>
 <div class="company-profile-section">
-<h3>Company information</h3>
 <div id="companyProfileInfo" class="muted"></div>
 <div class="company-profile-actions" id="companyProfileActions"></div>
 </div>
 <div class="company-profile-section">
-<h3>JobRadar vacancies</h3>
-<p class="muted" id="companyProfileJobNote">Listings collected by JobRadar. Check the employer page before applying.</p>
+<h3>Open vacancies</h3>
 <div class="company-profile-jobs" id="companyProfileJobs"></div>
 </div>
 </div>
@@ -901,9 +781,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <section class="container" id="about">
 <div class="panel">
 <h2>About JobRadar India</h2>
-<p class="muted">Discover opportunities through connected company job boards. Listings link applicants to employer application pages.</p>
-<h3>Data and verification</h3>
-<p class="muted">Always verify vacancy availability and application requirements on the employer's official website.</p>
+<p class="muted">Listings come from connected employer boards and link to the employer's application page. Always confirm a vacancy there before applying.</p>
 <p class="muted" id="lastUpdated">Last database update: Not available</p>
 </div>
 </section>
@@ -1162,20 +1040,9 @@ function persist() {
 
 function stats() {
   const jobStats = computeJobStats();
-  $("statAll").textContent = jobStats.total;
-  $("statIndia").textContent = jobStats.india;
-  $("statGlobal").textContent = jobStats.global;
-  $("statRemote").textContent = jobStats.remote;
-  $("statActive").textContent = jobStats.total;
-  $("statClosed").textContent = jobStats.closed;
-  $("statUnverified").textContent = jobStats.unverified;
   $("verifyActive").textContent = jobStats.total;
   $("verifyClosed").textContent = jobStats.closed;
   $("verifyUnknown").textContent = jobStats.verifyUnknown;
-  $("insightIndia").textContent = jobStats.india;
-  $("insightRemote").textContent = jobStats.remote;
-  $("insightCompanies").textContent = jobStats.companies;
-  $("topCategories").textContent = "Category distribution: " + Object.entries(jobStats.categories).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>k+" ("+v+")").join(" · ");
 }
 
 function fillSelect(id, values, placeholder) {
@@ -1259,8 +1126,6 @@ function applyHomeSearch(event) {
   $("locationFilter").value = $("homeLocationFilter").value;
   $("companyFilter").value = "";
   $("workFilter").value = "";
-  $("jobTypeFilter").value = "";
-  $("experienceFilter").value = "";
   $("indiaEligibilityFilter").value = "";
   $("statusFilter").value = "active";
   $("sortFilter").value = "latest";
@@ -1274,10 +1139,6 @@ function filtersInit() {
   const activeJobs = getActiveJobs();
   fillSelect("locationFilter", [...new Set(activeJobs.map(j => j.location).filter(x => x && x !== "Not specified"))].sort(), "All locations");
   fillSelect("companyFilter", [...new Set(activeJobs.map(j => j.company).filter(Boolean))].sort(), "All companies");
-  const jobTypes = [...new Set(activeJobs.map(job => String(job.job_type || "").trim()).filter(value => value && value !== "Not specified"))].sort();
-  const experiences = [...new Set(activeJobs.map(job => String(job.experience || "").trim()).filter(value => value && value !== "Not specified"))].sort();
-  fillSelect("jobTypeFilter", jobTypes, jobTypes.length ? "All job types" : "Job type not supplied by current sources");
-  fillSelect("experienceFilter", experiences, experiences.length ? "All experience levels" : "Experience not supplied by current sources");
   populateHomeLocations();
   renderHomePopularSearches();
 }
@@ -1518,8 +1379,7 @@ function renderActiveFilterChips() {
   if (selectedCategory !== "All") chips.push({label: "Category: " + selectedCategory, clear: () => { selectedCategory = "All"; }});
   const selectChips = [
     ["locationFilter", "Location"], ["companyFilter", "Company"],
-    ["workFilter", "Work mode"], ["jobTypeFilter", "Job type"],
-    ["experienceFilter", "Experience"], ["indiaEligibilityFilter", "India eligibility"]
+    ["workFilter", "Work mode"], ["indiaEligibilityFilter", "India eligibility"]
   ];
   selectChips.forEach(([id, label]) => {
     const select = $(id);
@@ -1581,8 +1441,6 @@ function renderJobs() {
   }
   const company = $("companyFilter").value;
   const work = $("workFilter").value;
-  const jobType = $("jobTypeFilter")?.value || "";
-  const experience = $("experienceFilter")?.value || "";
   const indiaEligibility = $("indiaEligibilityFilter")?.value || "";
   const sort = $("sortFilter").value;
   const status = $("statusFilter")?.value || "active";
@@ -1605,8 +1463,6 @@ function renderJobs() {
     if(company && job.company !== company) return false;
     if(work === "Remote" && !remote(job)) return false;
     if(work && work !== "Remote" && String(job.work_mode || "Not specified") !== work) return false;
-    if(jobType && String(job.job_type || "") !== jobType) return false;
-    if(experience && String(job.experience || "") !== experience) return false;
     if(indiaEligibility && (job.india_eligibility || "unclear") !== indiaEligibility) return false;
     if(selectedRegion === "Remote" && !remote(job)) return false;
     if(selectedRegion !== "All" && selectedRegion !== "Remote" && regionOf(job) !== selectedRegion) return false;
@@ -2180,8 +2036,6 @@ function clearFilters() {
   $("locationFilter").value = "";
   $("companyFilter").value = "";
   $("workFilter").value = "";
-  $("jobTypeFilter").value = "";
-  $("experienceFilter").value = "";
   $("indiaEligibilityFilter").value = "";
   $("statusFilter").value = "active";
   $("sortFilter").value = "latest";
@@ -2403,7 +2257,7 @@ document.querySelectorAll("[data-view]").forEach(link => {
     if (link.dataset.view === "companies" && !link.dataset.navIntent) {
       $("companyDirectoryCategory").value = "";
       $("companyDirectorySearch").value = "";
-      $("companyDirectoryNote").textContent = "Vacancy status is shown separately from directory membership.";
+      $("companyDirectoryNote").textContent = "";
       renderCompanies();
     }
     const route = link.dataset.view;
@@ -2425,8 +2279,6 @@ function handleDiscoveryNavigation(link) {
     $("locationFilter").value = "";
     $("companyFilter").value = "";
     $("workFilter").value = "";
-    $("jobTypeFilter").value = "";
-    $("experienceFilter").value = "";
     $("indiaEligibilityFilter").value = "";
     $("statusFilter").value = "active";
     renderJobs();
@@ -2475,7 +2327,7 @@ $("searchBtn").onclick = () => { renderJobs(); if(location.hash !== "#jobs") loc
 $("searchInput").addEventListener("keydown", event => { if(event.key === "Enter") $("searchBtn").click(); });
 $("searchInput").oninput = debounce(() => { currentJobsPage = 1; renderJobs(); }, 180);
 
-["locationFilter", "companyFilter", "workFilter", "jobTypeFilter", "experienceFilter", "indiaEligibilityFilter", "sortFilter", "statusFilter"].forEach(id => {
+["locationFilter", "companyFilter", "workFilter", "indiaEligibilityFilter", "sortFilter", "statusFilter"].forEach(id => {
   $(id).onchange = () => { currentJobsPage = 1; renderJobs(); };
 });
 
@@ -2762,14 +2614,11 @@ $("companyDirectorySort").onchange = () => { currentCompaniesPage = 1; renderCom
   var currentRoute = "home";
   function heroGo(){ if(hero) hero.classList.add("hero-go"); }
 
-  /* 1) Scroll progress + header state */
-  var progress = byId("scrollProgress");
+  /* 1) Header state on scroll */
   var ticking = false;
   function onScrollFrame(){
     ticking = false;
     var y = window.scrollY;
-    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    if(progress) progress.style.setProperty("--p", Math.min(1, y / max).toFixed(4));
     if(header) header.classList.toggle("scrolled", y > 24);
   }
   window.addEventListener("scroll", function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScrollFrame); } }, {passive:true});
@@ -2956,42 +2805,7 @@ $("companyDirectorySort").onchange = () => { currentCompaniesPage = 1; renderCom
     });
   }
 
-  /* 4) Intro (skippable, once per session, never with reduced motion) */
-  function runIntro(){
-    var intro = byId("jrIntro");
-    if(!intro || !root.classList.contains("intro-on")){ heroGo(); return; }
-    var title = intro.querySelector(".intro-title");
-    if(title){
-      var text = title.getAttribute("data-text") || title.textContent;
-      title.textContent = "";
-      var idx = 0;
-      Array.prototype.forEach.call(text, function(chr){
-        var s = document.createElement("span");
-        s.className = "ch" + (chr === " " ? " sp" : "") + (idx >= 8 ? " gl" : "");
-        s.style.setProperty("--i", String(idx));
-        s.textContent = chr === " " ? "\u00a0" : chr;
-        title.appendChild(s); idx++;
-      });
-      title.setAttribute("aria-label", text);
-    }
-    var finished = false;
-    function end(){
-      if(finished) return; finished = true;
-      intro.classList.add("out");
-      try{ localStorage.setItem("jrIntroSeen", "1"); }catch(e){}
-      setTimeout(heroGo, 120);
-      setTimeout(function(){ root.classList.remove("intro-on"); if(intro.parentNode) intro.parentNode.removeChild(intro); }, 300);
-      document.removeEventListener("keydown", onKey);
-    }
-    function onKey(e){ if(e.key === "Escape" || e.key === "Enter" || e.key === " ") end(); }
-    var skip = intro.querySelector(".intro-skip");
-    if(skip){ skip.addEventListener("click", function(e){ e.stopPropagation(); end(); }); try{ skip.focus({preventScroll:true}); }catch(e){} }
-    intro.addEventListener("click", end);
-    document.addEventListener("keydown", onKey);
-    setTimeout(end, 300);
-  }
-
-  /* 5) Staggered reveals: cards and sections, armed per view */
+  /* 4) Staggered reveals: cards and sections, armed per view */
   var REVEAL = ".jobs > .job, .company-grid > .company-card, .tool-grid > .tool-card, .flow-steps > li, .stats, .verification-grid, .panel, .search, .jobs-filters, .section-heading, .company-profile-job";
   var revealIO = null;
   function columnsOf(parent){
@@ -3017,7 +2831,7 @@ $("companyDirectorySort").onchange = () => { currentCompaniesPage = 1; renderCom
   function prepareReveals(scope){
     if(reduce || !revealIO) return;
     (scope || document).querySelectorAll(REVEAL).forEach(function(el){
-      if(el.__rv || !el.closest(".view") || el.closest(".intro")) return;
+      if(el.__rv || !el.closest(".view")) return;
       if(el.closest(".view:not(.active)")) return;
       el.__rv = true; arm(el);
     });
@@ -3049,8 +2863,7 @@ $("companyDirectorySort").onchange = () => { currentCompaniesPage = 1; renderCom
   }
 
   /* 6) Animated counters (wraps stats()) */
-  var COUNTER_IDS = ["statAll","statIndia","statGlobal","statRemote","statActive","statClosed","statUnverified",
-    "verifyActive","verifyClosed","verifyUnknown","insightIndia","insightRemote","insightCompanies","hmJobs","hmCompanies","hmIndia"];
+  var COUNTER_IDS = ["verifyActive","verifyClosed","verifyUnknown","hmJobs","hmCompanies","hmIndia"];
   var counterIO = null;
   function tween(el, target){
     var start = performance.now(), dur = 1200;
@@ -3117,7 +2930,7 @@ $("companyDirectorySort").onchange = () => { currentCompaniesPage = 1; renderCom
     splitHeadline();
     startCanvas();
     initReveals();
-    runIntro();
+    heroGo();
     fillHeroData();
     runCounters();
     var h = location.hash.replace("#", "").toLowerCase();
@@ -3126,7 +2939,7 @@ $("companyDirectorySort").onchange = () => { currentCompaniesPage = 1; renderCom
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
   }catch(err){
     console.warn("JobRadar motion layer failed safely:", err);
-    root.classList.add("hero-failsafe"); root.classList.remove("intro-on"); heroGo();
+    root.classList.add("hero-failsafe"); heroGo();
   }
 })();
 </script>

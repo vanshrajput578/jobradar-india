@@ -14,13 +14,10 @@ class FrontendContractTests(unittest.TestCase):
             "searchInput", "searchBtn", "jobList", "jobCount",
             "locationFilter", "companyFilter", "workFilter",
             "indiaEligibilityFilter", "statusFilter", "sortFilter",
-            "statAll", "statIndia", "statGlobal", "statRemote",
-            "statActive", "statClosed", "statUnverified",
         ):
             with self.subTest(element_id=element_id):
                 self.assertIn(f'id="{element_id}"', HTML)
         self.assertIn('id="advancedFilters"', HTML)
-        self.assertIn("jobs-overview", HTML)
         self.assertIn('class="quick-filter-group"', HTML)
 
     def test_job_card_has_clear_semantic_regions(self):
@@ -65,13 +62,13 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn('id="browseJobsFromSaved"', HTML)
         self.assertIn('showView("jobs")', HTML)
 
-    def test_unified_visual_system_theme_and_intro_are_present(self):
+    def test_unified_visual_system_and_theme_are_present(self):
         self.assertIn("JobRadar India — unified flagship interface layer", HTML)
         self.assertIn("body.dark{", HTML)
         self.assertIn('localStorage.getItem("jobradar-theme")', HTML)
         self.assertIn("prefers-color-scheme: dark", HTML)
         self.assertIn("@media(prefers-reduced-motion:reduce)", HTML.replace(" ", ""))
-        for hook in ("jrIntro", "heroCanvas", "scrollProgress", "heroFeed", "hmJobs"):
+        for hook in ("heroCanvas", "heroFeed", "hmJobs"):
             with self.subTest(hook=hook):
                 self.assertIn(f'id="{hook}"', HTML)
 
@@ -136,7 +133,7 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("child.inert = true", HTML)
         self.assertIn('document.body.classList.add("modal-open")', HTML)
 
-    def test_ui_ux_chips_copy_relative_csv_stale_and_intro(self):
+    def test_ui_ux_chips_copy_relative_csv_and_stale(self):
         self.assertIn('id="activeFilterChips"', HTML)
         self.assertIn("function renderActiveFilterChips()", HTML)
         self.assertIn('"Copy link"', HTML)
@@ -146,13 +143,15 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn('id="staleBanner"', HTML)
         self.assertIn("function updateStaleBanner(", HTML)
         self.assertIn("12 * 60 * 60 * 1000", HTML)
-        # Intro is short and skipped on repeat visits.
-        self.assertIn("setTimeout(end, 300);", HTML)
-        self.assertIn('localStorage.getItem("jrIntroSeen")', HTML)
+        # Cleanup: no intro overlay, scroll bar, snapshot duplicate or dead filters.
+        for gone in ("jrIntro", "scrollProgress", 'id="market-insights"',
+                     'id="jobTypeFilter"', 'id="experienceFilter"',
+                     "Job Market Snapshot", "Welcome to"):
+            self.assertNotIn(gone, HTML)
         self.assertIn(".filter{min-height:44px}", HTML)
 
-    def test_service_worker_v13_network_first_split_feed(self):
-        self.assertIn("jobradar-shell-v13", SW)
+    def test_service_worker_v14_network_first_split_feed(self):
+        self.assertIn("jobradar-shell-v14", SW)
         self.assertIn("/jobs_active_index.json", SW)
         self.assertIn("/jobs_descriptions.json", SW)
 
