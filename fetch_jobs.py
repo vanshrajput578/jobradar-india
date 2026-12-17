@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCES_FILE = ROOT / "sources.json"
 JOBS_FILE = ROOT / "jobs.json"
 DUPLICATE_AUDIT_FILE = ROOT / "duplicate_audit.json"
+COMPANY_MASTER_FILE = ROOT / "company_master.json"
 DUPLICATE_SIMILARITY_THRESHOLD = 0.92
 REQUEST_TIMEOUT_SECONDS = 30
 USER_AGENT = "JobRadarIndia/2.0 (+https://vanshrajput578.github.io/jobradar-india/)"
@@ -427,25 +428,290 @@ def detect_location(location):
 
 
 def classify(title, departments):
-    """Keep the existing frontend category vocabulary stable."""
+    """Real role categories from title/department wording only."""
     title = str(title or "")
     if isinstance(departments, str):
         departments = [departments]
     text = (title + " " + " ".join(str(item) for item in departments)).lower()
 
+    def has(*words):
+        return any(re.search(r"\b" + re.escape(word) + r"\b", text) for word in words)
+
     # Word boundaries prevent titles such as "Internal Auditor" becoming internships.
-    if re.search(r"\b(intern|internship)\b", text):
+    if has("intern", "internship"):
         return "Internships"
-    if any(word in text for word in [
-        "finance", "accountant", "accounting", "treasury", "investment", "payroll"
-    ]):
+    if has("legal", "counsel", "attorney", "paralegal", "compliance officer"):
+        return "Legal"
+    if has("recruiter", "recruiting", "talent acquisition", "human resources",
+           "people partner", "hrbp", "hr"):
+        return "People & HR"
+    if has("sales", "account executive", "account manager", "business development",
+           "revenue", "quota"):
+        return "Sales"
+    if has("marketing", "growth", "brand", "content", "seo", "demand generation",
+           "communications", "social media"):
+        return "Marketing"
+    if has("product manager", "product management", "product owner",
+           "program manager", "project manager"):
+        return "Product"
+    if has("designer", "design", "ux", "ui", "user experience", "visual"):
+        return "Design"
+    if has("customer support", "customer success", "support engineer",
+           "technical support", "help desk", "customer experience"):
+        return "Customer Support"
+    if has("finance", "accountant", "accounting", "treasury", "investment",
+           "payroll", "auditor", "tax"):
         return "Finance"
-    if any(word in text for word in [
-        "engineer", "developer", "software", "backend", "frontend", "devops",
-        "data science", "machine learning", "programmer", "technical"
-    ]):
+    if has("data analyst", "data scientist", "analytics", "business analyst",
+           "machine learning", "data science"):
+        return "Data"
+    if has("operations", "supply chain", "logistics", "procurement",
+           "business operations", "strategy and operations"):
+        return "Operations"
+    if has("engineer", "developer", "software", "backend", "frontend",
+           "devops", "programmer", "technical", "architect", "sre",
+           "quality assurance", "qa"):
         return "Engineering"
     return "Technology"
+
+NOT_SPECIFIED = "Not specified"
+
+_JOB_TYPE_PATTERNS = [
+    ("Internship", r"\bintern(ship)?\b"),
+    ("Part-time", r"\bpart[- ]time\b"),
+    ("Contract", r"\b(contract|contingent|fixed[- ]term)\b"),
+    ("Temporary", r"\btemporary\b"),
+    ("Freelance", r"\bfreelanc(e|er|ing)\b"),
+    ("Full-time", r"\bfull[- ]time\b"),
+    ("Permanent", r"\bpermanent\b"),
+    ("Full-time", r"\b(full[- ]time employee|fte|regular employee)\b"),
+]
+
+_METADATA_JOB_TYPE_NAMES = {
+    "employment type", "job type", "position type", "worker type",
+    "type of employment", "employment", "commitment", "schedule type",
+    "employment category", "job category type", "type", "type", "contract type",
+}
+_METADATA_EXPERIENCE_NAMES = {
+    "experience", "experience level", "seniority", "seniority level",
+    "job level", "level", "career level", "years of experience",
+    "minimum experience",
+}
+
+
+def _plain_text(value):
+    text = html.unescape(str(value or ""))
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def parse_metadata(posting):
+    """Greenhouse metadata is board-specific: [{name, value, value_type}]."""
+    result = {}
+    metadata = posting.get("metadata") if isinstance(posting, dict) else None
+    if not isinstance(metadata, list):
+        return result
+    for item in metadata:
+        if not isinstance(item, dict):
+            continue
+        name = str(item.get("name") or "").strip().lower().replace("_", " ")
+        if not name:
+            continue
+        raw = item.get("value")
+        values = raw if isinstance(raw, list) else [raw]
+        cleaned = [str(v).strip() for v in values
+                   if v is not None and str(v).strip()
+                   and str(v).strip().lower() not in ("n/a", "na", "none", "-")]
+        if cleaned:
+            result.setdefault(name, []).extend(cleaned)
+    return result
+
+
+def normalize_job_type(value):
+    text = str(value or "").strip().lower()
+    if not text:
+        return NOT_SPECIFIED
+    for label, pattern in _JOB_TYPE_PATTERNS:
+        if re.search(pattern, text):
+            return label
+    return NOT_SPECIFIED
+
+
+def extract_job_type(title, metadata, description=""):
+    """Metadata first, then explicit title, then explicit description wording.
+
+    Description boilerplate such as "benefits for full-time employees" is
+    deliberately not enough: the type must describe the role itself.
+    """
+    for name in _METADATA_JOB_TYPE_NAMES:
+        for value in (metadata or {}).get(name, []):
+            found = normalize_job_type(value)
+            if found != NOT_SPECIFIED:
+                return found
+    title_text = str(title or "").lower()
+    for label, pattern in _JOB_TYPE_PATTERNS:
+        if label in ("Full-time", "Permanent"):
+            continue  # titles almost never state these honestly
+        if re.search(pattern, title_text):
+            return label
+    text = _plain_text(description).lower()
+    explicit = [
+        ("Internship", r"\binternship\s+(position|role|opportunity|program)\b"),
+        ("Part-time", r"\bpart[- ]time\s+(position|role|job|opportunity)\b"),
+        ("Contract", r"\b(contract|fixed[- ]term)\s+(position|role|job|opportunity)\b"),
+        ("Temporary", r"\btemporary\s+(position|role|job|opportunity)\b"),
+        ("Full-time", r"\bfull[- ]time\s+(position|role|job|opportunity)\b"),
+        ("Full-time", r"\bemployment type\s*[:\-]\s*full[- ]time\b"),
+        ("Part-time", r"\bemployment type\s*[:\-]\s*part[- ]time\b"),
+        ("Contract", r"\bemployment type\s*[:\-]\s*contract\b"),
+        ("Contract", r"\bcontract[- ]to[- ]hire\b"),
+        ("Contract", r"\bcontract duration\s*[:\-]"),
+    ]
+    for label, pattern in explicit:
+        if re.search(pattern, text):
+            return label
+    return NOT_SPECIFIED
+
+
+def _experience_from_years(text):
+    text = _plain_text(text).lower()
+    match = re.search(r"\b(\d{1,2})\s*[-\u2013]\s*(\d{1,2})\s*years?\b[^.]{0,40}\bexperience\b", text)
+    if match:
+        return f"{match.group(1)}-{match.group(2)} years"
+    match = re.search(
+        r"\bexperience of\s+(\d{1,2})\s*\+?\s*years?\b", text)
+    if match and 0 < int(match.group(1)) <= 30:
+        return f"{match.group(1)}+ years"
+    match = re.search(
+        r"\b(?:minimum|min\.?|at least|over)?\s*(?:of\s+)?(\d{1,2})\s*\+?\s*years?\b[^.]{0,40}\bexperience\b",
+        text)
+    if match and 0 < int(match.group(1)) <= 30:
+        return f"{match.group(1)}+ years"
+    return NOT_SPECIFIED
+
+
+def _experience_from_seniority(text):
+    lowered = str(text or "").lower()
+    rules = [
+        ("Internship", r"\bintern(ship)?\b"),
+        ("Staff / Principal", r"\b(principal|distinguished|staff|fellow)\b"),
+        ("Leadership", r"\b(chief|vice president|vp|director|head of|manager)\b"),
+        ("Senior", r"\b(senior|sr\.)\b"),
+        ("Lead", r"\blead\b"),
+        ("Entry level", r"\b(junior|jr\.|graduate|trainee|fresher|entry[- ]level)\b"),
+    ]
+    for label, pattern in rules:
+        if re.search(pattern, lowered):
+            return label
+    return NOT_SPECIFIED
+
+
+def extract_experience(title, metadata, description=""):
+    """Explicit years win; otherwise metadata/title seniority. Never guessed."""
+    for name in _METADATA_EXPERIENCE_NAMES:
+        for value in (metadata or {}).get(name, []):
+            years = _experience_from_years(value + " experience")
+            if years != NOT_SPECIFIED:
+                return years
+            level = _experience_from_seniority(value)
+            if level != NOT_SPECIFIED:
+                return level
+            if re.search(r"\b(mid|intermediate)\b", value.lower()):
+                return "Mid level"
+    years = _experience_from_years(description)
+    if years != NOT_SPECIFIED:
+        return years
+    return _experience_from_seniority(title)
+
+
+def detect_work_mode_from_text(description, metadata=None):
+    """Explicit hybrid/on-site/remote wording about the role itself.
+
+    Boilerplate such as "hybrid cloud" or "remote sensing" never qualifies:
+    the mode must describe how this job is worked.
+    """
+    for name, values in (metadata or {}).items():
+        if "working model" in name or "work model" in name or "workplace" in name:
+            for value in values:
+                lowered = value.lower()
+                if "hybrid" in lowered:
+                    return "Hybrid"
+                if "remote" in lowered:
+                    return "Remote"
+                if "office" in lowered or "on-site" in lowered or "onsite" in lowered:
+                    return "On-site"
+    text = _plain_text(description).lower()
+    hybrid_patterns = [
+        r"\bhybrid\s+(role|position|job|work|working|model|schedule|arrangement|basis)\b",
+        r"\bworking model\s*[:\-]?\s*hybrid\b",
+        r"\bwork(?:ing)?\s+(?:in a\s+)?hybrid\b",
+        r"\b\d\s*(?:-|to)\s*\d\s*days?\s+(?:a week\s+)?(?:in|at)\s+(?:the\s+)?office\b",
+        r"\b\d\s*days?\s+(?:a week\s+)?(?:in|at)\s+(?:the\s+)?office\b[^.]{0,60}\b(?:remote|work from home|wfh)\b",
+        r"\b(?:remote|work from home|wfh)\b[^.]{0,60}\b\d\s*days?\s+(?:a week\s+)?(?:in|at)\s+(?:the\s+)?office\b",
+    ]
+    if any(re.search(pattern, text) for pattern in hybrid_patterns):
+        return "Hybrid"
+    onsite_patterns = [
+        r"\bon[- ]site\s+(role|position|job|work|basis)\b",
+        r"\bwork(?:ing)?\s+from\s+(?:the|our)\s+office\b",
+        r"\bin[- ]office\s+(role|position|job)\b",
+        r"\bworking model\s*[:\-]?\s*(?:on[- ]site|in[- ]office)\b",
+        r"\bthis (?:role|position) is (?:fully\s+)?on[- ]site\b",
+    ]
+    if any(re.search(pattern, text) for pattern in onsite_patterns):
+        return "On-site"
+    remote_patterns = [
+        r"\bfully remote\s+(role|position|job|work)\b",
+        r"\bremote[- ]first\s+(role|position|job|company|team)\b",
+        r"\bthis (?:role|position) is (?:fully\s+)?remote\b",
+        r"\bworking model\s*[:\-]?\s*remote\b",
+    ]
+    if any(re.search(pattern, text) for pattern in remote_patterns):
+        return "Remote"
+    return NOT_SPECIFIED
+
+
+def load_company_industries():
+    """company_id -> first curated category from company_master.json."""
+    data = read_json(COMPANY_MASTER_FILE, {})
+    industries = {}
+    if isinstance(data, dict):
+        for company in data.get("companies", []):
+            if not isinstance(company, dict):
+                continue
+            categories = [str(c).strip() for c in company.get("categories", [])
+                          if str(c).strip()]
+            company_id = str(company.get("company_id") or "").strip()
+            if company_id and categories:
+                industries[company_id] = categories[0]
+    return industries
+
+
+def enrich_job_fields(job, industry=""):
+    """Backfill missing type/experience/industry from real job content only."""
+    if not isinstance(job, dict):
+        return job
+    title = job.get("title") or ""
+    description = job.get("description") or ""
+    if str(job.get("job_type") or NOT_SPECIFIED) == NOT_SPECIFIED:
+        job["job_type"] = extract_job_type(title, {}, description)
+    if str(job.get("experience") or NOT_SPECIFIED) == NOT_SPECIFIED:
+        job["experience"] = extract_experience(title, {}, description)
+    if industry and str(job.get("industry") or NOT_SPECIFIED) == NOT_SPECIFIED:
+        job["industry"] = industry
+    if str(job.get("work_mode") or NOT_SPECIFIED) == NOT_SPECIFIED:
+        job["work_mode"] = detect_work_mode_from_text(description)
+    # Reclassify with the expanded real category vocabulary.
+    job["category"] = classify(title, [job.get("department") or ""])
+    return job
+
+
+def duplicate_group_key(job):
+    """Exact same company + title + location: display-grouping key."""
+    return "|".join(
+        normalize_duplicate_text(job.get(field))
+        for field in ("company", "title", "location")
+    )
 
 
 def normalize_duplicate_text(value):
@@ -651,12 +917,15 @@ def make_job(source, posting, previous):
             for item in departments_data if isinstance(item, dict)
         ]
 
+    metadata = parse_metadata(posting)
     location_details = detect_location_details(location)
     india_eligibility = classify_india_eligibility(
         location, posting.get("content") or "", location_details
     )
     region = location_details["region"]
     work_mode = location_details["work_mode"]
+    if work_mode == NOT_SPECIFIED:
+        work_mode = detect_work_mode_from_text(posting.get("content") or "", metadata)
     board_token = str(source.get("board_token", "")).strip()
     absolute_url = str(posting.get("absolute_url") or "").strip()
     if absolute_url and not absolute_url.startswith(("https://", "http://")):
@@ -676,9 +945,10 @@ def make_job(source, posting, previous):
         "location_confidence": location_details["location_confidence"],
         **india_eligibility,
         "category": classify(title, departments),
-        "industry": previous.get("industry", "Not specified"),
-        "job_type": previous.get("job_type", "Not specified"),
-        "experience": previous.get("experience", "Not specified"),
+        "department": departments[0].strip() if departments and departments[0].strip() else NOT_SPECIFIED,
+        "industry": source.get("industry") or previous.get("industry") or NOT_SPECIFIED,
+        "job_type": extract_job_type(title, metadata, posting.get("content") or ""),
+        "experience": extract_experience(title, metadata, posting.get("content") or ""),
         "work_mode": work_mode,
         "demo": False,
         "first_detected_at": previous.get("first_detected_at") or now_utc(),
@@ -840,6 +1110,7 @@ def main():
     if not isinstance(existing_jobs, list):
         raise RuntimeError("jobs.json 'jobs' field must be a list")
 
+    industries = load_company_industries()
     checked_at = now_utc()
     fetched_by_source = {}
     filtered_out_job_ids = set()
@@ -853,6 +1124,7 @@ def main():
         if source is None or not source.get("enabled", False):
             continue
         source_id = source["id"]
+        source["industry"] = industries.get(str(source.get("company_id") or ""), "")
         if source["provider"] != "greenhouse" or not source.get("board_token"):
             failed_source_ids.add(source_id)
             source_results.append({

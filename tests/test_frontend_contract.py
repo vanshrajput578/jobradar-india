@@ -145,13 +145,12 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("12 * 60 * 60 * 1000", HTML)
         # Cleanup: no intro overlay, scroll bar, snapshot duplicate or dead filters.
         for gone in ("jrIntro", "scrollProgress", 'id="market-insights"',
-                     'id="jobTypeFilter"', 'id="experienceFilter"',
                      "Job Market Snapshot", "Welcome to"):
             self.assertNotIn(gone, HTML)
         self.assertIn(".filter{min-height:44px}", HTML)
 
-    def test_service_worker_v16_network_first_split_feed(self):
-        self.assertIn("jobradar-shell-v16", SW)
+    def test_service_worker_v18_network_first_split_feed(self):
+        self.assertIn("jobradar-shell-v18", SW)
         self.assertIn("/jobs_active_index.json", SW)
         self.assertIn("/jobs_descriptions.json", SW)
 

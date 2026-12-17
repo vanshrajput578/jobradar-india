@@ -15,17 +15,19 @@ import json
 import re
 from pathlib import Path
 
+from fetch_jobs import enrich_job_fields
+
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "jobs.json"
 COMPANY_MASTER = ROOT / "company_master.json"
 TARGET = ROOT / "jobs_public.json"
 INDEX_TARGET = ROOT / "jobs_active_index.json"
 DESCRIPTIONS_TARGET = ROOT / "jobs_descriptions.json"
-DESCRIPTION_LIMIT = 900
+DESCRIPTION_LIMIT = 2500
 
 PUBLIC_FIELDS = (
     "id", "source_id", "company_id", "title", "company", "location", "region",
-    "category", "industry", "job_type", "experience", "work_mode",
+    "category", "department", "industry", "job_type", "experience", "work_mode",
     "city", "state", "country", "location_confidence",
     "india_eligibility", "india_eligibility_reason", "india_eligibility_confidence", "demo",
     "first_detected_at", "posted_at", "application_url", "source_url",
@@ -35,12 +37,19 @@ PUBLIC_FIELDS = (
 
 
 def clean_description(value):
-    text = html.unescape(str(value or ""))
+    """Structured plain text: double-unescape entities, keep line breaks."""
+    text = html.unescape(html.unescape(str(value or "")))
     text = re.sub(r"<(script|style)\b[^>]*>[\s\S]*?</\1>", " ", text, flags=re.I)
+    text = re.sub(r"<br\s*/?>", "\n", text, flags=re.I)
+    text = re.sub(r"</(p|div|h[1-6]|ul|ol|tr)>", "\n", text, flags=re.I)
+    text = re.sub(r"<li[^>]*>", "\n\u2022 ", text, flags=re.I)
+    text = re.sub(r"</li>", "", text, flags=re.I)
     text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"\s+", " ", text).strip()
-    return text[:DESCRIPTION_LIMIT]
-
+    text = html.unescape(text)
+    lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.split("\n")]
+    cleaned = "\n".join(line for line in lines if line)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+    return cleaned[:DESCRIPTION_LIMIT]
 
 def write_json(path, payload):
     path.write_text(
@@ -81,7 +90,11 @@ def main():
         raise SystemExit("company_master.json is missing")
     master = json.loads(COMPANY_MASTER.read_text(encoding="utf-8"))
     source_to_company = {}
+    company_industry = {}
     for company in master.get("companies", []):
+        categories = [str(c).strip() for c in company.get("categories", []) if str(c).strip()]
+        if company.get("company_id") and categories:
+            company_industry[str(company["company_id"])] = categories[0]
         company_id = str(company.get("company_id") or "").strip()
         for source_id in company.get("source_ids", []):
             source_id = str(source_id or "").strip()
@@ -105,6 +118,11 @@ def main():
             item["company_id"] = canonical_company_id
         elif existing_company_id:
             item["company_id"] = existing_company_id
+        # Backfill type/experience/industry from the real posting text and
+        # curated company category; values stay "Not specified" when the
+        # source does not state them.
+        item["description"] = job.get("description") or ""
+        enrich_job_fields(item, company_industry.get(item.get("company_id", ""), ""))
         item["description"] = clean_description(job.get("description"))
         compact_jobs.append(item)
 

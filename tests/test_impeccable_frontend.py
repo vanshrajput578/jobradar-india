@@ -28,11 +28,31 @@ class ImpeccableFrontendTests(unittest.TestCase):
         self.assertIn('job.title', HTML)
         self.assertIn('job.india_eligibility', HTML)
 
-    def test_dead_type_and_experience_filters_are_removed(self):
-        # Current sources supply no job_type/experience values, so the
-        # permanently disabled controls were removed instead of kept dead.
-        self.assertNotIn('id="jobTypeFilter"', HTML)
-        self.assertNotIn('id="experienceFilter"', HTML)
+    def test_type_experience_industry_filters_are_data_driven(self):
+        # Filters returned once the pipeline extracts real values; each
+        # select stays hidden until the feed supplies values for it.
+        for fid in ('id="jobTypeFilter"', 'id="experienceFilter"',
+                    'id="industryFilter"'):
+            self.assertIn(fid, HTML)
+        self.assertIn("function fillCountedSelect(", HTML)
+        self.assertIn("select.hidden = counts.size === 0", HTML)
+        self.assertIn("function groupDuplicateOpenings(", HTML)
+        self.assertIn('id="toggleEmptyCompanies"', HTML)
+
+    def test_gemini_p0_frontend_contract(self):
+        # Exact company match only: no prefix hijack of sales/cloud/tech/ai.
+        self.assertIn("normalized === normalizedQuery", HTML)
+        self.assertNotIn("normalized.startsWith(normalizedQuery)", HTML)
+        # India-first default with global opt-in.
+        self.assertIn('id="includeGlobalJobs"', HTML)
+        self.assertIn("India-eligible only", HTML)
+        # Closed deep link loads full feed and filters by exact id.
+        self.assertIn("deepLinkJobId", HTML)
+        self.assertIn("await ensureFullFeed()", HTML)
+        # Latest sort posted_at primary.
+        self.assertIn("job.posted_at || job.first_detected_at", HTML)
+        # Data-driven categories.
+        self.assertIn("function buildCategoryFilters()", HTML)
 
     def test_accessibility_and_reduced_motion_contract_remains(self):
         self.assertIn('class="skip-link"', HTML)

@@ -404,6 +404,20 @@ td button{min-height:34px;padding:0 12px;font-size:13px}
 }
 
 
+.india-first-toggle{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}
+.india-first-toggle input{width:20px;height:20px;flex:0 0 auto}
+.job-card__details p{white-space:pre-line;overflow-wrap:anywhere}
+.panel,.job-card,.company-card{overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;max-width:100%}
+img,table{max-width:100%}
+@media(max-width:560px){
+  .stats,.verification-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{min-width:0;padding:14px 10px}
+  .stat strong{font-size:22px}
+  #view-saved .panel,#view-verification .panel,#view-about .panel{padding:18px 14px}
+  .tracker-toolbar,.company-directory-tools{min-width:0}
+  .field,input,select,textarea{max-width:100%;min-width:0}
+}
 /* ---------- Tap targets (min 44px) + P2/UI components ---------- */
 #navigation a,.nav-more summary{min-height:44px}
 .theme{width:44px;height:44px}
@@ -551,6 +565,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 
 <div class="jobs-layout">
 <aside class="jobs-filters" aria-label="Job filters">
+<label class="india-first-toggle"><input type="checkbox" id="includeGlobalJobs"> Include global jobs <span class="muted">(default: India-eligible only)</span></label>
 <div class="quick-filter-group">
 <div class="filter-section">
 <div class="filter-title">Region</div>
@@ -565,7 +580,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 
 <div class="filter-section">
 <div class="filter-title">Role category</div>
-<div class="filters">
+<div class="filters" id="categoryFilters">
 <button class="filter active" data-category="All">All Categories</button>
 <button class="filter" data-category="Technology">Technology</button>
 <button class="filter" data-category="Finance">Finance</button>
@@ -587,6 +602,9 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <select class="field" id="indiaEligibilityFilter" aria-label="Filter by India eligibility">
 <option value="">India eligibility: All</option><option value="eligible">Open to India</option><option value="not_eligible">Not open to India</option><option value="unclear">Eligibility unclear</option>
 </select>
+<select class="field" id="jobTypeFilter" aria-label="Filter by job type" hidden><option value="">All job types</option></select>
+<select class="field" id="experienceFilter" aria-label="Filter by experience" hidden><option value="">All experience levels</option></select>
+<select class="field" id="industryFilter" aria-label="Filter by industry" hidden><option value="">All industries</option></select>
 <select class="field" id="statusFilter" aria-label="Filter by availability status"><option value="active" selected>Verified active only</option><option value="all">Open + unverified</option><option value="closed">Closed jobs</option><option value="unverified">Unverified</option></select>
 <select class="field" id="sortFilter" aria-label="Sort jobs">
 <option value="latest">Latest detected</option>
@@ -748,6 +766,7 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 <select class="field" id="companyDirectorySort" aria-label="Sort companies"><option value="jobs">Most active listings</option><option value="name">Name A–Z</option></select>
 </div>
 <div class="company-directory-meta">
+<button type="button" class="secondary" id="toggleEmptyCompanies" aria-expanded="false">Show companies with no current listings</button>
 <strong id="companyDirectoryCount">Loading company directory...</strong>
 <span class="muted" id="companyDirectoryNote"></span>
 </div>
@@ -836,6 +855,8 @@ if(t==="dark"||(t===null&&matchMedia("(prefers-color-scheme: dark)").matches))do
 const $ = id => document.getElementById(id);
 let allJobs = [];
 let selectedRegion = "All";
+let includeGlobalJobs = false;
+let deepLinkJobId = "";
 let selectedCategory = "All";
 let selectedDiscoveryMode = "";
 let currentJobsPage = 1;
@@ -906,18 +927,28 @@ function relativeTime(job) {
 }
 
 function cleanDescriptionText(value) {
-  return String(value || "")
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/\s+/g, " ")
-    .trim()
+  const decode = text => {
+    const area = document.createElement("textarea");
+    area.innerHTML = text;
+    return area.value;
+  };
+  let text = decode(decode(String(value || "")));
+  text = text
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|h[1-6]|ul|ol|tr)>/gi, "\n")
+    .replace(/<li[^>]*>/gi, "\n\u2022 ")
+    .replace(/<[^>]*>/g, " ");
+  text = decode(text);
+  return text.split("\n")
+    .map(line => line.replace(/[ \t]+/g, " ").trim())
+    .filter(Boolean).join("\n")
     .slice(0, 5000);
 }
 
 function buildJobSearch(job) {
   job._search = [job.title, job.company, job.location, job.category,
-    job.work_mode, job.job_type, job.experience, job.city, job.state, job.country,
+    job.work_mode, job.job_type, job.experience, job.department, job.industry,
+    job.city, job.state, job.country,
     String(job.description || "").slice(0, 900)].join(" ").toLowerCase();
 }
 
@@ -1024,7 +1055,7 @@ const regionOf = job => job.region || "Unspecified";
 const remote = job => String(job.work_mode || "").toLowerCase().includes("remote");
 
 function timeOf(job) {
-  const value = Date.parse(job.first_detected_at || job.posted_at || "");
+  const value = Date.parse(job.posted_at || job.first_detected_at || "");
   return Number.isFinite(value) ? value : 0;
 }
 
@@ -1165,10 +1196,73 @@ function applyHomeSearch(event) {
   if (location.hash !== "#jobs") location.hash = "jobs"; else showView("jobs");
 }
 
+function fillCountedSelect(id, field, placeholder) {
+  // Data-driven filter: only real values from the feed, with counts.
+  // Stays hidden while the source supplies no values for this field.
+  const select = $(id);
+  if (!select) return;
+  const counts = new Map();
+  getActiveJobs().forEach(job => {
+    const value = String(job[field] || "").trim();
+    if (value && value !== "Not specified") counts.set(value, (counts.get(value) || 0) + 1);
+  });
+  const oldValue = select.value;
+  select.innerHTML = "";
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = placeholder;
+  select.append(first);
+  [...counts.entries()].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .forEach(([value, count]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value + " (" + count + ")";
+      select.append(option);
+    });
+  select.hidden = counts.size === 0;
+  if (counts.has(oldValue)) select.value = oldValue;
+}
+
+function buildCategoryFilters() {
+  const box = $("categoryFilters");
+  if (!box) return;
+  const counts = new Map();
+  getActiveJobs().forEach(job => {
+    const category = String(job.category || "").trim();
+    if (category) counts.set(category, (counts.get(category) || 0) + 1);
+  });
+  box.innerHTML = "";
+  const all = document.createElement("button");
+  all.className = "filter" + (selectedCategory === "All" ? " active" : "");
+  all.dataset.category = "All";
+  all.textContent = "All Categories";
+  box.append(all);
+  [...counts.entries()].sort((a,b) => b[1] - a[1])
+    .forEach(([category, count]) => {
+      const button = document.createElement("button");
+      button.className = "filter" + (selectedCategory === category ? " active" : "");
+      button.dataset.category = category;
+      button.textContent = category + " (" + count + ")";
+      box.append(button);
+    });
+  box.querySelectorAll("[data-category]").forEach(button => {
+    button.onclick = () => {
+      currentJobsPage = 1;
+      selectedCategory = button.dataset.category;
+      syncRegionCategoryButtons();
+      renderJobs();
+    };
+  });
+}
+
 function filtersInit() {
   const activeJobs = getActiveJobs();
   fillLocationSelect($("locationFilter"));
   fillSelect("companyFilter", [...new Set(activeJobs.map(j => j.company).filter(Boolean))].sort(), "All companies");
+  fillCountedSelect("jobTypeFilter", "job_type", "All job types");
+  fillCountedSelect("experienceFilter", "experience", "All experience levels");
+  fillCountedSelect("industryFilter", "industry", "All industries");
+  buildCategoryFilters();
   populateHomeLocations();
   renderHomePopularSearches();
 }
@@ -1235,7 +1329,7 @@ function card(job) {
   location.textContent = "⌖ " + locationText;
   meta.append(location);
 
-  [job.category, job.work_mode, job.job_type, job.experience]
+  [job.category, job.department, job.work_mode, job.job_type, job.experience]
     .filter(value => value && value !== "Not specified")
     .forEach(value => {
       const tag = document.createElement("span");
@@ -1243,6 +1337,12 @@ function card(job) {
       tag.textContent = value;
       meta.append(tag);
     });
+  if (job._openings > 1) {
+    const openings = document.createElement("span");
+    openings.className = "job-meta-item job-meta-openings";
+    openings.textContent = job._openings + " openings";
+    meta.append(openings);
+  }
   article.append(meta);
 
   const details = document.createElement("details");
@@ -1258,13 +1358,13 @@ function card(job) {
     if (!details.open || descriptionReady) return;
     const text = await ensureDescription(job);
     description.textContent = text || "No description supplied by source.";
-    previewNote.hidden = !(text && text.length >= 900);
+    previewNote.hidden = !(text && text.length >= 2500);
     descriptionReady = true;
   });
   const previewNote = document.createElement("p");
   previewNote.className = "muted job-card__preview-note";
   previewNote.textContent = "Preview only \u2014 full description on the employer site.";
-  previewNote.hidden = !(job.description && job.description.length >= 900);
+  previewNote.hidden = !(job.description && job.description.length >= 2500);
   details.append(summary, description, previewNote);
   article.append(details);
 
@@ -1410,11 +1510,18 @@ function renderActiveFilterChips() {
   const query = $("searchInput").value.trim();
   if (query) chips.push({label: "Search: " + query, clear: () => { $("searchInput").value = ""; if ($("homeSearchInput")) $("homeSearchInput").value = ""; }});
   if (selectedDiscoveryMode === "internships") chips.push({label: "Internships", clear: () => { selectedDiscoveryMode = ""; }});
+  if (deepLinkJobId) chips.push({label: "Linked job", clear: () => { deepLinkJobId = ""; }});
+  else if (!includeGlobalJobs) chips.push({label: "India-eligible only", clear: () => {
+    includeGlobalJobs = true;
+    if ($("includeGlobalJobs")) $("includeGlobalJobs").checked = true;
+  }});
   if (selectedRegion !== "All") chips.push({label: "Region: " + selectedRegion, clear: () => { selectedRegion = "All"; }});
   if (selectedCategory !== "All") chips.push({label: "Category: " + selectedCategory, clear: () => { selectedCategory = "All"; }});
   const selectChips = [
     ["locationFilter", "Location"], ["companyFilter", "Company"],
-    ["workFilter", "Work mode"], ["indiaEligibilityFilter", "India eligibility"]
+    ["workFilter", "Work mode"], ["indiaEligibilityFilter", "India eligibility"],
+    ["jobTypeFilter", "Job type"], ["experienceFilter", "Experience"],
+    ["industryFilter", "Industry"]
   ];
   selectChips.forEach(([id, label]) => {
     const select = $(id);
@@ -1453,6 +1560,22 @@ function renderActiveFilterChips() {
   });
 }
 
+function groupDuplicateOpenings(rows) {
+  // Same company + title + location with different source IDs are separate
+  // openings of one role: show one card with an openings count instead of
+  // near-identical cards. Nothing is deleted from the data.
+  const groups = new Map();
+  rows.forEach(job => {
+    const key = [job.company, job.title, job.location]
+      .map(value => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim())
+      .join("|");
+    const existing = groups.get(key);
+    if (existing) existing._openings += 1;
+    else groups.set(key, Object.assign({}, job, {_openings: 1}));
+  });
+  return [...groups.values()];
+}
+
 function renderJobs() {
   const query = $("searchInput").value.toLowerCase().trim();
   const location = $("locationFilter").value;
@@ -1462,8 +1585,7 @@ function renderJobs() {
   const normalizedQuery = query ? normalizeCompanyKey(query) : "";
   const queryCompanyMatches = query
     ? companyMaster.filter(item => (item._normNames || [normalizeCompanyKey(item.name)])
-        .some(normalized => normalized === normalizedQuery ||
-          normalized.startsWith(normalizedQuery)))
+        .some(normalized => normalized === normalizedQuery))
     : [];
   // Description search needs the lazy descriptions map; closed/unverified
   // statuses need the full feed. Both load once, then re-render.
@@ -1475,6 +1597,9 @@ function renderJobs() {
     ensureFullFeed();
   }
   const company = $("companyFilter").value;
+  const jobType = $("jobTypeFilter")?.value || "";
+  const experience = $("experienceFilter")?.value || "";
+  const industry = $("industryFilter")?.value || "";
   const work = $("workFilter").value;
   const indiaEligibility = $("indiaEligibilityFilter")?.value || "";
   const sort = $("sortFilter").value;
@@ -1488,6 +1613,9 @@ function renderJobs() {
     if(status === "all" && availability === "closed") return false;
     const text = job._search || "";
 
+    if (deepLinkJobId && idOf(job) !== deepLinkJobId) return false;
+    if (!deepLinkJobId && !includeGlobalJobs &&
+        (job.india_eligibility || "") !== "eligible" && regionOf(job) !== "India") return false;
     if (selectedDiscoveryMode === "internships" && !/\b(internship|intern)\b/i.test(String(job.title || ""))) return false;
     if(queryCompanyMatches.length) {
       if (!queryCompanyMatches.some(item => companyMatchesJob(item, job))) return false;
@@ -1496,6 +1624,9 @@ function renderJobs() {
     }
     if(location && !canonicalLocations(job).includes(location)) return false;
     if(company && job.company !== company) return false;
+    if(jobType && String(job.job_type || "Not specified") !== jobType) return false;
+    if(experience && String(job.experience || "Not specified") !== experience) return false;
+    if(industry && String(job.industry || "Not specified") !== industry) return false;
     if(work === "Remote" && !remote(job)) return false;
     if(work && work !== "Remote" && String(job.work_mode || "Not specified") !== work) return false;
     if(indiaEligibility && (job.india_eligibility || "unclear") !== indiaEligibility) return false;
@@ -1509,6 +1640,7 @@ function renderJobs() {
   if(sort === "company") rows.sort((a,b) => String(a.company).localeCompare(String(b.company)));
   else if(sort === "title") rows.sort((a,b) => String(a.title).localeCompare(String(b.title)));
   else rows.sort((a,b) => timeOf(b) - timeOf(a));
+  rows = groupDuplicateOpenings(rows);
 
   renderActiveFilterChips();
   const pages = Math.max(1, Math.ceil(rows.length / JOBS_PER_PAGE));
@@ -1540,7 +1672,11 @@ function renderLatest() {
   const box = $("latestJobs");
   box.innerHTML = "";
 
-  getActiveJobs().sort((a,b) => timeOf(b) - timeOf(a)).slice(0,4)
+  groupDuplicateOpenings(getActiveJobs().sort((a,b) => {
+    const indiaA = (a.india_eligibility === "eligible" || regionOf(a) === "India") ? 0 : 1;
+    const indiaB = (b.india_eligibility === "eligible" || regionOf(b) === "India") ? 0 : 1;
+    return indiaA - indiaB || timeOf(b) - timeOf(a);
+  })).slice(0,4)
     .forEach(job => box.append(card(job)));
 
   if(!allJobs.length) box.textContent = "No jobs available.";
@@ -1752,6 +1888,7 @@ function closeModal() {
 
 let companyMaster = [];
 let companyDirectoryReady = false;
+let showEmptyCompanies = false;
 
 function initCompanyDirectory() {
   const select = $("companyDirectoryCategory");
@@ -1900,14 +2037,33 @@ function renderCompanies() {
   const query = ($("companyDirectorySearch")?.value || "").trim().toLowerCase();
   const category = $("companyDirectoryCategory")?.value || "";
   const sort = $("companyDirectorySort")?.value || "name";
+  const searching = Boolean(query || category);
   const rows = companyMaster.filter(company => {
     const searchable = company._search || "";
-    return (!query || searchable.includes(query)) && (!category || (company.categories || []).includes(category));
+    if (query && !searchable.includes(query)) return false;
+    if (category && !(company.categories || []).includes(category)) return false;
+    // Default view: only companies with real active listings. The rest
+    // appear when searching/filtering or via the explicit toggle.
+    if (!searching && !showEmptyCompanies &&
+        getActiveJobs(jobsForCompany(company)).length === 0) return false;
+    return true;
   }).sort((a,b) => sort === "jobs"
     ? getActiveJobs(jobsForCompany(b)).length - getActiveJobs(jobsForCompany(a)).length || String(a.name).localeCompare(String(b.name))
     : String(a.name).localeCompare(String(b.name)));
 
-  $("companyDirectoryCount").textContent = rows.length + " matching companies · " + companyMaster.length + " in directory";
+  const withListings = companyMaster.filter(company =>
+    getActiveJobs(jobsForCompany(company)).length > 0).length;
+  $("companyDirectoryCount").textContent = searching || showEmptyCompanies
+    ? rows.length + " matching companies · " + companyMaster.length + " in directory"
+    : rows.length + " companies with active listings · " +
+      (companyMaster.length - withListings) + " with no current listings hidden";
+  const toggle = $("toggleEmptyCompanies");
+  if (toggle) {
+    toggle.textContent = showEmptyCompanies
+      ? "Hide companies with no current listings"
+      : "Show companies with no current listings (" + (companyMaster.length - withListings) + ")";
+    toggle.setAttribute("aria-expanded", String(showEmptyCompanies));
+  }
   if (!rows.length) {
     $("companyPagination").innerHTML = "";
     box.innerHTML = '<div class="empty">No companies match this search. Try another name or category.</div>';
@@ -2062,6 +2218,9 @@ function render() {
 
 function clearFilters() {
   currentJobsPage = 1;
+  deepLinkJobId = "";
+  includeGlobalJobs = false;
+  if ($("includeGlobalJobs")) $("includeGlobalJobs").checked = false;
   selectedDiscoveryMode = "";
   selectedRegion = "All";
   selectedCategory = "All";
@@ -2072,6 +2231,7 @@ function clearFilters() {
   $("companyFilter").value = "";
   $("workFilter").value = "";
   $("indiaEligibilityFilter").value = "";
+  ["jobTypeFilter", "experienceFilter", "industryFilter"].forEach(id => { if ($(id)) $(id).value = ""; });
   $("statusFilter").value = "active";
   $("sortFilter").value = "latest";
   syncRegionCategoryButtons();
@@ -2171,21 +2331,37 @@ async function loadJobs() {
   }
 }
 
-function applyJobDeepLink() {
+async function applyJobDeepLink() {
   if (!pendingJobId || !allJobs.length) return;
-  const job = allJobs.find(item => idOf(item) === pendingJobId);
-  if (!job) return;
-  $("searchInput").value = job.title || "";
-  $("statusFilter").value = (job.availability_status || "active") === "active" ? "active" : "all";
+  let job = allJobs.find(item => idOf(item) === pendingJobId);
+  if (!job && !fullFeedLoaded) {
+    // Closed/unverified jobs live only in the full feed.
+    await ensureFullFeed();
+    job = allJobs.find(item => idOf(item) === pendingJobId);
+  }
+  if (!job) { pendingJobId = ""; return; }
+  deepLinkJobId = pendingJobId;
+  pendingJobId = "";
+  $("searchInput").value = "";
+  selectedRegion = "All";
+  selectedCategory = "All";
+  selectedDiscoveryMode = "";
+  ["locationFilter", "companyFilter", "workFilter", "indiaEligibilityFilter",
+   "jobTypeFilter", "experienceFilter", "industryFilter"].forEach(id => {
+    if ($(id)) $(id).value = "";
+  });
+  $("statusFilter").value =
+    (job.availability_status || "active") === "active" ? "active" :
+    (job.availability_status === "closed" ? "closed" : "all");
   currentJobsPage = 1;
+  syncRegionCategoryButtons();
   renderJobs();
-  const cardEl = document.querySelector('[data-job-id="' + CSS.escape(pendingJobId) + '"]');
+  const cardEl = document.querySelector('[data-job-id="' + CSS.escape(deepLinkJobId) + '"]');
   if (cardEl) {
     cardEl.scrollIntoView({behavior: "smooth", block: "center"});
     const details = cardEl.querySelector("details");
     if (details) details.open = true;
   }
-  pendingJobId = "";
 }
 
 /* Hash router: one grouped view is visible at a time. */
@@ -2366,11 +2542,16 @@ $("searchBtn").onclick = () => { renderJobs(); if(location.hash !== "#jobs") loc
 $("searchInput").addEventListener("keydown", event => { if(event.key === "Enter") $("searchBtn").click(); });
 $("searchInput").oninput = debounce(() => { currentJobsPage = 1; renderJobs(); }, 180);
 
-["locationFilter", "companyFilter", "workFilter", "indiaEligibilityFilter", "sortFilter", "statusFilter"].forEach(id => {
+["locationFilter", "companyFilter", "workFilter", "indiaEligibilityFilter", "jobTypeFilter", "experienceFilter", "industryFilter", "sortFilter", "statusFilter"].forEach(id => {
   $(id).onchange = () => { currentJobsPage = 1; renderJobs(); };
 });
 
 $("clearFilters").onclick = clearFilters;
+$("includeGlobalJobs").onchange = event => {
+  includeGlobalJobs = event.target.checked;
+  currentJobsPage = 1;
+  renderJobs();
+};
 
 document.querySelectorAll("[data-region]").forEach(button => {
   button.onclick = () => {
@@ -2621,6 +2802,11 @@ renderSavedSearches();
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register(new URL("./sw.js", location.href)).catch(console.warn));
 loadJobs();
 loadCompanyMaster();
+$("toggleEmptyCompanies").onclick = () => {
+  showEmptyCompanies = !showEmptyCompanies;
+  currentCompaniesPage = 1;
+  renderCompanies();
+};
 $("companyDirectorySearch").oninput = debounce(() => { currentCompaniesPage = 1; renderCompanies(); }, 180);
 $("companyDirectoryCategory").onchange = () => { currentCompaniesPage = 1; renderCompanies(); };
 $("companyDirectorySort").onchange = () => { currentCompaniesPage = 1; renderCompanies(); };
