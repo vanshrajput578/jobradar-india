@@ -873,12 +873,19 @@ def _retry_after_seconds(error, attempt):
 
 
 def _pace_host(host):
+    # Workday tenants are distinct hosts but share myworkdayjobs.com
+    # infrastructure and its rate limiter (GitHub Actions IPs got 429s
+    # across Samsung/NVIDIA/Cisco/... in one run), so pace them as one.
+    if host.endswith(".myworkdayjobs.com"):
+        key, interval = "myworkdayjobs.com", 1.2
+    else:
+        key, interval = host, _HOST_MIN_INTERVAL_SECONDS
     now = time.monotonic()
-    wait = _HOST_LAST_REQUEST.get(host, 0) + _HOST_MIN_INTERVAL_SECONDS \
+    wait = _HOST_LAST_REQUEST.get(key, 0) + interval \
         + random.uniform(0, 0.25) - now
     if wait > 0:
         time.sleep(wait)
-    _HOST_LAST_REQUEST[host] = time.monotonic()
+    _HOST_LAST_REQUEST[key] = time.monotonic()
 
 
 def _request_json(url, data=None):
