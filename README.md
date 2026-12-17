@@ -1,3 +1,5 @@
+![JobRadar India banner](assets/banner.svg)
+
 # JobRadar India
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
