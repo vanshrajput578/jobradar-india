@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-19T21:37:33.571005+00:00",
-  "total_jobs_checked": 2603,
+  "generated_at": "2026-12-20T22:00:50.596966+00:00",
+  "total_jobs_checked": 2651,
   "candidate_pairs": 311,
   "description_similarity_threshold": 0.92,
   "review_required": true,
@@ -3752,6 +3752,22 @@
       "description_similarity": 0.9994
     },
     {
+      "job_a_id": "hp-3171084",
+      "job_b_id": "hp-3171088",
+      "company_a": "HP",
+      "company_b": "HP",
+      "title_a": "Soft Skills and Communication Trainer",
+      "title_b": "Soft Skills and Communication Trainer",
+      "location_a": "Bengaluru, Karnataka, India",
+      "location_b": "Bengaluru, Karnataka, India",
+      "application_url_a": "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Bengaluru-Karnataka-India/Soft-Skills---Communication-Trainer_3171084-2",
+      "application_url_b": "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Bengaluru-Karnataka-India/Soft-Skills---Communication-Trainer_3171088",
+      "reason": "same_company_title_location_and_similar_description",
+      "review_required": true,
+      "automatic_action": "none",
+      "description_similarity": 0.9994
+    },
+    {
       "job_a_id": "razorpay-4746498005",
       "job_b_id": "razorpay-4746959005",
       "company_a": "Razorpay",
@@ -4246,22 +4262,6 @@
       "review_required": true,
       "automatic_action": "none",
       "description_similarity": 0.9971
-    },
-    {
-      "job_a_id": "paypal-R0139495",
-      "job_b_id": "paypal-R0139494",
-      "company_a": "PayPal",
-      "company_b": "PayPal",
-      "title_a": "Software Engineer, iOS",
-      "title_b": "Software Engineer, iOS",
-      "location_a": "Bangalore, Karnataka, India; Chennai, Tamil Nadu, India",
-      "location_b": "Bangalore, Karnataka, India; Chennai, Tamil Nadu, India",
-      "application_url_a": "https://paypal.wd1.myworkdayjobs.com/jobs/job/Bangalore-Karnataka-India/Software-Engineer--iOS_R0139495",
-      "application_url_b": "https://paypal.wd1.myworkdayjobs.com/jobs/job/Bangalore-Karnataka-India/Software-Engineer--iOS_R0139494-1",
-      "reason": "same_company_title_location_and_similar_description",
-      "review_required": true,
-      "automatic_action": "none",
-      "description_similarity": 0.9968
     },
     {
       "job_a_id": "mongodb-8432647",
