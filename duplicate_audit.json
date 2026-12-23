@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T06:28:55.353074+00:00",
-  "total_jobs_checked": 2853,
-  "candidate_pairs": 497,
+  "generated_at": "2026-12-23T23:24:21.969148+00:00",
+  "total_jobs_checked": 2906,
+  "candidate_pairs": 501,
   "description_similarity_threshold": 0.92,
   "review_required": true,
   "automatic_deletion_enabled": false,
@@ -6248,6 +6248,22 @@
       "description_similarity": 1.0
     },
     {
+      "job_a_id": "swiggy-6000000001672095",
+      "job_b_id": "swiggy-6000000001657817",
+      "company_a": "Swiggy",
+      "company_b": "Swiggy",
+      "title_a": "Executive Videoeditor",
+      "title_b": "Executive Videoeditor",
+      "location_a": "Mumbai, MH, India",
+      "location_b": "Mumbai, MH, India",
+      "application_url_a": "https://jobs.smartrecruiters.com/swiggy/6000000001672095",
+      "application_url_b": "https://jobs.smartrecruiters.com/swiggy/6000000001657817",
+      "reason": "same_company_title_location_and_similar_description",
+      "review_required": true,
+      "automatic_action": "none",
+      "description_similarity": 1.0
+    },
+    {
       "job_a_id": "twilio-8473209",
       "job_b_id": "twilio-8414242",
       "company_a": "Twilio",
@@ -7240,6 +7256,22 @@
       "description_similarity": 0.9925
     },
     {
+      "job_a_id": "swiggy-6000000001671673",
+      "job_b_id": "swiggy-6000000001587739",
+      "company_a": "Swiggy",
+      "company_b": "Swiggy",
+      "title_a": "Assistant Manager - CX & Ops",
+      "title_b": "Assistant Manager - CX & Ops",
+      "location_a": "Bengaluru, KA, India",
+      "location_b": "Bengaluru, KA, India",
+      "application_url_a": "https://jobs.smartrecruiters.com/swiggy/6000000001671673",
+      "application_url_b": "https://jobs.smartrecruiters.com/swiggy/6000000001587739",
+      "reason": "same_company_title_location_and_similar_description",
+      "review_required": true,
+      "automatic_action": "none",
+      "description_similarity": 0.9923
+    },
+    {
       "job_a_id": "neo4j-4729463006",
       "job_b_id": "neo4j-4726474006",
       "company_a": "Neo4j",
@@ -7270,6 +7302,22 @@
       "review_required": true,
       "automatic_action": "none",
       "description_similarity": 0.9907
+    },
+    {
+      "job_a_id": "databricks-8438773002",
+      "job_b_id": "databricks-8874902002",
+      "company_a": "Databricks",
+      "company_b": "Databricks",
+      "title_a": "Sr. Solutions Architect",
+      "title_b": "Sr. Solutions Architect",
+      "location_a": "Mumbai, India",
+      "location_b": "Mumbai, India",
+      "application_url_a": "https://databricks.com/company/careers/open-positions/job?gh_jid=8438773002",
+      "application_url_b": "https://databricks.com/company/careers/open-positions/job?gh_jid=8874902002",
+      "reason": "same_company_title_location_and_similar_description",
+      "review_required": true,
+      "automatic_action": "none",
+      "description_similarity": 0.9899
     },
     {
       "job_a_id": "razorpay-4759906005",
@@ -7638,6 +7686,22 @@
       "review_required": true,
       "automatic_action": "none",
       "description_similarity": 0.9768
+    },
+    {
+      "job_a_id": "amazon-10636334",
+      "job_b_id": "amazon-10636314",
+      "company_a": "Amazon",
+      "company_b": "Amazon",
+      "title_a": "Data Engineer, Amazon Business Flywheel Inputs",
+      "title_b": "Data Engineer, Amazon Business Flywheel Inputs",
+      "location_a": "Hyderabad, Telangana, IND, India",
+      "location_b": "Hyderabad, Telangana, IND, India",
+      "application_url_a": "https://www.amazon.jobs/en/jobs/10636334/data-engineer-amazon-business-flywheel-inputs",
+      "application_url_b": "https://www.amazon.jobs/en/jobs/10636314/data-engineer-amazon-business-flywheel-inputs",
+      "reason": "same_company_title_location_and_similar_description",
+      "review_required": true,
+      "automatic_action": "none",
+      "description_similarity": 0.976
     },
     {
       "job_a_id": "amazon-10634024",

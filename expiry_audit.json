@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-23T06:09:38.622555+00:00",
+  "generated_at": "2026-12-23T23:06:57.572889+00:00",
   "policy": "Only a missing job ID from a successfully fetched source is marked closed. Failed sources never close jobs. Records are retained.",
   "source_results": [
     {
       "source_id": "groww",
       "company": "Groww",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 8,
       "valid_jobs": 8,
       "india_only": false,
@@ -16,9 +16,9 @@
       "source_id": "swiggy",
       "company": "Swiggy",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 129,
-      "valid_jobs": 128,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 133,
+      "valid_jobs": 132,
       "india_only": true,
       "filtered_out_jobs": 1
     },
@@ -26,7 +26,7 @@
       "source_id": "cred",
       "company": "CRED",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 15,
       "valid_jobs": 14,
       "india_only": true,
@@ -36,7 +36,7 @@
       "source_id": "sarvam",
       "company": "Sarvam AI",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 47,
       "valid_jobs": 46,
       "india_only": true,
@@ -46,7 +46,7 @@
       "source_id": "amazon",
       "company": "Amazon",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 200,
       "valid_jobs": 200,
       "india_only": true,
@@ -56,7 +56,7 @@
       "source_id": "samsung",
       "company": "Samsung",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 32,
       "valid_jobs": 32,
       "india_only": true,
@@ -66,9 +66,9 @@
       "source_id": "netflix",
       "company": "Netflix",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 8,
-      "valid_jobs": 8,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 9,
+      "valid_jobs": 9,
       "india_only": true,
       "filtered_out_jobs": 0
     },
@@ -76,9 +76,9 @@
       "source_id": "razorpay",
       "company": "Razorpay",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 24,
-      "valid_jobs": 24,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 23,
+      "valid_jobs": 23,
       "india_only": false,
       "filtered_out_jobs": 0
     },
@@ -86,19 +86,19 @@
       "source_id": "freshworks",
       "company": "Freshworks",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 113,
-      "valid_jobs": 25,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 116,
+      "valid_jobs": 26,
       "india_only": true,
-      "filtered_out_jobs": 88
+      "filtered_out_jobs": 90
     },
     {
       "source_id": "meesho",
       "company": "Meesho",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 62,
-      "valid_jobs": 62,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 63,
+      "valid_jobs": 63,
       "india_only": true,
       "filtered_out_jobs": 0
     },
@@ -106,7 +106,7 @@
       "source_id": "atlan",
       "company": "Atlan",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 6,
       "valid_jobs": 5,
       "india_only": true,
@@ -116,14 +116,14 @@
       "source_id": "nvidia",
       "company": "NVIDIA",
       "status": "failed",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "reason": "<HTTPError 429: 'Too Many Requests'>"
     },
     {
       "source_id": "6sense",
       "company": "6sense",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 34,
       "valid_jobs": 34,
       "india_only": false,
@@ -133,7 +133,7 @@
       "source_id": "arista",
       "company": "Arista Networks",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 190,
       "valid_jobs": 27,
       "india_only": true,
@@ -143,9 +143,9 @@
       "source_id": "paytm",
       "company": "Paytm",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 185,
-      "valid_jobs": 181,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 186,
+      "valid_jobs": 182,
       "india_only": true,
       "filtered_out_jobs": 4
     },
@@ -153,9 +153,9 @@
       "source_id": "netgear",
       "company": "NETGEAR",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 48,
-      "valid_jobs": 27,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 47,
+      "valid_jobs": 26,
       "india_only": true,
       "filtered_out_jobs": 21
     },
@@ -163,9 +163,9 @@
       "source_id": "salesforce",
       "company": "Salesforce",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 21,
-      "valid_jobs": 21,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 20,
+      "valid_jobs": 20,
       "india_only": true,
       "filtered_out_jobs": 0
     },
@@ -173,7 +173,7 @@
       "source_id": "alphasense",
       "company": "AlphaSense India",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 31,
       "valid_jobs": 31,
       "india_only": false,
@@ -183,17 +183,17 @@
       "source_id": "wise",
       "company": "Wise",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 287,
-      "valid_jobs": 28,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 273,
+      "valid_jobs": 26,
       "india_only": true,
-      "filtered_out_jobs": 259
+      "filtered_out_jobs": 247
     },
     {
       "source_id": "zeta",
       "company": "Zeta",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 30,
       "valid_jobs": 24,
       "india_only": true,
@@ -203,26 +203,26 @@
       "source_id": "openai",
       "company": "OpenAI",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 892,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 885,
       "valid_jobs": 11,
       "india_only": true,
-      "filtered_out_jobs": 881
+      "filtered_out_jobs": 874
     },
     {
       "source_id": "cisco",
       "company": "Cisco",
       "status": "failed",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "reason": "<HTTPError 429: 'Too Many Requests'>"
     },
     {
       "source_id": "deepintent",
       "company": "DeepIntent",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 34,
-      "valid_jobs": 34,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 39,
+      "valid_jobs": 39,
       "india_only": false,
       "filtered_out_jobs": 0
     },
@@ -230,7 +230,7 @@
       "source_id": "mindtickle",
       "company": "Mindtickle",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 18,
       "valid_jobs": 17,
       "india_only": true,
@@ -240,7 +240,7 @@
       "source_id": "notion",
       "company": "Notion",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 174,
       "valid_jobs": 1,
       "india_only": true,
@@ -250,16 +250,16 @@
       "source_id": "adobe",
       "company": "Adobe",
       "status": "failed",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "reason": "<HTTPError 429: 'Too Many Requests'>"
     },
     {
       "source_id": "gitlab",
       "company": "GitLab",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 231,
-      "valid_jobs": 231,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 241,
+      "valid_jobs": 241,
       "india_only": false,
       "filtered_out_jobs": 0
     },
@@ -267,17 +267,17 @@
       "source_id": "pocketfm",
       "company": "Pocket FM",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 10,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 9,
       "valid_jobs": 1,
       "india_only": true,
-      "filtered_out_jobs": 9
+      "filtered_out_jobs": 8
     },
     {
       "source_id": "snowflake",
       "company": "Snowflake",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 399,
       "valid_jobs": 10,
       "india_only": true,
@@ -286,18 +286,15 @@
     {
       "source_id": "intel",
       "company": "Intel",
-      "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 40,
-      "valid_jobs": 40,
-      "india_only": true,
-      "filtered_out_jobs": 0
+      "status": "failed",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "reason": "<HTTPError 429: 'Too Many Requests'>"
     },
     {
       "source_id": "neo4j",
       "company": "Neo4j",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 55,
       "valid_jobs": 55,
       "india_only": false,
@@ -307,7 +304,7 @@
       "source_id": "acceldata",
       "company": "Acceldata",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 41,
       "valid_jobs": 15,
       "india_only": true,
@@ -317,24 +314,24 @@
       "source_id": "elevenlabs",
       "company": "ElevenLabs",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 74,
-      "valid_jobs": 7,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 72,
+      "valid_jobs": 6,
       "india_only": true,
-      "filtered_out_jobs": 67
+      "filtered_out_jobs": 66
     },
     {
       "source_id": "paypal",
       "company": "PayPal",
       "status": "failed",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "reason": "<HTTPError 429: 'Too Many Requests'>"
     },
     {
       "source_id": "commerceiq",
       "company": "CommerceIQ",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 14,
       "valid_jobs": 14,
       "india_only": false,
@@ -344,26 +341,26 @@
       "source_id": "coupa",
       "company": "Coupa",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 39,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 41,
       "valid_jobs": 9,
       "india_only": true,
-      "filtered_out_jobs": 30
+      "filtered_out_jobs": 32
     },
     {
       "source_id": "mastercard",
       "company": "Mastercard",
       "status": "failed",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "reason": "<HTTPError 429: 'Too Many Requests'>"
     },
     {
       "source_id": "inmobi",
       "company": "InMobi",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 53,
-      "valid_jobs": 32,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 54,
+      "valid_jobs": 33,
       "india_only": true,
       "filtered_out_jobs": 21
     },
@@ -371,14 +368,14 @@
       "source_id": "hp",
       "company": "HP",
       "status": "failed",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "reason": "<HTTPError 429: 'Too Many Requests'>"
     },
     {
       "source_id": "highradius",
       "company": "HighRadius",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 61,
       "valid_jobs": 31,
       "india_only": true,
@@ -388,36 +385,33 @@
       "source_id": "browserstack",
       "company": "BrowserStack",
       "status": "failed",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "reason": "<HTTPError 429: 'Too Many Requests'>"
     },
     {
       "source_id": "zenoti",
       "company": "Zenoti",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 49,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 55,
       "valid_jobs": 28,
       "india_only": true,
-      "filtered_out_jobs": 21
+      "filtered_out_jobs": 27
     },
     {
       "source_id": "broadcom",
       "company": "Broadcom",
-      "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 7,
-      "valid_jobs": 6,
-      "india_only": true,
-      "filtered_out_jobs": 1
+      "status": "failed",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "reason": "<HTTPError 429: 'Too Many Requests'>"
     },
     {
       "source_id": "druva",
       "company": "Druva",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 18,
-      "valid_jobs": 7,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 17,
+      "valid_jobs": 6,
       "india_only": true,
       "filtered_out_jobs": 11
     },
@@ -425,59 +419,59 @@
       "source_id": "databricks",
       "company": "Databricks",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 727,
-      "valid_jobs": 45,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 724,
+      "valid_jobs": 47,
       "india_only": true,
-      "filtered_out_jobs": 682
+      "filtered_out_jobs": 677
     },
     {
       "source_id": "mongodb",
       "company": "MongoDB",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 446,
-      "valid_jobs": 85,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 445,
+      "valid_jobs": 86,
       "india_only": true,
-      "filtered_out_jobs": 361
+      "filtered_out_jobs": 359
     },
     {
       "source_id": "elastic",
       "company": "Elastic",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 319,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 315,
       "valid_jobs": 9,
       "india_only": true,
-      "filtered_out_jobs": 310
+      "filtered_out_jobs": 306
     },
     {
       "source_id": "twilio",
       "company": "Twilio",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 109,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 110,
       "valid_jobs": 10,
       "india_only": true,
-      "filtered_out_jobs": 99
+      "filtered_out_jobs": 100
     },
     {
       "source_id": "stripe",
       "company": "Stripe",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 727,
-      "valid_jobs": 46,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 726,
+      "valid_jobs": 43,
       "india_only": true,
-      "filtered_out_jobs": 681
+      "filtered_out_jobs": 683
     },
     {
       "source_id": "airbnb",
       "company": "Airbnb",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 200,
-      "valid_jobs": 4,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 198,
+      "valid_jobs": 2,
       "india_only": true,
       "filtered_out_jobs": 196
     },
@@ -485,29 +479,29 @@
       "source_id": "coinbase",
       "company": "Coinbase",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 220,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 215,
       "valid_jobs": 5,
       "india_only": true,
-      "filtered_out_jobs": 215
+      "filtered_out_jobs": 210
     },
     {
       "source_id": "datadog",
       "company": "Datadog",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 391,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 379,
       "valid_jobs": 6,
       "india_only": true,
-      "filtered_out_jobs": 385
+      "filtered_out_jobs": 373
     },
     {
       "source_id": "okta",
       "company": "Okta",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 327,
-      "valid_jobs": 96,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 326,
+      "valid_jobs": 95,
       "india_only": true,
       "filtered_out_jobs": 231
     },
@@ -515,17 +509,17 @@
       "source_id": "zscaler",
       "company": "Zscaler",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 330,
-      "valid_jobs": 74,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 320,
+      "valid_jobs": 75,
       "india_only": true,
-      "filtered_out_jobs": 256
+      "filtered_out_jobs": 245
     },
     {
       "source_id": "figma",
       "company": "Figma",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 152,
       "valid_jobs": 2,
       "india_only": true,
@@ -535,17 +529,17 @@
       "source_id": "adyen",
       "company": "Adyen",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 199,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 196,
       "valid_jobs": 2,
       "india_only": true,
-      "filtered_out_jobs": 197
+      "filtered_out_jobs": 194
     },
     {
       "source_id": "duolingo",
       "company": "Duolingo",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 61,
       "valid_jobs": 1,
       "india_only": true,
@@ -555,17 +549,17 @@
       "source_id": "agoda",
       "company": "Agoda",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 299,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 301,
       "valid_jobs": 5,
       "india_only": true,
-      "filtered_out_jobs": 294
+      "filtered_out_jobs": 296
     },
     {
       "source_id": "turing",
       "company": "Turing",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
       "fetched_jobs": 31,
       "valid_jobs": 8,
       "india_only": true,
@@ -575,9 +569,9 @@
       "source_id": "reltio",
       "company": "Reltio",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 29,
-      "valid_jobs": 6,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 31,
+      "valid_jobs": 8,
       "india_only": true,
       "filtered_out_jobs": 23
     },
@@ -585,9 +579,9 @@
       "source_id": "netskope",
       "company": "Netskope",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 131,
-      "valid_jobs": 14,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 132,
+      "valid_jobs": 15,
       "india_only": true,
       "filtered_out_jobs": 117
     },
@@ -595,334 +589,604 @@
       "source_id": "anthropic",
       "company": "Anthropic",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 737,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 736,
       "valid_jobs": 8,
       "india_only": true,
-      "filtered_out_jobs": 729
+      "filtered_out_jobs": 728
     },
     {
       "source_id": "scaleai",
       "company": "Scale AI",
       "status": "success",
-      "checked_at": "2026-12-23T06:09:38.622555+00:00",
-      "fetched_jobs": 151,
+      "checked_at": "2026-12-23T23:06:57.572889+00:00",
+      "fetched_jobs": 147,
       "valid_jobs": 1,
       "india_only": true,
-      "filtered_out_jobs": 150
+      "filtered_out_jobs": 146
     }
   ],
   "status_counts": {
-    "active": 2017,
-    "closed": 836,
-    "unverified": 140
+    "active": 2035,
+    "closed": 871,
+    "unverified": 206
   },
   "status_events": [
     {
-      "job_id": "wise-744000168679629",
+      "job_id": "deepintent-6296822004",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10636330",
+      "job_id": "deepintent-6296814004",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10636320",
+      "job_id": "deepintent-6282387004",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10633295",
+      "job_id": "deepintent-6285203004",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10636314",
+      "job_id": "deepintent-6296810004",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10632947",
+      "job_id": "reltio-6304082004",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10636332",
+      "job_id": "reltio-6304197004",
       "from": "unknown",
       "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "amazon-10635013",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "amazon-10636316",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "intel-JR0287714",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "intel-JR0289095",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "intel-JR0289135",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "intel-JR0289181",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "intel-JR0289055",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "intel-JR0289173",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "broadcom-R028411",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "broadcom-R028379",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "broadcom-R028368",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "salesforce-JR358037",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "salesforce-JR372520",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "salesforce-JR371844",
-      "from": "closed",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "salesforce-JR369932",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "samsung-R122839",
-      "from": "unknown",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "zenoti-7990656003",
-      "from": "closed",
-      "to": "active",
-      "at": "2026-12-23T06:09:38.622555+00:00"
-    },
-    {
-      "job_id": "wise-744000168471790",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
       "job_id": "netflix-790320281979",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "from": "closed",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10635221",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10636423",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10635219",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10636445",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10635220",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10636525",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "swiggy-6000000001668925",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10635463",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "intel-JR0288677",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10636916",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "swiggy-6000000001657817",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10636334",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "intel-JR0288330",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10635003",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "intel-JR0288325",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10636344",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "intel-JR0288284",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10634076",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "intel-JR0287984",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10636356",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "intel-JR0287922",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10632612",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "salesforce-JR372181",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10636744",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "salesforce-JR327810",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10636666",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "salesforce-JR340414",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10636331",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10627650",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10636597",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10628139",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "amazon-10635014",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10630274",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "mongodb-8511249",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10630276",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "mongodb-8511228",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "amazon-10630272",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "gitlab-8976546002",
+      "from": "closed",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "netgear-df6902a2-ce0a-4a37-87b3-fb083ef1199d",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "gitlab-8976312002",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "swiggy-6000000001469582",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "gitlab-8998998002",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "swiggy-6000000001584413",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "gitlab-8993033002",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "zscaler-5278559007",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "gitlab-8811842002",
+      "from": "closed",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "zscaler-5263582007",
-      "from": "active",
-      "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "job_id": "gitlab-8995871002",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     },
     {
-      "job_id": "databricks-8876613002",
+      "job_id": "gitlab-8995010002",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "gitlab-8916232002",
+      "from": "closed",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "gitlab-8978037002",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "gitlab-8993055002",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "inmobi-8484654",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "zscaler-5316968007",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "wise-744000168734458",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "salesforce-JR373781",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "arista-744000168790995",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "databricks-8874900002",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "databricks-8438773002",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "paytm-bb47cc39-7451-4e75-a73d-91c0d4504b95",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "meesho-9205b29b-1f94-46b9-93b9-585cb0aebcd9",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "freshworks-744000168700409",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "razorpay-4764692005",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001672618",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001672583",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001672415",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001672388",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001672095",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001671673",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001671441",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001671391",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001671368",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "netskope-8511324",
+      "from": "unknown",
+      "to": "active",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10636316",
       "from": "active",
       "to": "closed",
-      "at": "2026-12-23T06:09:38.622555+00:00"
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "arista-744000168563206",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "druva-8970144002",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "salesforce-JR339999",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10633171",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10632946",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10626756",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10631775",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10629516",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001658477",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001657781",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "wise-744000155712756",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "wise-744000158037749",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "wise-744000162302119",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "salesforce-JR323967",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10626387",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10626056",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10623197",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10629240",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10630592",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10627636",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10626728",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10624254",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10626634",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "amazon-10627769",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "elevenlabs-258de005-ab84-4cc7-9a59-1df0c74a12b8",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "netgear-7544af66-51b1-40e2-a15c-cef804054763",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001545481",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001642828",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "swiggy-6000000001655076",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "okta-8242984",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "airbnb-8220091",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "airbnb-8327789",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "stripe-7813411",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "stripe-8209970",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "stripe-7618977",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "mongodb-8455619",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "razorpay-4757185005",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
+    },
+    {
+      "job_id": "razorpay-4754926005",
+      "from": "active",
+      "to": "closed",
+      "at": "2026-12-23T23:06:57.572889+00:00"
     }
   ],
   "automatic_deletion_enabled": false
